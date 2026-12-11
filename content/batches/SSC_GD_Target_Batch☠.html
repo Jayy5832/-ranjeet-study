@@ -1,0 +1,774 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSC_GD_Target_Batch☠</title>
+    <link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/videojs-quality-selector@1.1.4/dist/videojs-quality-selector.min.js"></script>
+    <style>
+        .video-controls-bar {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 20px;
+            margin-top: 5px;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        .video-quality-select {
+            margin-left: 0;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            padding: 3px 7px;
+            font-size: 13px;
+            background: var(--card-bg);
+            color: var(--primary-color);
+        }
+        .video-speed-select {
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            padding: 3px 7px;
+            font-size: 13px;
+            background: var(--card-bg);
+            color: var(--primary-color);
+        }
+        .video-duration {
+            font-size: 13px;
+            color: var(--primary-color);
+            font-weight: 500;
+            opacity: 0.7;
+            min-width: 80px;
+            text-align: right;
+        }
+
+        /* Collapsible topic styles */
+        .topic-block {
+            margin-bottom: 12px;
+        }
+        .topic-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: var(--accent-color);
+            border-left: 3px solid var(--accent-color);
+            padding: 12px 15px;
+            border-radius: 6px;
+            background: var(--hover-color);
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .topic-title:hover {
+            background: var(--primary-color);
+            color: #fff;
+            transform: translateX(3px);
+        }
+        .topic-arrow {
+            font-size: 12px;
+            width: 18px;
+            text-align: center;
+        }
+        .topic-name {
+            flex: 1;
+        }
+        .topic-count {
+            font-size: 12px;
+            opacity: 0.85;
+            background: rgba(0,0,0,0.08);
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+        .topic-content {
+            margin-top: 6px;
+        }
+
+        #pdf-modal {
+            display:none;
+            position:fixed;
+            left:0; top:0; width:100%; height:100%;
+            background:rgba(0,0,0,0.7);
+            z-index:9999;
+            align-items: center;
+            justify-content: center;
+        }
+        #pdf-modal-content {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px #0004;
+            max-width: 95vw;
+            width: 90vw;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            margin: auto;
+            position: relative;
+            top: 5vh;
+        }
+        #pdf-frame {
+            flex:1;
+            width:100%;
+            border:none;
+        }
+        #pdf-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 15px 8px 15px;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        #pdf-modal-header .close-btn {
+            color: #f00;
+            font-size: 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        #pdf-modal-header .download-btn {
+            background: #3b82f6;
+            color: #fff;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 15px;
+            text-decoration: none;
+            margin-left: 15px;
+        }
+
+        :root {
+            --bg-color: #f8fafc;
+            --text-color: #1e293b;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --primary-color: #3b82f6;
+            --primary-dark: #2563eb;
+            --accent-color: #8b5cf6;
+            --hover-color: #f1f5f9;
+            --header-bg: #ffffff;
+            --success-color: #10b981;
+            --info-color: #60a5fa;
+            --warning-color: #f59e0b;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .dark-mode {
+            --bg-color: #0f172a;
+            --text-color: #e2e8f0;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --primary-color: #60a5fa;
+            --primary-dark: #3b82f6;
+            --accent-color: #a78bfa;
+            --hover-color: #334155;
+            --header-bg: #1e293b;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            padding: 0;
+            margin: 0;
+            transition: all 0.3s ease;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 100%;
+            padding: 15px;
+        }
+        .header {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 12px 15px;
+            background: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            gap: 10px;
+        }
+        .channel-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+        }
+        .theme-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            color: var(--text-color);
+            padding: 5px;
+            border-radius: 50%;
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--hover-color);
+            margin-left: auto;
+        }
+        .title-box {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+        .title-box h1 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin: 0;
+        }
+        .player-section {
+            width: 100%;
+            margin-bottom: 15px;
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+        .video-title {
+            text-align: center;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--text-color);
+            font-size: 14px;
+        }
+        .video-js {
+            width: 100% !important;
+            height: 250px !important;
+            border-radius: 6px;
+        }
+        #youtube-iframe {
+            border-radius: 6px;
+        }
+        .search-bar {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 14px;
+            box-sizing: border-box;
+            background: var(--card-bg);
+            color: var(--text-color);
+            box-shadow: var(--shadow);
+        }
+        .search-bar:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        .tabs-row {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        .tab-btn {
+            padding: 10px 15px;
+            font-size: 14px;
+            border-radius: 6px;
+            background: var(--card-bg);
+            color: var(--text-color);
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+            outline: none;
+            flex: 1;
+            text-align: center;
+            max-width: 120px;
+            box-shadow: var(--shadow);
+        }
+        .tab-btn.active {
+            background: var(--primary-color);
+            color: #fff;
+            border-color: var(--primary-color);
+        }
+        .tab-content {
+            display: none;
+            margin-bottom: 20px;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .list-box {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .list-item {
+            display: block;
+            background: var(--card-bg);
+            color: var(--primary-color);
+            font-weight: 500;
+            font-size: 13px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            padding: 10px 12px;
+            text-decoration: none;
+            transition: all 0.2s;
+            border-left: 3px solid var(--primary-color);
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            margin-left: 15px;
+        }
+        .list-item:hover {
+            background: var(--hover-color);
+            transform: translateX(5px);
+        }
+        .no-items {
+            color: #999;
+            text-align: center;
+            padding: 20px;
+            font-style: italic;
+        }
+        @media (max-width: 600px) {
+            .container { padding: 10px; }
+            .header { flex-direction: row; gap: 10px; text-align: center; }
+            .tab-btn { padding: 8px 12px; font-size: 12px; max-width: 100px; }
+            .video-js { height: 200px !important; }
+            #youtube-iframe { height: 200px; }
+            .list-item { font-size: 12px; padding: 8px 10px; }
+            #pdf-modal-content { width: 99vw; height: 80vh; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="title-box">
+            <h1>SSC_GD_Target_Batch☠</h1>
+        </div>
+        <div class="player-section">
+            <div class="video-title" id="video-title">Select a video to play</div>
+            <video id="main-video-player" class="video-js vjs-default-skin" controls preload="auto"></video>
+            <div class="video-controls-bar">
+                <select id="video-quality" class="video-quality-select" style="display:none;">
+                    <option value="">Auto</option>
+                </select>
+                <select id="video-speed" class="video-speed-select">
+                    <option value="0.25">0.25x</option>
+                    <option value="0.5">0.5x</option>
+                    <option value="0.75">0.75x</option>
+                    <option value="1" selected>1x</option>
+                    <option value="1.25">1.25x</option>
+                    <option value="1.5">1.5x</option>
+                    <option value="1.75">1.75x</option>
+                    <option value="2">2x</option>
+                </select>
+                <div class="video-duration" id="video-duration" style="display:none;">00:00 / 00:00</div>
+            </div>
+            <div id="youtube-player" style="display:none;width:100%;margin-top:10px;">
+                <iframe id="youtube-iframe" width="100%" height="250" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            </div>
+        </div>
+        <div class="header" style="margin-bottom:15px; margin-top:10px;">
+            <a class="channel-link" href="https://t.me/Aawaraofficial" target="_blank"> हमारे Channel से जुड़ने के लिए ❤️ Heart पर क्लिक करे </a>
+            <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+        </div>
+        <div id="pdf-modal">
+            <div id="pdf-modal-content">
+                <div id="pdf-modal-header">
+                    <span id="pdf-modal-title" style="font-weight:600;color:#3b82f6;">PDF</span>
+                    <div>
+                        <a id="download-pdf-btn" href="#" class="download-btn" download target="_blank">Download PDF</a>
+                        <button class="close-btn" onclick="closePDF()">&times;</button>
+                    </div>
+                </div>
+                <iframe id="pdf-frame"></iframe>
+            </div>
+        </div>
+        <input type="text" class="search-bar" placeholder="Search for videos, PDFs, or other resources..." onkeyup="filterItems()">
+        <div class="tabs-row">
+            <button class="tab-btn active" onclick="showTab('videos')">Videos (91)</button>
+            <button class="tab-btn" onclick="showTab('pdfs')">PDFs (101)</button>
+            <button class="tab-btn" onclick="showTab('others')">Others (1)</button>
+        </div>
+        <div id="videos-tab" class="tab-content active">
+            <div class="list-box">
+                
+            <div class="topic-block">
+                <div class="topic-title" onclick="toggleTopic('videos-topic-1', this)">
+                    <span class="topic-arrow">▶</span>
+                    <span class="topic-name">Introduction</span>
+                    <span class="topic-count">(1)</span>
+                </div>
+                <div class="topic-content" id="videos-topic-1" style="display:none;">
+            <a href="#" class="list-item" onclick="playVideo('https://www.youtube.com/watch?v=241knszhy7g', '[2025-12-05] SSC GD BATCH LAUNCH EVENT');return false;">[2025-12-05] SSC GD BATCH LAUNCH EVENT</a></div></div>
+            <div class="topic-block">
+                <div class="topic-title" onclick="toggleTopic('videos-topic-2', this)">
+                    <span class="topic-arrow">▶</span>
+                    <span class="topic-name">Arithmetic</span>
+                    <span class="topic-count">(22)</span>
+                </div>
+                <div class="topic-content" id="videos-topic-2" style="display:none;">
+            <a href="#" class="list-item" onclick="playVideo('https://www.youtube.com/watch?v=tPicPP05oIo', '[2025-12-08] Class - 01 || Number System (संख्या पद्धति) by Gagan sir');return false;">[2025-12-08] Class - 01 || Number System (संख्या पद्धति) by Gagan sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwayrecordedmp4.hranker.com/561/6936e2ef6385517afa9a1bfd/hls/master.m3u8', '[2025-12-09] Class - 02 || Number System (संख्या पद्धति) by Gagan sir');return false;">[2025-12-09] Class - 02 || Number System (संख्या पद्धति) by Gagan sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwayrecordedmp4.hranker.com/561/69390e7bd3220ee0f5093d7c/hls/master.m3u8', '[2025-12-10] Class - 03   || Number System (संख्या पद्धति) by Gagan sir');return false;">[2025-12-10] Class - 03   || Number System (संख्या पद्धति) by Gagan sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwayrecordedmp4.hranker.com/561/693fc2376385517afa40ebcc/hls/master.m3u8', '[2025-12-11] Class - 01 || Sequence and Series ( अनुक्रम और श्रेणी ) by Gagan sir |GD BATCH');return false;">[2025-12-11] Class - 01 || Sequence and Series ( अनुक्रम और श्रेणी ) by Gagan sir |GD BATCH</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/6939403c6385517afa1fb07c/playlist-mpl-vod.m3u8', '[2025-12-12] Class - 02 || Sequence and Series ( अनुक्रम और श्रेणी ) by Gagan sir');return false;">[2025-12-12] Class - 02 || Sequence and Series ( अनुक्रम और श्रेणी ) by Gagan sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/693d11856385517afac4032b/playlist-mpl-vod.m3u8', '[2025-12-15] Class - 03 || Sequence and Series ( अनुक्रम और श्रेणी ) by Gagan sir');return false;">[2025-12-15] Class - 03 || Sequence and Series ( अनुक्रम और श्रेणी ) by Gagan sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/693fefa26385517afab5e474/playlist-mpl-vod.m3u8', '[2025-12-16] Class - 04 || Number System (संख्या पद्धति) || by Gagan sir');return false;">[2025-12-16] Class - 04 || Number System (संख्या पद्धति) || by Gagan sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/694121566385517afa02ec0b/playlist-mpl-vod.m3u8', '[2025-12-17] Class - 05 || Number System (संख्या पद्धति) || by Gagan sir');return false;">[2025-12-17] Class - 05 || Number System (संख्या पद्धति) || by Gagan sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/694283496385517afab8e952/playlist-mpl-vod.m3u8', '[2025-12-18] Class - 06 || Number System (संख्या पद्धति) || by Gagan sir');return false;">[2025-12-18] Class - 06 || Number System (संख्या पद्धति) || by Gagan sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/6943ebf26385517afa96c0f6/playlist-mpl-vod.m3u8', '[2025-12-19] Class - 07 || Number System (संख्या पद्धति) || by Gagan sir');return false;">[2025-12-19] Class - 07 || Number System (संख्या पद्धति) || by Gagan sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/6946667fdf16ce64638a96f1/playlist-mpl-vod.m3u8', '[2025-12-23] Class - 08 || LCM and HCF (ल.स.प.और म.स.प.) || by Gagan sir');return false;">[2025-12-23] Class - 08 || LCM and HCF (ल.स.प.और म.स.प.) || by Gagan sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/694a9100b38db8674bbc788e/playlist-mpl-vod.m3u8', '[2025-12-24] Class - 09 || LCM and HCF (ल.स.प.और म.स.प.) || by Gagan sir');return false;">[2025-12-24] Class - 09 || LCM and HCF (ल.स.प.और म.स.प.) || by Gagan sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/694bc3fa2feca20f817f2dfa/playlist-mpl-vod.m3u8', '[2025-12-25] Class - 10 || LCM and HCF (ल.स.प.और म.स.प.) || by Gagan sir');return false;">[2025-12-25] Class - 10 || LCM and HCF (ल.स.प.और म.स.प.) || by Gagan sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/694d0790b54cadeb61a1697e/playlist-mpl-vod.m3u8', '[2025-12-26] Class - 11 || LCM and HCF (ल.स.प.और म.स.प.) || by Gagan sir');return false;">[2025-12-26] Class - 11 || LCM and HCF (ल.स.प.और म.स.प.) || by Gagan sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/69517475b54cadeb6163d7df/playlist-mpl-vod.m3u8', '[2025-12-30] Class - 01 || Simplification (सरलीकरण) || by Gagan sir');return false;">[2025-12-30] Class - 01 || Simplification (सरलीकरण) || by Gagan sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/6953a37db54cadeb61512b29/playlist-mpl-vod.m3u8', '[2025-12-31] Class - 02 || Simplification (सरलीकरण) || by Gagan sir');return false;">[2025-12-31] Class - 02 || Simplification (सरलीकरण) || by Gagan sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/6955625bc1e281b4645fc87b/playlist-mpl-vod.m3u8', '[2026-01-02] Class - 03 || Simplification (सरलीकरण) || by Gagan sir');return false;">[2026-01-02] Class - 03 || Simplification (सरलीकरण) || by Gagan sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/6956b332c1e281b464b1f1c0/playlist-mpl-vod.m3u8', '[2026-01-02] Class -01 || Percentage (प्रतिशत) | by Gagan sir');return false;">[2026-01-02] Class -01 || Percentage (प्रतिशत) | by Gagan sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/6958cf869ed6d5d242badab5/playlist-mpl-vod.m3u8', '[2026-01-05] Class -02 || Percentage (प्रतिशत) | by Gagan sir');return false;">[2026-01-05] Class -02 || Percentage (प्रतिशत) | by Gagan sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/695b77389ed6d5d242ec5e6f/playlist-mpl-vod.m3u8', '[2026-01-06] Class -03 || Percentage (प्रतिशत) | by Gagan sir');return false;">[2026-01-06] Class -03 || Percentage (प्रतिशत) | by Gagan sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/695cbb502feca20f81cfc95c/playlist-mpl-vod.m3u8', '[2026-01-07] Class -04 || Percentage (प्रतिशत) | by Gagan sir');return false;">[2026-01-07] Class -04 || Percentage (प्रतिशत) | by Gagan sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/695e45cc027f25d29e58bd9f/playlist-mpl-vod.m3u8', '[2026-01-08] Class -05 || Percentage (प्रतिशत) | by Gagan sir');return false;">[2026-01-08] Class -05 || Percentage (प्रतिशत) | by Gagan sir</a></div></div>
+            <div class="topic-block">
+                <div class="topic-title" onclick="toggleTopic('videos-topic-3', this)">
+                    <span class="topic-arrow">▶</span>
+                    <span class="topic-name">Non - Verbal</span>
+                    <span class="topic-count">(14)</span>
+                </div>
+                <div class="topic-content" id="videos-topic-3" style="display:none;">
+            <a href="#" class="list-item" onclick="playVideo('https://www.youtube.com/watch?v=bm1LoL9BhP4', '[2025-12-08] Class - 01 || Counting Figure ( आकृति गिनना ) by Deepak sir');return false;">[2025-12-08] Class - 01 || Counting Figure ( आकृति गिनना ) by Deepak sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/6936e2846385517afa97afaf/playlist-mpl-vod.m3u8', '[2025-12-09] Class - 02 || Counting Figure ( आकृति गिनना ) by Deepak sir');return false;">[2025-12-09] Class - 02 || Counting Figure ( आकृति गिनना ) by Deepak sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/693805966385517afa3d2d5b/playlist-mpl-vod.m3u8', '[2025-12-10] Class - 03 || Counting Figure ( आकृति गिनना ) by Deepak sir');return false;">[2025-12-10] Class - 03 || Counting Figure ( आकृति गिनना ) by Deepak sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/69393d5b6385517afa0592fe/playlist-mpl-vod.m3u8', '[2025-12-11] Class - 04 || Counting Figure ( आकृति गिनना ) by Deepak sir');return false;">[2025-12-11] Class - 04 || Counting Figure ( आकृति गिनना ) by Deepak sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/693aa3f96385517afa6c9b5c/playlist-mpl-vod.m3u8', '[2025-12-12] Class - 05 || Counting Figure ( आकृति गिनना ) by Deepak sir');return false;">[2025-12-12] Class - 05 || Counting Figure ( आकृति गिनना ) by Deepak sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/693d0d086385517afaa4a039/playlist-mpl-vod.m3u8', '[2025-12-15] CLASS-06 || MIRROR & WATER IMAGE (दर्पण व जल प्रतिबिम्ब)');return false;">[2025-12-15] CLASS-06 || MIRROR & WATER IMAGE (दर्पण व जल प्रतिबिम्ब)</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/693fe1cb6385517afa4956b4/playlist-mpl-vod.m3u8', '[2025-12-16] CLASS-07 || MIRROR & WATER IMAGE (दर्पण व जल प्रतिबिम्ब)');return false;">[2025-12-16] CLASS-07 || MIRROR & WATER IMAGE (दर्पण व जल प्रतिबिम्ब)</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/694115186385517afa963011/playlist-mpl-vod.m3u8', '[2025-12-17] CLASS-08 || FIGURE ANALOGY (आकृति मे सादृश्यता)');return false;">[2025-12-17] CLASS-08 || FIGURE ANALOGY (आकृति मे सादृश्यता)</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/69427f556385517afa988abd/playlist-mpl-vod.m3u8', '[2025-12-22] CLASS-09 || FIGURE CLASSIFICATION (आकृति मे वर्गीकरण) | by Deepak Sir');return false;">[2025-12-22] CLASS-09 || FIGURE CLASSIFICATION (आकृति मे वर्गीकरण) | by Deepak Sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/694974ceb38db8674b9bf6eb/playlist-mpl-vod.m3u8', '[2025-12-23] CLASS-10 || Hidden & Figure Completion (छिपी हुई और आकृति पूरी करना) | by Deepak Sir');return false;">[2025-12-23] CLASS-10 || Hidden & Figure Completion (छिपी हुई और आकृति पूरी करना) | by Deepak Sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/694a8abeb38db8674b76c20b/playlist-mpl-vod.m3u8', '[2025-12-24] CLASS-11 || Paper Cutting & Folding (कागज़ काटना व मोड़ना) | by Deepak Sir');return false;">[2025-12-24] CLASS-11 || Paper Cutting & Folding (कागज़ काटना व मोड़ना) | by Deepak Sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/694bb536faec4ba1655bd830/playlist-mpl-vod.m3u8', '[2025-12-25] CLASS-12 || Venn Diagram (वेन आलेख)-01 | by Deepak Sir');return false;">[2025-12-25] CLASS-12 || Venn Diagram (वेन आलेख)-01 | by Deepak Sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/694d0156b54cadeb614fb030/playlist-mpl-vod.m3u8', '[2025-12-26] CLASS-13 || Venn Diagram (वेन आलेख)-02 | by Deepak Sir');return false;">[2025-12-26] CLASS-13 || Venn Diagram (वेन आलेख)-02 | by Deepak Sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/694e97f52feca20f818b43c9/playlist-mpl-vod.m3u8', '[2025-12-27] CLASS-14 || Venn Diagram (वेन आलेख)-03 | by Deepak Sir');return false;">[2025-12-27] CLASS-14 || Venn Diagram (वेन आलेख)-03 | by Deepak Sir</a></div></div>
+            <div class="topic-block">
+                <div class="topic-title" onclick="toggleTopic('videos-topic-4', this)">
+                    <span class="topic-arrow">▶</span>
+                    <span class="topic-name">Hindi</span>
+                    <span class="topic-count">(21)</span>
+                </div>
+                <div class="topic-content" id="videos-topic-4" style="display:none;">
+            <a href="#" class="list-item" onclick="playVideo('https://www.youtube.com/watch?v=dnpziePPvCo', '[2025-12-08] Class - 01 || संज्ञा  | Hindi by Vikas Sir');return false;">[2025-12-08] Class - 01 || संज्ञा  | Hindi by Vikas Sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwayrecordedmp4.hranker.com/561/6936e38c6385517afa9e2eef/hls/master.m3u8', '[2025-12-09] Class - 02 || सर्वनाम | Hindi by Vikas Sir');return false;">[2025-12-09] Class - 02 || सर्वनाम | Hindi by Vikas Sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/69380b216385517afa68e5de/playlist-mpl-vod.m3u8', '[2025-12-10] Class - 03 || क्रिया | Hindi by Vikas Sir');return false;">[2025-12-10] Class - 03 || क्रिया | Hindi by Vikas Sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/693940a76385517afa22c59b/playlist-mpl-vod.m3u8', '[2025-12-11] Class - 04 || क्रिया | Hindi by Vikas Sir');return false;">[2025-12-11] Class - 04 || क्रिया | Hindi by Vikas Sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/693ab4e96385517afad70044/playlist-mpl-vod.m3u8', '[2025-12-12] Class - 05 || विशेषण| Hindi by Vikas Sir');return false;">[2025-12-12] Class - 05 || विशेषण| Hindi by Vikas Sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/693d29516385517afa57fd7d/playlist-mpl-vod.m3u8', '[2025-12-15] Class - 06 || विशेषण| Hindi by Vikas Sir');return false;">[2025-12-15] Class - 06 || विशेषण| Hindi by Vikas Sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/693fe96b6385517afa8550a4/playlist-mpl-vod.m3u8', '[2025-12-16] Class - 07 || अव्यय 01 || Hindi by Vikas Sir');return false;">[2025-12-16] Class - 07 || अव्यय 01 || Hindi by Vikas Sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/694132496385517afa92d87b/playlist-mpl-vod.m3u8', '[2025-12-19] Class - 08 || अव्यय 02 || Hindi by Vikas Sir');return false;">[2025-12-19] Class - 08 || अव्यय 02 || Hindi by Vikas Sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/69465c1edf16ce64632e7d6d/playlist-mpl-vod.m3u8', '[2025-12-22] Class - 09 || वाक्य 01 || Hindi by Vikas Sir');return false;">[2025-12-22] Class - 09 || वाक्य 01 || Hindi by Vikas Sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/69497865b38db8674bb9dde1/playlist-mpl-vod.m3u8', '[2025-12-23] Class - 10 || वाक्य 02 || Hindi by Vikas Sir');return false;">[2025-12-23] Class - 10 || वाक्य 02 || Hindi by Vikas Sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/694a8c17b38db8674b87546c/playlist-mpl-vod.m3u8', '[2025-12-24] Class - 11 || वाच्य 01 || Hindi by Vikas Sir');return false;">[2025-12-24] Class - 11 || वाच्य 01 || Hindi by Vikas Sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/694bbb3e2feca20f817d4b15/playlist-mpl-vod.m3u8', '[2025-12-25] Class - 12 || वाच्य 02 || Hindi by Vikas Sir');return false;">[2025-12-25] Class - 12 || वाच्य 02 || Hindi by Vikas Sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/694d01f7b54cadeb615770dc/playlist-mpl-vod.m3u8', '[2025-12-26] Class - 13 || वाच्य 03 || Hindi by Vikas Sir');return false;">[2025-12-26] Class - 13 || वाच्य 03 || Hindi by Vikas Sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/69516412b54cadeb6100b675/playlist-mpl-vod.m3u8', '[2025-12-29] Class - 14 || वाच्य 04 || Hindi by Vikas Sir');return false;">[2025-12-29] Class - 14 || वाच्य 04 || Hindi by Vikas Sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/69527147b54cadeb61463b4d/playlist-mpl-vod.m3u8', '[2025-12-30] Class - 15 || वाच्य 05 || Hindi by Vikas Sir');return false;">[2025-12-30] Class - 15 || वाच्य 05 || Hindi by Vikas Sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/6953a049b54cadeb61240023/playlist-mpl-vod.m3u8', '[2025-12-31] Class - 16 || वाच्य 06 || Hindi by Vikas Sir');return false;">[2025-12-31] Class - 16 || वाच्य 06 || Hindi by Vikas Sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/6956b05ec1e281b4649b9941/playlist-mpl-vod.m3u8', '[2026-01-02] Class - 17 || वाच्य 07 || Hindi by Vikas Sir');return false;">[2026-01-02] Class - 17 || वाच्य 07 || Hindi by Vikas Sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/6958d4de9ed6d5d24210691b/playlist-mpl-vod.m3u8', '[2026-01-05] Class - 18 || वाच्य 08 || Hindi by Vikas Sir');return false;">[2026-01-05] Class - 18 || वाच्य 08 || Hindi by Vikas Sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/695caf609ed6d5d2429fcda8/playlist.m3u8', '[2026-01-06] Class - 17 || पर्यायवाची 01 || Hindi by Vikas sir');return false;">[2026-01-06] Class - 17 || पर्यायवाची 01 || Hindi by Vikas sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/695cd7582feca20f81d067ba/playlist-mpl-vod.m3u8', '[2026-01-07] Class - 18 || श्रुतिसम भिन्नार्थक शब्द 01 || Hindi by Vikas sir');return false;">[2026-01-07] Class - 18 || श्रुतिसम भिन्नार्थक शब्द 01 || Hindi by Vikas sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/695e4510027f25d29e487ab6/playlist-mpl-vod.m3u8', '[2026-01-08] Class - 19 || श्रुतिसम भिन्नार्थक शब्द 02 || Hindi by Vikas sir');return false;">[2026-01-08] Class - 19 || श्रुतिसम भिन्नार्थक शब्द 02 || Hindi by Vikas sir</a></div></div>
+            <div class="topic-block">
+                <div class="topic-title" onclick="toggleTopic('videos-topic-5', this)">
+                    <span class="topic-arrow">▶</span>
+                    <span class="topic-name">POLITY</span>
+                    <span class="topic-count">(22)</span>
+                </div>
+                <div class="topic-content" id="videos-topic-5" style="display:none;">
+            <a href="#" class="list-item" onclick="playVideo('https://www.youtube.com/watch?v=T3SmeDywZ-g', '[2025-12-08] Class - 01 || Development of Consitution 01 || Polity by Jeet Rana sir');return false;">[2025-12-08] Class - 01 || Development of Consitution 01 || Polity by Jeet Rana sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwayrecordedmp4.hranker.com/561/6936e3ff6385517afaa10120/hls/master.m3u8', '[2025-12-09] Class - 02 || Development of Consitution 02 || Polity by Jeet Rana sir');return false;">[2025-12-09] Class - 02 || Development of Consitution 02 || Polity by Jeet Rana sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/69380ba96385517afa6d46dc/playlist-mpl-vod.m3u8', '[2025-12-10] Class - 03 || Development of Consitution 03 || Polity by Jeet Rana sir');return false;">[2025-12-10] Class - 03 || Development of Consitution 03 || Polity by Jeet Rana sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/693a61656385517afa88d84d/playlist-mpl-vod.m3u8', '[2025-12-11] Class - 04 || Development of Consitution 04 || Polity by Jeet Rana sir');return false;">[2025-12-11] Class - 04 || Development of Consitution 04 || Polity by Jeet Rana sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/693ab5856385517afada7e77/playlist-mpl-vod.m3u8', '[2025-12-12] Class - 05 || Development of Consitution 05 || Polity by Jeet Rana sir');return false;">[2025-12-12] Class - 05 || Development of Consitution 05 || Polity by Jeet Rana sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/693d37006385517afab00dfb/playlist-mpl-vod.m3u8', '[2025-12-15] Class - 06 || Development of Consitution 06 || Polity by Jeet Rana sir');return false;">[2025-12-15] Class - 06 || Development of Consitution 06 || Polity by Jeet Rana sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/693ffc7b6385517afa1e4c22/playlist-mpl-vod.m3u8', '[2025-12-16] Class - 07 || Development of Consitution 07 || Polity by Jeet Rana sir');return false;">[2025-12-16] Class - 07 || Development of Consitution 07 || Polity by Jeet Rana sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/694146296385517afa32dd48/playlist-mpl-vod.m3u8', '[2025-12-17] Class - 08 || Making of Consitution 01 || Polity by Jeet Rana sir');return false;">[2025-12-17] Class - 08 || Making of Consitution 01 || Polity by Jeet Rana sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/69429cd56385517afa84f2b1/playlist-mpl-vod.m3u8', '[2025-12-20] Class - 09 || Making of Consitution 02 || Polity by Jeet Rana sir');return false;">[2025-12-20] Class - 09 || Making of Consitution 02 || Polity by Jeet Rana sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/6948471c6bcc97e09ed67577/playlist-mpl-vod.m3u8', '[2025-12-22] Class - 10 || Making of Consitution 03 || Polity by Jeet Rana sir');return false;">[2025-12-22] Class - 10 || Making of Consitution 03 || Polity by Jeet Rana sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwayrecordedmp4.hranker.com/561/69497e55b38db8674be56a92/hls/master.m3u8', '[2025-12-23] Class - 11 || Polity by Jeet Rana sir');return false;">[2025-12-23] Class - 11 || Polity by Jeet Rana sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/694a87a1b38db8674b56d59a/playlist-mpl-vod.m3u8', '[2025-12-24] Class - 12 || Polity by Jeet Rana sir');return false;">[2025-12-24] Class - 12 || Polity by Jeet Rana sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/694c14432feca20f818266cb/playlist-mpl-vod.m3u8', '[2025-12-25] Class - 13 || Polity by Jeet Rana sir');return false;">[2025-12-25] Class - 13 || Polity by Jeet Rana sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwayrecordedmp4.hranker.com/561/694d318d2feca20f81864102/hls/master.m3u8', '[2025-12-26] Class - 14 || Polity by Jeet Rana sir');return false;">[2025-12-26] Class - 14 || Polity by Jeet Rana sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/69516bdbb54cadeb6138982b/playlist-mpl-vod.m3u8', '[2025-12-29] Class - 15 || Polity by Jeet Rana sir');return false;">[2025-12-29] Class - 15 || Polity by Jeet Rana sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/6952adbab54cadeb6121bb73/playlist-mpl-vod.m3u8', '[2025-12-30] Class - 16 || Polity by Jeet Rana sir');return false;">[2025-12-30] Class - 16 || Polity by Jeet Rana sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/6953c4abb54cadeb61024dde/playlist-mpl-vod.m3u8', '[2026-01-01] Class - 17 || Polity by Jeet Rana sir');return false;">[2026-01-01] Class - 17 || Polity by Jeet Rana sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/69575690c1e281b464ee8ef4/playlist-mpl-vod.m3u8', '[2026-01-02] Class - 18 || Polity by Jeet Rana sir');return false;">[2026-01-02] Class - 18 || Polity by Jeet Rana sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/695803809ed6d5d242e0371e/playlist-mpl-vod.m3u8', '[2026-01-03] Class - 19 || Polity by Jeet Rana sir');return false;">[2026-01-03] Class - 19 || Polity by Jeet Rana sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/6958f0eb9ed6d5d242d1e1a3/playlist-mpl-vod.m3u8', '[2026-01-03] Class - 20 || Polity by Jeet Rana sir');return false;">[2026-01-03] Class - 20 || Polity by Jeet Rana sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/695b47379ed6d5d242a84f7c/playlist-mpl-vod.m3u8', '[2026-01-05] Class - 21 || Polity by Jeet Rana sir');return false;">[2026-01-05] Class - 21 || Polity by Jeet Rana sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/695d25112feca20f81d2d8d1/playlist-mpl-vod.m3u8', '[2026-01-07] Class - 22 || Polity by Jeet Rana sir');return false;">[2026-01-07] Class - 22 || Polity by Jeet Rana sir</a></div></div>
+            <div class="topic-block">
+                <div class="topic-title" onclick="toggleTopic('videos-topic-6', this)">
+                    <span class="topic-arrow">▶</span>
+                    <span class="topic-name">Verbal</span>
+                    <span class="topic-count">(8)</span>
+                </div>
+                <div class="topic-content" id="videos-topic-6" style="display:none;">
+            <a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/69516154b54cadeb61eb1be4/playlist-mpl-vod.m3u8', '[2025-12-29] CLASS-15 || Alphabet Test (वर्णमाला परिक्षण)-01 | by Deepak Sir');return false;">[2025-12-29] CLASS-15 || Alphabet Test (वर्णमाला परिक्षण)-01 | by Deepak Sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/6952581eb54cadeb610a6d17/playlist-mpl-vod.m3u8', '[2025-12-31] CLASS-16 || Alphabet Test (वर्णमाला परिक्षण)-02 | by Deepak Sir');return false;">[2025-12-31] CLASS-16 || Alphabet Test (वर्णमाला परिक्षण)-02 | by Deepak Sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/69555d89c1e281b4643c0cfb/playlist-mpl-vod.m3u8', '[2026-01-01] CLASS-17 || Alphabet Test (वर्णमाला परिक्षण)-03 | by Deepak Sir');return false;">[2026-01-01] CLASS-17 || Alphabet Test (वर्णमाला परिक्षण)-03 | by Deepak Sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/6956ae21c1e281b46488c56a/playlist-mpl-vod.m3u8', '[2026-01-02] CLASS-18 || Alphabet Test (वर्णमाला परिक्षण)-04 | by Deepak Sir');return false;">[2026-01-02] CLASS-18 || Alphabet Test (वर्णमाला परिक्षण)-04 | by Deepak Sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/695794e6c1e281b46416172c/playlist-mpl-vod.m3u8', '[2026-01-05] CLASS-19 || Alphabetical Series (वर्णमाला श्रंखला) | by Deepak Sir');return false;">[2026-01-05] CLASS-19 || Alphabetical Series (वर्णमाला श्रंखला) | by Deepak Sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/695b74279ed6d5d242b8e3a0/playlist-mpl-vod.m3u8', '[2026-01-06] CLASS-20 || Alpha-Numeric-Mix Series | by Deepak Sir');return false;">[2026-01-06] CLASS-20 || Alpha-Numeric-Mix Series | by Deepak Sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/695cb8ed2feca20f81cf5a75/playlist-mpl-vod.m3u8', '[2026-01-07] CLASS-21 || Coding Decoding (कूट लेखन)-01 | by Deepak Sir');return false;">[2026-01-07] CLASS-21 || Coding Decoding (कूट लेखन)-01 | by Deepak Sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/695e4460027f25d29e3aa2f6/playlist-mpl-vod.m3u8', '[2026-01-08] CLASS-22 || Coding Decoding (कूट लेखन)-02 | by Deepak Sir');return false;">[2026-01-08] CLASS-22 || Coding Decoding (कूट लेखन)-02 | by Deepak Sir</a></div></div>
+            <div class="topic-block">
+                <div class="topic-title" onclick="toggleTopic('videos-topic-7', this)">
+                    <span class="topic-arrow">▶</span>
+                    <span class="topic-name">HISTORY</span>
+                    <span class="topic-count">(3)</span>
+                </div>
+                <div class="topic-content" id="videos-topic-7" style="display:none;">
+            <a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/6958f9a09ed6d5d24252fd03/playlist-mpl-vod.m3u8', '[2026-01-05] Class -01 || Arrival of Portuguese (पुर्तगालियों का आगमन) by Jeet Rana sir');return false;">[2026-01-05] Class -01 || Arrival of Portuguese (पुर्तगालियों का आगमन) by Jeet Rana sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/695d1cd9027f25d29e2ceb67/playlist-mpl-vod.m3u8', '[2026-01-07] Class -02 || Arrival of Portuguese (पुर्तगालियों का आगमन) by Jeet Rana sir');return false;">[2026-01-07] Class -02 || Arrival of Portuguese (पुर्तगालियों का आगमन) by Jeet Rana sir</a><a href="#" class="list-item" onclick="playVideo('https://selectionwaylive.hranker.com/561/695e474b027f25d29e73ea07/playlist-mpl-vod.m3u8', '[2026-01-08] Class -03 || Modern History (आधुनिक भारत) by Jeet Rana sir');return false;">[2026-01-08] Class -03 || Modern History (आधुनिक भारत) by Jeet Rana sir</a></div></div>
+            </div>
+        </div>
+        <div id="pdfs-tab" class="tab-content">
+            <div class="list-box">
+                
+            <div class="topic-block">
+                <div class="topic-title" onclick="toggleTopic('pdfs-topic-1', this)">
+                    <span class="topic-arrow">▶</span>
+                    <span class="topic-name">Arithmetic</span>
+                    <span class="topic-count">(22)</span>
+                </div>
+                <div class="topic-content" id="pdfs-topic-1" style="display:none;">
+            <a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/gd%20clas%201%20board%20pdf.pdf', '[ClassPDF] [2025-12-08] Class - 01 || Number System (संख्या पद्धति) by Gagan sir - gd class 1 board pdf');return false;">[ClassPDF] [2025-12-08] Class - 01 || Number System (संख्या पद्धति) by Gagan sir - gd class 1 board pdf</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/ssc%20gd%20number%20systum%20class%202%20board%20pdf.pdf', '[ClassPDF] [2025-12-09] Class - 02 || Number System (संख्या पद्धति) by Gagan sir - ssc gd number system class 2 board pdf');return false;">[ClassPDF] [2025-12-09] Class - 02 || Number System (संख्या पद्धति) by Gagan sir - ssc gd number system class 2 board pdf</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/GD%20CLASS%203%20BOARD%20PDF.pdf', '[ClassPDF] [2025-12-10] Class - 03   || Number System (संख्या पद्धति) by Gagan sir - GD CLASS 3 BOARD PDF');return false;">[ClassPDF] [2025-12-10] Class - 03   || Number System (संख्या पद्धति) by Gagan sir - GD CLASS 3 BOARD PDF</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/ap-gp-board-pdf.pdf', '[ClassPDF] [2025-12-11] Class - 01 || Sequence and Series ( अनुक्रम और श्रेणी ) by Gagan sir |GD BATCH - ap gp board pdf');return false;">[ClassPDF] [2025-12-11] Class - 01 || Sequence and Series ( अनुक्रम और श्रेणी ) by Gagan sir |GD BATCH - ap gp board pdf</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/upsi%20gd%20class%202%20board%20pdf.pdf', '[ClassPDF] [2025-12-12] Class - 02 || Sequence and Series ( अनुक्रम और श्रेणी ) by Gagan sir - ap gp class 2 board pdf');return false;">[ClassPDF] [2025-12-12] Class - 02 || Sequence and Series ( अनुक्रम और श्रेणी ) by Gagan sir - ap gp class 2 board pdf</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/sequence%20and%20series%20class%203%20board%20pdf.pdf', '[ClassPDF] [2025-12-15] Class - 03 || Sequence and Series ( अनुक्रम और श्रेणी ) by Gagan sir - sequence and series class 3 board pdf');return false;">[ClassPDF] [2025-12-15] Class - 03 || Sequence and Series ( अनुक्रम और श्रेणी ) by Gagan sir - sequence and series class 3 board pdf</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/sequence%20series%20class%204%20board%20pdf.pdf', '[ClassPDF] [2025-12-16] Class - 04 || Number System (संख्या पद्धति) || by Gagan sir - sequence series class 4 board pdf');return false;">[ClassPDF] [2025-12-16] Class - 04 || Number System (संख्या पद्धति) || by Gagan sir - sequence series class 4 board pdf</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/ap%20gp%20class%205.pdf', '[ClassPDF] [2025-12-17] Class - 05 || Number System (संख्या पद्धति) || by Gagan sir - ap gp class 5');return false;">[ClassPDF] [2025-12-17] Class - 05 || Number System (संख्या पद्धति) || by Gagan sir - ap gp class 5</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/number%20system%20class%206%20board.pdf', '[ClassPDF] [2025-12-18] Class - 06 || Number System (संख्या पद्धति) || by Gagan sir - number system class 6 board');return false;">[ClassPDF] [2025-12-18] Class - 06 || Number System (संख्या पद्धति) || by Gagan sir - number system class 6 board</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/number%20system%20board%20pdf.pdf', '[ClassPDF] [2025-12-19] Class - 07 || Number System (संख्या पद्धति) || by Gagan sir - number system board pdf');return false;">[ClassPDF] [2025-12-19] Class - 07 || Number System (संख्या पद्धति) || by Gagan sir - number system board pdf</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/gd%20and%20upsi%20lcm%20hcf%20class%201%20board%20pdf.pdf', '[ClassPDF] [2025-12-23] Class - 08 || LCM and HCF (ल.स.प.और म.स.प.) || by Gagan sir - lcm hcf class 1 board pdf');return false;">[ClassPDF] [2025-12-23] Class - 08 || LCM and HCF (ल.स.प.और म.स.प.) || by Gagan sir - lcm hcf class 1 board pdf</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/class%209%20lcm%20hcf%20pdf.pdf', '[ClassPDF] [2025-12-24] Class - 09 || LCM and HCF (ल.स.प.और म.स.प.) || by Gagan sir - class 9 lcm hcf pdf');return false;">[ClassPDF] [2025-12-24] Class - 09 || LCM and HCF (ल.स.प.और म.स.प.) || by Gagan sir - class 9 lcm hcf pdf</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/class%2010%20cm%20hcf%20%20board%20pdf%20.pdf', '[ClassPDF] [2025-12-25] Class - 10 || LCM and HCF (ल.स.प.और म.स.प.) || by Gagan sir - class 10 cm hcf  board pdf');return false;">[ClassPDF] [2025-12-25] Class - 10 || LCM and HCF (ल.स.प.और म.स.प.) || by Gagan sir - class 10 cm hcf  board pdf</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/class%2011%20lcm%20hcf%20board%20pdf%20.pdf', '[ClassPDF] [2025-12-26] Class - 11 || LCM and HCF (ल.स.प.और म.स.प.) || by Gagan sir - class 11 lcm hcf board pdf');return false;">[ClassPDF] [2025-12-26] Class - 11 || LCM and HCF (ल.स.प.और म.स.प.) || by Gagan sir - class 11 lcm hcf board pdf</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/class%201%20simplification.pdf', '[ClassPDF] [2025-12-30] Class - 01 || Simplification (सरलीकरण) || by Gagan sir - class 1 simplification');return false;">[ClassPDF] [2025-12-30] Class - 01 || Simplification (सरलीकरण) || by Gagan sir - class 1 simplification</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/class%202%20simplification.pdf', '[ClassPDF] [2025-12-31] Class - 02 || Simplification (सरलीकरण) || by Gagan sir - class 2 simplification');return false;">[ClassPDF] [2025-12-31] Class - 02 || Simplification (सरलीकरण) || by Gagan sir - class 2 simplification</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/class%203%20simplification.pdf', '[ClassPDF] [2026-01-02] Class - 03 || Simplification (सरलीकरण) || by Gagan sir - class 3 simplification');return false;">[ClassPDF] [2026-01-02] Class - 03 || Simplification (सरलीकरण) || by Gagan sir - class 3 simplification</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/percentage%20class%2001%20%20board%20pdf.pdf', '[ClassPDF] [2026-01-02] Class -01 || Percentage (प्रतिशत) | by Gagan sir - percentage class 01  board pdf');return false;">[ClassPDF] [2026-01-02] Class -01 || Percentage (प्रतिशत) | by Gagan sir - percentage class 01  board pdf</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/percentage%20class%202%20%20board%20pdf.pdf', '[ClassPDF] [2026-01-05] Class -02 || Percentage (प्रतिशत) | by Gagan sir - percentage class 2  board pdf');return false;">[ClassPDF] [2026-01-05] Class -02 || Percentage (प्रतिशत) | by Gagan sir - percentage class 2  board pdf</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/percentage%20class%2003.pdf', '[ClassPDF] [2026-01-06] Class -03 || Percentage (प्रतिशत) | by Gagan sir - percentage class 03');return false;">[ClassPDF] [2026-01-06] Class -03 || Percentage (प्रतिशत) | by Gagan sir - percentage class 03</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/pecentage%20class%204%20%20board%20pdf.pdf', '[ClassPDF] [2026-01-07] Class -04 || Percentage (प्रतिशत) | by Gagan sir - pecentage class 4  board pdf');return false;">[ClassPDF] [2026-01-07] Class -04 || Percentage (प्रतिशत) | by Gagan sir - pecentage class 4  board pdf</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/percentage%20class%205%20%20board%20pdf.pdf', '[ClassPDF] [2026-01-08] Class -05 || Percentage (प्रतिशत) | by Gagan sir - percentage class 5  board pdf');return false;">[ClassPDF] [2026-01-08] Class -05 || Percentage (प्रतिशत) | by Gagan sir - percentage class 5  board pdf</a></div></div>
+            <div class="topic-block">
+                <div class="topic-title" onclick="toggleTopic('pdfs-topic-2', this)">
+                    <span class="topic-arrow">▶</span>
+                    <span class="topic-name">Non - Verbal</span>
+                    <span class="topic-count">(14)</span>
+                </div>
+                <div class="topic-content" id="pdfs-topic-2" style="display:none;">
+            <a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/SSC%20GD%20Counting%20Figure%20Class-01.pdf', '[ClassPDF] [2025-12-08] Class - 01 || Counting Figure ( आकृति गिनना ) by Deepak sir - SSC GD Counting Figure Class-01');return false;">[ClassPDF] [2025-12-08] Class - 01 || Counting Figure ( आकृति गिनना ) by Deepak sir - SSC GD Counting Figure Class-01</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/SSC%20GD%20Counting%20Figure%20Class%2002.pdf', '[ClassPDF] [2025-12-09] Class - 02 || Counting Figure ( आकृति गिनना ) by Deepak sir - SSC GD Counting Figure Class 02');return false;">[ClassPDF] [2025-12-09] Class - 02 || Counting Figure ( आकृति गिनना ) by Deepak sir - SSC GD Counting Figure Class 02</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/SSC%20GD%20Counting%20Figure%20class%2003.pdf', '[ClassPDF] [2025-12-10] Class - 03 || Counting Figure ( आकृति गिनना ) by Deepak sir - SSC GD Counting Figure class 03');return false;">[ClassPDF] [2025-12-10] Class - 03 || Counting Figure ( आकृति गिनना ) by Deepak sir - SSC GD Counting Figure class 03</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/SSC%20GD%20Counting%20Figure-04.pdf', '[ClassPDF] [2025-12-11] Class - 04 || Counting Figure ( आकृति गिनना ) by Deepak sir - SSC GD Counting Figure-04');return false;">[ClassPDF] [2025-12-11] Class - 04 || Counting Figure ( आकृति गिनना ) by Deepak sir - SSC GD Counting Figure-04</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/SSC%20GD%20Counting%20Figure%20Class-05.pdf', '[ClassPDF] [2025-12-12] Class - 05 || Counting Figure ( आकृति गिनना ) by Deepak sir - SSC GD Counting Figure Class-05');return false;">[ClassPDF] [2025-12-12] Class - 05 || Counting Figure ( आकृति गिनना ) by Deepak sir - SSC GD Counting Figure Class-05</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/SSC%20GD%20Mirror%20&%20Water%20Image%20Class-06.pdf', '[ClassPDF] [2025-12-15] CLASS-06 || MIRROR & WATER IMAGE (दर्पण व जल प्रतिबिम्ब) - SSC GD Mirror & Water Image Class-06');return false;">[ClassPDF] [2025-12-15] CLASS-06 || MIRROR & WATER IMAGE (दर्पण व जल प्रतिबिम्ब) - SSC GD Mirror & Water Image Class-06</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Mirror%20and%20Water%20Image%20Class%2007.pdf', '[ClassPDF] [2025-12-16] CLASS-07 || MIRROR & WATER IMAGE (दर्पण व जल प्रतिबिम्ब) - Mirror and Water Image Class 07');return false;">[ClassPDF] [2025-12-16] CLASS-07 || MIRROR & WATER IMAGE (दर्पण व जल प्रतिबिम्ब) - Mirror and Water Image Class 07</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Figure%20Analogy%20Class%2008.pdf', '[ClassPDF] [2025-12-17] CLASS-08 || FIGURE ANALOGY (आकृति मे सादृश्यता) - Figure Analogy Class 08');return false;">[ClassPDF] [2025-12-17] CLASS-08 || FIGURE ANALOGY (आकृति मे सादृश्यता) - Figure Analogy Class 08</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/SSC%20GD%20Figure%20Classification.pdf', '[ClassPDF] [2025-12-22] CLASS-09 || FIGURE CLASSIFICATION (आकृति मे वर्गीकरण) | by Deepak Sir - SSC GD Figure Classification');return false;">[ClassPDF] [2025-12-22] CLASS-09 || FIGURE CLASSIFICATION (आकृति मे वर्गीकरण) | by Deepak Sir - SSC GD Figure Classification</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Class-10%20%20Hidden%20&%20Completion%20Figure.pdf', '[ClassPDF] [2025-12-23] CLASS-10 || Hidden & Figure Completion (छिपी हुई और आकृति पूरी करना) | by Deepak Sir - Class 10  Hidden & Completion Figure');return false;">[ClassPDF] [2025-12-23] CLASS-10 || Hidden & Figure Completion (छिपी हुई और आकृति पूरी करना) | by Deepak Sir - Class 10  Hidden & Completion Figure</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Paper%20Cutting%20&%20folding%20pdf.pdf', '[ClassPDF] [2025-12-24] CLASS-11 || Paper Cutting & Folding (कागज़ काटना व मोड़ना) | by Deepak Sir - Paper Cutting & folding pdf');return false;">[ClassPDF] [2025-12-24] CLASS-11 || Paper Cutting & Folding (कागज़ काटना व मोड़ना) | by Deepak Sir - Paper Cutting & folding pdf</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Class-12%20!!%20Venn%20Diagram-01%20By%20Deepak%20Sir.pdf', '[ClassPDF] [2025-12-25] CLASS-12 || Venn Diagram (वेन आलेख)-01 | by Deepak Sir - Venn Diagram 01 By Deepak Sir');return false;">[ClassPDF] [2025-12-25] CLASS-12 || Venn Diagram (वेन आलेख)-01 | by Deepak Sir - Venn Diagram 01 By Deepak Sir</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Class-13%20!!%20Venn%20Diagram-02%20By%20Deepak%20Sir.pdf', '[ClassPDF] [2025-12-26] CLASS-13 || Venn Diagram (वेन आलेख)-02 | by Deepak Sir - Venn Diagram 02 By Deepak Sir');return false;">[ClassPDF] [2025-12-26] CLASS-13 || Venn Diagram (वेन आलेख)-02 | by Deepak Sir - Venn Diagram 02 By Deepak Sir</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Class-14%20!!%20Venn%20Diagram-03%20By%20Deepak%20Sir.pdf', '[ClassPDF] [2025-12-27] CLASS-14 || Venn Diagram (वेन आलेख)-03 | by Deepak Sir - Venn Diagram 03 By Deepak Sir');return false;">[ClassPDF] [2025-12-27] CLASS-14 || Venn Diagram (वेन आलेख)-03 | by Deepak Sir - Venn Diagram 03 By Deepak Sir</a></div></div>
+            <div class="topic-block">
+                <div class="topic-title" onclick="toggleTopic('pdfs-topic-3', this)">
+                    <span class="topic-arrow">▶</span>
+                    <span class="topic-name">Hindi</span>
+                    <span class="topic-count">(21)</span>
+                </div>
+                <div class="topic-content" id="pdfs-topic-3" style="display:none;">
+            <a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/sangya%20class%2001.pdf', '[ClassPDF] [2025-12-08] Class - 01 || संज्ञा  | Hindi by Vikas Sir - sangya class 01');return false;">[ClassPDF] [2025-12-08] Class - 01 || संज्ञा  | Hindi by Vikas Sir - sangya class 01</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%B5%E0%A4%A8%E0%A4%BE%E0%A4%AE.pdf', '[ClassPDF] [2025-12-09] Class - 02 || सर्वनाम | Hindi by Vikas Sir - सर्वनाम');return false;">[ClassPDF] [2025-12-09] Class - 02 || सर्वनाम | Hindi by Vikas Sir - सर्वनाम</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%AF%E0%A4%BE.pdf', '[ClassPDF] [2025-12-10] Class - 03 || क्रिया | Hindi by Vikas Sir - क्रिया');return false;">[ClassPDF] [2025-12-10] Class - 03 || क्रिया | Hindi by Vikas Sir - क्रिया</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%AF%E0%A4%BE%20part%2001.pdf', '[ClassPDF] [2025-12-11] Class - 04 || क्रिया | Hindi by Vikas Sir - क्रिया part 01');return false;">[ClassPDF] [2025-12-11] Class - 04 || क्रिया | Hindi by Vikas Sir - क्रिया part 01</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/%E0%A4%B5%E0%A4%BF%E0%A4%B6%E0%A5%87%E0%A4%B7%E0%A4%A3.pdf', '[ClassPDF] [2025-12-12] Class - 05 || विशेषण| Hindi by Vikas Sir - विशेषण');return false;">[ClassPDF] [2025-12-12] Class - 05 || विशेषण| Hindi by Vikas Sir - विशेषण</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Visheshan.pdf', '[ClassPDF] [2025-12-15] Class - 06 || विशेषण| Hindi by Vikas Sir - Visheshan');return false;">[ClassPDF] [2025-12-15] Class - 06 || विशेषण| Hindi by Vikas Sir - Visheshan</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Avyay_.pdf', '[ClassPDF] [2025-12-16] Class - 07 || अव्यय 01 || Hindi by Vikas Sir - Avyay');return false;">[ClassPDF] [2025-12-16] Class - 07 || अव्यय 01 || Hindi by Vikas Sir - Avyay</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Avyay%20class%2002.pdf', '[ClassPDF] [2025-12-19] Class - 08 || अव्यय 02 || Hindi by Vikas Sir - Avyay class 02');return false;">[ClassPDF] [2025-12-19] Class - 08 || अव्यय 02 || Hindi by Vikas Sir - Avyay class 02</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/vaky%2001.pdf', '[ClassPDF] [2025-12-22] Class - 09 || वाक्य 01 || Hindi by Vikas Sir - vaky 01');return false;">[ClassPDF] [2025-12-22] Class - 09 || वाक्य 01 || Hindi by Vikas Sir - vaky 01</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/vaky%20class%2002.pdf', '[ClassPDF] [2025-12-23] Class - 10 || वाक्य 02 || Hindi by Vikas Sir - vaky class 02');return false;">[ClassPDF] [2025-12-23] Class - 10 || वाक्य 02 || Hindi by Vikas Sir - vaky class 02</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/vachy%2001.pdf', '[ClassPDF] [2025-12-24] Class - 11 || वाच्य 01 || Hindi by Vikas Sir - vachy 01');return false;">[ClassPDF] [2025-12-24] Class - 11 || वाच्य 01 || Hindi by Vikas Sir - vachy 01</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/vachy%2002%20.pdf', '[ClassPDF] [2025-12-25] Class - 12 || वाच्य 02 || Hindi by Vikas Sir - vachy 02');return false;">[ClassPDF] [2025-12-25] Class - 12 || वाच्य 02 || Hindi by Vikas Sir - vachy 02</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/kaal%20class%20.pdf', '[ClassPDF] [2025-12-26] Class - 13 || वाच्य 03 || Hindi by Vikas Sir - kaal class');return false;">[ClassPDF] [2025-12-26] Class - 13 || वाच्य 03 || Hindi by Vikas Sir - kaal class</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/kaal%20class%2002.pdf', '[ClassPDF] [2025-12-29] Class - 14 || वाच्य 04 || Hindi by Vikas Sir - kaal class 02');return false;">[ClassPDF] [2025-12-29] Class - 14 || वाच्य 04 || Hindi by Vikas Sir - kaal class 02</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/karak%20class%2001.pdf', '[ClassPDF] [2025-12-30] Class - 15 || वाच्य 05 || Hindi by Vikas Sir - karak class 01');return false;">[ClassPDF] [2025-12-30] Class - 15 || वाच्य 05 || Hindi by Vikas Sir - karak class 01</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/karak%2002.pdf', '[ClassPDF] [2025-12-31] Class - 16 || वाच्य 06 || Hindi by Vikas Sir - karak 02');return false;">[ClassPDF] [2025-12-31] Class - 16 || वाच्य 06 || Hindi by Vikas Sir - karak 02</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/shbd%20bhed%20class%2001.pdf', '[ClassPDF] [2026-01-02] Class - 17 || वाच्य 07 || Hindi by Vikas Sir - shbd bhed class 01');return false;">[ClassPDF] [2026-01-02] Class - 17 || वाच्य 07 || Hindi by Vikas Sir - shbd bhed class 01</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/shabd%20bhed%20class%2001%20%20pdf.pdf', '[ClassPDF] [2026-01-05] Class - 18 || वाच्य 08 || Hindi by Vikas Sir - shabd bhed class 01  pdf');return false;">[ClassPDF] [2026-01-05] Class - 18 || वाच्य 08 || Hindi by Vikas Sir - shabd bhed class 01  pdf</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/paryayvachi.pdf', '[ClassPDF] [2026-01-06] Class - 17 || पर्यायवाची 01 || Hindi by Vikas sir - paryayvachi');return false;">[ClassPDF] [2026-01-06] Class - 17 || पर्यायवाची 01 || Hindi by Vikas sir - paryayvachi</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/samrupi%20shabd%20ok.pdf', '[ClassPDF] [2026-01-07] Class - 18 || श्रुतिसम भिन्नार्थक शब्द 01 || Hindi by Vikas sir - samrupi shabd');return false;">[ClassPDF] [2026-01-07] Class - 18 || श्रुतिसम भिन्नार्थक शब्द 01 || Hindi by Vikas sir - samrupi shabd</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/vilom%20shabd.pdf', '[ClassPDF] [2026-01-08] Class - 19 || श्रुतिसम भिन्नार्थक शब्द 02 || Hindi by Vikas sir - vilom shabd');return false;">[ClassPDF] [2026-01-08] Class - 19 || श्रुतिसम भिन्नार्थक शब्द 02 || Hindi by Vikas sir - vilom shabd</a></div></div>
+            <div class="topic-block">
+                <div class="topic-title" onclick="toggleTopic('pdfs-topic-4', this)">
+                    <span class="topic-arrow">▶</span>
+                    <span class="topic-name">POLITY</span>
+                    <span class="topic-count">(22)</span>
+                </div>
+                <div class="topic-content" id="pdfs-topic-4" style="display:none;">
+            <a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Polity%20Class%2001.pdf', '[ClassPDF] [2025-12-08] Class - 01 || Development of Consitution 01 || Polity by Jeet Rana sir - Polity Class 01');return false;">[ClassPDF] [2025-12-08] Class - 01 || Development of Consitution 01 || Polity by Jeet Rana sir - Polity Class 01</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Polity%20class%2002%20board%20pdf.pdf', '[ClassPDF] [2025-12-09] Class - 02 || Development of Consitution 02 || Polity by Jeet Rana sir - Polity class 02 board pdf');return false;">[ClassPDF] [2025-12-09] Class - 02 || Development of Consitution 02 || Polity by Jeet Rana sir - Polity class 02 board pdf</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Charter%20Act%20.pdf', '[ClassPDF] [2025-12-10] Class - 03 || Development of Consitution 03 || Polity by Jeet Rana sir - Charter Act');return false;">[ClassPDF] [2025-12-10] Class - 03 || Development of Consitution 03 || Polity by Jeet Rana sir - Charter Act</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Modern%20India%20Act.pdf', '[ClassPDF] [2025-12-11] Class - 04 || Development of Consitution 04 || Polity by Jeet Rana sir - Modern India Act');return false;">[ClassPDF] [2025-12-11] Class - 04 || Development of Consitution 04 || Polity by Jeet Rana sir - Modern India Act</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Simon%20Commission.pdf', '[ClassPDF] [2025-12-12] Class - 05 || Development of Consitution 05 || Polity by Jeet Rana sir - Simon Commission');return false;">[ClassPDF] [2025-12-12] Class - 05 || Development of Consitution 05 || Polity by Jeet Rana sir - Simon Commission</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/1935%20ACT.pdf', '[ClassPDF] [2025-12-15] Class - 06 || Development of Consitution 06 || Polity by Jeet Rana sir - 1935 ACT');return false;">[ClassPDF] [2025-12-15] Class - 06 || Development of Consitution 06 || Polity by Jeet Rana sir - 1935 ACT</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/August%20Offer.pdf', '[ClassPDF] [2025-12-16] Class - 07 || Development of Consitution 07 || Polity by Jeet Rana sir - August Offer');return false;">[ClassPDF] [2025-12-16] Class - 07 || Development of Consitution 07 || Polity by Jeet Rana sir - August Offer</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Cabinet%20act.pdf', '[ClassPDF] [2025-12-17] Class - 08 || Making of Consitution 01 || Polity by Jeet Rana sir - Cabinet act');return false;">[ClassPDF] [2025-12-17] Class - 08 || Making of Consitution 01 || Polity by Jeet Rana sir - Cabinet act</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/constituent%20assembly.pdf', '[ClassPDF] [2025-12-20] Class - 09 || Making of Consitution 02 || Polity by Jeet Rana sir - constituent assembly');return false;">[ClassPDF] [2025-12-20] Class - 09 || Making of Consitution 02 || Polity by Jeet Rana sir - constituent assembly</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Feature%20of%20constitution%20pdf.pdf', '[ClassPDF] [2025-12-22] Class - 10 || Making of Consitution 03 || Polity by Jeet Rana sir - Feature of constitution pdf');return false;">[ClassPDF] [2025-12-22] Class - 10 || Making of Consitution 03 || Polity by Jeet Rana sir - Feature of constitution pdf</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Foreign%20Sources.pdf', '[ClassPDF] [2025-12-23] Class - 11 || Polity by Jeet Rana sir - Foreign Sources');return false;">[ClassPDF] [2025-12-23] Class - 11 || Polity by Jeet Rana sir - Foreign Sources</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Preamble.pdf', '[ClassPDF] [2025-12-24] Class - 12 || Polity by Jeet Rana sir - Preamble');return false;">[ClassPDF] [2025-12-24] Class - 12 || Polity by Jeet Rana sir - Preamble</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Schedules.pdf', '[ClassPDF] [2025-12-25] Class - 13 || Polity by Jeet Rana sir - Schedules');return false;">[ClassPDF] [2025-12-25] Class - 13 || Polity by Jeet Rana sir - Schedules</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Part%20of%20%20Indian%20Constitution.pdf', '[ClassPDF] [2025-12-26] Class - 14 || Polity by Jeet Rana sir - Part of  Indian Constitution');return false;">[ClassPDF] [2025-12-26] Class - 14 || Polity by Jeet Rana sir - Part of  Indian Constitution</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Indian%20States.pdf', '[ClassPDF] [2025-12-29] Class - 15 || Polity by Jeet Rana sir - Indian States');return false;">[ClassPDF] [2025-12-29] Class - 15 || Polity by Jeet Rana sir - Indian States</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Citizenship.pdf', '[ClassPDF] [2025-12-30] Class - 16 || Polity by Jeet Rana sir - Citizenship');return false;">[ClassPDF] [2025-12-30] Class - 16 || Polity by Jeet Rana sir - Citizenship</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Class%2017%20Polity%20PDF.pdf', '[ClassPDF] [2026-01-01] Class - 17 || Polity by Jeet Rana sir - Class 17 Polity PDF');return false;">[ClassPDF] [2026-01-01] Class - 17 || Polity by Jeet Rana sir - Class 17 Polity PDF</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/polity%20class%2018%20pdf.pdf', '[ClassPDF] [2026-01-02] Class - 18 || Polity by Jeet Rana sir - polity class 18 pdf');return false;">[ClassPDF] [2026-01-02] Class - 18 || Polity by Jeet Rana sir - polity class 18 pdf</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Polity%20Class%2018_.pdf', '[ClassPDF] [2026-01-03] Class - 19 || Polity by Jeet Rana sir - Polity Class 18 pdf');return false;">[ClassPDF] [2026-01-03] Class - 19 || Polity by Jeet Rana sir - Polity Class 18 pdf</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Modern%2001.pdf', '[ClassPDF] [2026-01-03] Class - 20 || Polity by Jeet Rana sir - Modern 01');return false;">[ClassPDF] [2026-01-03] Class - 20 || Polity by Jeet Rana sir - Modern 01</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Fundamental%20Rights%20BOARD%20PDF.pdf', '[ClassPDF] [2026-01-05] Class - 21 || Polity by Jeet Rana sir - Fundamental Rights BOARD PDF');return false;">[ClassPDF] [2026-01-05] Class - 21 || Polity by Jeet Rana sir - Fundamental Rights BOARD PDF</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Fundamental%20Rights%202.pdf', '[ClassPDF] [2026-01-07] Class - 22 || Polity by Jeet Rana sir - Fundamental Rights 2');return false;">[ClassPDF] [2026-01-07] Class - 22 || Polity by Jeet Rana sir - Fundamental Rights 2</a></div></div>
+            <div class="topic-block">
+                <div class="topic-title" onclick="toggleTopic('pdfs-topic-5', this)">
+                    <span class="topic-arrow">▶</span>
+                    <span class="topic-name">Sheets Mathematics</span>
+                    <span class="topic-count">(6)</span>
+                </div>
+                <div class="topic-content" id="pdfs-topic-5" style="display:none;">
+            <a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Number%20System%20Sheet%2001.pdf', '[2025-12-10] Number System Sheet 01');return false;">[2025-12-10] Number System Sheet 01</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Sequence%20and%20Series%20Sheet%2001.pdf', '[2025-12-12] Sequence and Series Sheet 01');return false;">[2025-12-12] Sequence and Series Sheet 01</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Number%20System%20Sheet.pdf', '[2025-12-18] Number System Sheet');return false;">[2025-12-18] Number System Sheet</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/LCM%20and%20HCF%20sheet.pdf', '[2025-12-24] LCM and HCF sheet');return false;">[2025-12-24] LCM and HCF sheet</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Simplification%20Sheet.pdf', '[2025-12-31] Simplification Sheet');return false;">[2025-12-31] Simplification Sheet</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/1767682086332-UPSI_Percentage_FINAL___1_.pdf', '[2026-01-06] Percentage sheet');return false;">[2026-01-06] Percentage sheet</a></div></div>
+            <div class="topic-block">
+                <div class="topic-title" onclick="toggleTopic('pdfs-topic-6', this)">
+                    <span class="topic-arrow">▶</span>
+                    <span class="topic-name">Sheets Reasoning</span>
+                    <span class="topic-count">(7)</span>
+                </div>
+                <div class="topic-content" id="pdfs-topic-6" style="display:none;">
+            <a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Counting%20Figure%20Class%20Room%20Sheet.pdf', '[2025-12-13] Class Room Sheet (Counting Figure)');return false;">[2025-12-13] Class Room Sheet (Counting Figure)</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/CLASSROOM%20SHEET%20(Figure%20Analogy).pdf', '[2025-12-31] CLASSROOM SHEET (Figure Analogy)');return false;">[2025-12-31] CLASSROOM SHEET (Figure Analogy)</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/CLASSROOM%20SHEET%20(FIGURE%20CLASSIFICATION).pdf', '[2026-01-02] CLASSROOM SHEET (FIGURE CLASSIFICATION)');return false;">[2026-01-02] CLASSROOM SHEET (FIGURE CLASSIFICATION)</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/CLASSROOM%20SHEET%20(Venn%20Diagram).pdf', '[2026-01-02] CLASSROOM SHEET (Venn Diagram)');return false;">[2026-01-02] CLASSROOM SHEET (Venn Diagram)</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/CLASSROOM%20SHEET%20(Mirror%20Image%20&%20Water%20Image).pdf', '[2026-01-02] CLASSROOM SHEET (Mirror Image and Water Image)');return false;">[2026-01-02] CLASSROOM SHEET (Mirror Image and Water Image)</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/CLASSROOM%20SHEET%20(ALPHABET%20TEST%20GD).pdf', '[2026-01-07] CLASSROOM SHEET (ALPHABET TEST GD)');return false;">[2026-01-07] CLASSROOM SHEET (ALPHABET TEST GD)</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/HomeWork%20Sheet%20(Paper%20Cutting%20&%20Folding).pdf', '[2026-01-07] HomeWork Sheet (Paper Cutting & Folding)');return false;">[2026-01-07] HomeWork Sheet (Paper Cutting & Folding)</a></div></div>
+            <div class="topic-block">
+                <div class="topic-title" onclick="toggleTopic('pdfs-topic-7', this)">
+                    <span class="topic-arrow">▶</span>
+                    <span class="topic-name">Verbal</span>
+                    <span class="topic-count">(7)</span>
+                </div>
+                <div class="topic-content" id="pdfs-topic-7" style="display:none;">
+            <a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Class-15%20!!%20Alphabet%20Test-01%20By%20Deepak%20Sir.pdf', '[ClassPDF] [2025-12-29] CLASS-15 || Alphabet Test (वर्णमाला परिक्षण)-01 | by Deepak Sir - Alphabet Test 01 By Deepak Sir');return false;">[ClassPDF] [2025-12-29] CLASS-15 || Alphabet Test (वर्णमाला परिक्षण)-01 | by Deepak Sir - Alphabet Test 01 By Deepak Sir</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Alphabet%20Test%20class%2002.pdf', '[ClassPDF] [2025-12-31] CLASS-16 || Alphabet Test (वर्णमाला परिक्षण)-02 | by Deepak Sir - Alphabet Test class 02');return false;">[ClassPDF] [2025-12-31] CLASS-16 || Alphabet Test (वर्णमाला परिक्षण)-02 | by Deepak Sir - Alphabet Test class 02</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Class-17%20!!%20Alphabet%20Test-03%20By%20Deepak%20Sir.pdf', '[ClassPDF] [2026-01-01] CLASS-17 || Alphabet Test (वर्णमाला परिक्षण)-03 | by Deepak Sir - Alphabet Test class 03');return false;">[ClassPDF] [2026-01-01] CLASS-17 || Alphabet Test (वर्णमाला परिक्षण)-03 | by Deepak Sir - Alphabet Test class 03</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Class-18%20!!%20Alphabet%20Test-04%20By%20Deepak%20Sir.pdf', '[ClassPDF] [2026-01-02] CLASS-18 || Alphabet Test (वर्णमाला परिक्षण)-04 | by Deepak Sir - Alphabet Test class 04');return false;">[ClassPDF] [2026-01-02] CLASS-18 || Alphabet Test (वर्णमाला परिक्षण)-04 | by Deepak Sir - Alphabet Test class 04</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Alphabatical%20Series%20board%20pdf.pdf', '[ClassPDF] [2026-01-05] CLASS-19 || Alphabetical Series (वर्णमाला श्रंखला) | by Deepak Sir - Alphabatical Series board pdf');return false;">[ClassPDF] [2026-01-05] CLASS-19 || Alphabetical Series (वर्णमाला श्रंखला) | by Deepak Sir - Alphabatical Series board pdf</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Alpha%20Numeric%20Series%20pdf.pdf', '[ClassPDF] [2026-01-06] CLASS-20 || Alpha-Numeric-Mix Series | by Deepak Sir - Alpha Numeric Series pdf');return false;">[ClassPDF] [2026-01-06] CLASS-20 || Alpha-Numeric-Mix Series | by Deepak Sir - Alpha Numeric Series pdf</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Coding%20Decoding%2001.pdf', '[ClassPDF] [2026-01-07] CLASS-21 || Coding Decoding (कूट लेखन)-01 | by Deepak Sir - Coding Decoding 01');return false;">[ClassPDF] [2026-01-07] CLASS-21 || Coding Decoding (कूट लेखन)-01 | by Deepak Sir - Coding Decoding 01</a></div></div>
+            <div class="topic-block">
+                <div class="topic-title" onclick="toggleTopic('pdfs-topic-8', this)">
+                    <span class="topic-arrow">▶</span>
+                    <span class="topic-name">HISTORY</span>
+                    <span class="topic-count">(2)</span>
+                </div>
+                <div class="topic-content" id="pdfs-topic-8" style="display:none;">
+            <a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Modern%20History%20class%2001%20board%20pdf.pdf', '[ClassPDF] [2026-01-05] Class -01 || Arrival of Portuguese (पुर्तगालियों का आगमन) by Jeet Rana sir - Modern History class 01 board pdf');return false;">[ClassPDF] [2026-01-05] Class -01 || Arrival of Portuguese (पुर्तगालियों का आगमन) by Jeet Rana sir - Modern History class 01 board pdf</a><a href="#" class="list-item" onclick="openPDF('https://selectionwayserver.hranker.com/pdfs/files/Modern%20History%20Class%2002%20Bord%20PDF.pdf', '[ClassPDF] [2026-01-07] Class -02 || Arrival of Portuguese (पुर्तगालियों का आगमन) by Jeet Rana sir - Modern History Class 02 Bord PDF');return false;">[ClassPDF] [2026-01-07] Class -02 || Arrival of Portuguese (पुर्तगालियों का आगमन) by Jeet Rana sir - Modern History Class 02 Bord PDF</a></div></div>
+            </div>
+        </div>
+        <div id="others-tab" class="tab-content">
+            <div class="list-box">
+                
+            <div class="topic-block">
+                <div class="topic-title" onclick="toggleTopic('others-topic-1', this)">
+                    <span class="topic-arrow">▶</span>
+                    <span class="topic-name">Batch Thumbnail</span>
+                    <span class="topic-count">(1)</span>
+                </div>
+                <div class="topic-content" id="others-topic-1" style="display:none;">
+            <a href="https://selectionwayserver.hranker.com/courses/banners/1764923541882-SSC_GD_2026_Batch_App_Banner_DEC_.png" target="_blank" class="list-item">Batch Thumbnail</a></div></div>
+            </div>
+        </div>
+    </div>
+    <script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
+    <script>
+        // Toggle topic function
+        function toggleTopic(topicId, element) {
+            const content = document.getElementById(topicId);
+            const arrow = element.querySelector('.topic-arrow');
+            
+            if (content.style.display === 'none' || content.style.display === '') {
+                content.style.display = 'block';
+                arrow.textContent = '▼';
+            } else {
+                content.style.display = 'none';
+                arrow.textContent = '▶';
+            }
+        }
+
+        // Theme toggle
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const themeBtn = document.querySelector('.theme-toggle');
+            themeBtn.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+            localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+        }
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            document.querySelector('.theme-toggle').textContent = '☀️';
+        }
+
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.getElementById(tabName + '-tab').classList.add('active');
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector('.tab-btn[onclick="showTab(\'' + tabName + '\')"]').classList.add('active');
+        }
+
+        function filterItems() {
+            const searchTerm = document.querySelector('.search-bar').value.toLowerCase();
+            const activeTab = document.querySelector('.tab-content.active');
+            activeTab.querySelectorAll('.list-item').forEach(item => {
+                const text = item.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // VideoJS setup
+        var player = videojs('main-video-player', {
+            controls: true,
+            autoplay: false,
+            preload: 'auto',
+            fluid: true,
+            responsive: true,
+            playbackRates: [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2]
+        });
+        player.on('loadedmetadata', function() {
+            updateDuration();
+            document.getElementById('video-duration').style.display = 'block';
+            updateQualityOptions();
+        });
+        player.on('timeupdate', updateDuration);
+
+        // Video duration
+        function updateDuration() {
+            var current = player.currentTime();
+            var total = player.duration();
+            document.getElementById('video-duration').innerText =
+                formatTime(current) + " / " + formatTime(total);
+        }
+        function formatTime(s) {
+            if (isNaN(s)) return "00:00";
+            var m = Math.floor(s / 60);
+            var sec = Math.floor(s % 60);
+            return (m < 10 ? "0" : "") + m + ":" + (sec < 10 ? "0" : "") + sec;
+        }
+
+        // Double tap seeking & keyboard shortcuts
+        let lastTap = 0;
+        player.el().addEventListener('touchstart', function(event) {
+            const currentTime = new Date().getTime();
+            const tapLength = currentTime - lastTap;
+            if (tapLength < 300 && tapLength > 0) {
+                const rect = player.el().getBoundingClientRect();
+                const x = event.touches[0].clientX - rect.left;
+                if (x < rect.width / 2) {
+                    player.currentTime(Math.max(0, player.currentTime() - 10));
+                } else {
+                    player.currentTime(Math.min(player.duration(), player.currentTime() + 10));
+                }
+            }
+            lastTap = currentTime;
+        });
+        document.addEventListener('keydown', function(event) {
+            if (document.getElementById('main-video-player').style.display !== 'none') {
+                if (event.key === 'ArrowLeft') {
+                    player.currentTime(Math.max(0, player.currentTime() - 10));
+                } else if (event.key === 'ArrowRight') {
+                    player.currentTime(Math.min(player.duration(), player.currentTime() + 10));
+                }
+            }
+        });
+
+        // Quality & speed controls
+        document.getElementById('video-speed').addEventListener('change', function() {
+            player.playbackRate(Number(this.value));
+        });
+        function updateQualityOptions() {
+            var qualitySelect = document.getElementById('video-quality');
+            if (!player.qualityLevels) {
+                qualitySelect.style.display = 'none';
+                return;
+            }
+            var levels = player.qualityLevels();
+            if (!levels || levels.length === 0) {
+                qualitySelect.style.display = 'none';
+                return;
+            }
+            qualitySelect.innerHTML = '<option value="">Auto</option>';
+            let uniqueRes = [];
+            for (let i=levels.length-1;i>=0;i--) {
+                let l = levels[i];
+                if (!uniqueRes.includes(l.height)) {
+                    uniqueRes.push(l.height);
+                    qualitySelect.innerHTML += `<option value="${l.height}">${l.height}p</option>`;
+                }
+            }
+            qualitySelect.style.display = '';
+        }
+        document.getElementById('video-quality').addEventListener('change', function() {
+            var selected = this.value;
+            var levels = player.qualityLevels();
+            for (let i=0; i<levels.length; i++) {
+                if (selected === "" || !selected) {
+                    levels[i].enabled = true;
+                } else {
+                    levels[i].enabled = (levels[i].height == selected);
+                }
+            }
+        });
+        player.ready(function() {
+            if (player.qualityLevels) {
+                player.qualityLevels().on('addqualitylevel', updateQualityOptions);
+            }
+        });
+
+        // YouTube video ID extraction (not used now, but kept for future)
+        function getYouTubeVideoId(url) {
+            url = url.replace('youtu.be/', 'youtube.com/watch?v=');
+            var regExp = /[?&]v=([^&#]*)/;
+            var match = url.match(regExp);
+            if (!match) {
+                var embedExp = /youtube.com\/embed\/([^?&]+)/;
+                match = url.match(embedExp);
+            }
+            return match && match[1] ? match[1] : null;
+        }
+
+        // Play video function
+        function playVideo(url, title) {
+            document.getElementById('video-title').textContent = title;
+            document.getElementById('video-duration').innerText = "00:00 / 00:00";
+            
+            // Handle YouTube: open in new tab to avoid embed errors
+            if (url.includes('youtube.com') || url.includes('youtu.be')) {
+                window.open(url, '_blank');
+                document.getElementById('main-video-player').style.display = 'none';
+                document.getElementById('youtube-player').style.display = 'none';
+                document.getElementById('video-title').innerHTML =
+                    '▶️ <a href="' + url +
+                    '" target="_blank" style="color:#3b82f6;">YouTube video opened in new tab</a>';
+                return;
+            }
+
+            document.getElementById('youtube-player').style.display = 'none';
+            document.getElementById('main-video-player').style.display = 'block';
+            document.getElementById('video-duration').style.display = 'block';
+            document.getElementById('video-quality').style.display = '';
+            var ext = url.split('?')[0].split('.').pop().toLowerCase();
+            if (ext == 'm3u8') {
+                player.src({src: url, type: 'application/x-mpegURL'});
+            } else if (ext == 'mp4') {
+                player.src({src: url, type: 'video/mp4'});
+            } else {
+                player.src({src: url, type: 'video/mp4'});
+            }
+            player.play().catch(function(err){
+                console.log('Play error:', err);
+            });
+        }
+
+        // PDF Modal functions
+        function openPDF(url, title) {
+            document.getElementById('pdf-frame').src = url;
+            document.getElementById('download-pdf-btn').href = url;
+            document.getElementById('pdf-modal-title').innerText = title;
+            document.getElementById('pdf-modal').style.display = 'flex';
+        }
+        function closePDF() {
+            document.getElementById('pdf-modal').style.display = 'none';
+            document.getElementById('pdf-frame').src = '';
+        }
+
+        // Auto play first video
+        window.onload = function() {
+            var firstVideo = document.querySelector('#videos-tab .list-item');
+            if(firstVideo) {
+                setTimeout(function() {
+                    firstVideo.click();
+                }, 1000);
+            }
+        };
+    </script>
+</body>
+</html>
+    

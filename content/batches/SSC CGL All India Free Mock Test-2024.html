@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSC CGL All India Free Mock Test-2024</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: #1c1c1c;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .subheading {
+            font-size: 16px;
+            margin-top: 10px;
+            color: #ccc;
+            font-weight: normal;
+        }
+
+        .subheading a {
+            color: #ffeb3b;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        #video-player {
+            margin: 20px auto;
+            width: 90%;
+            max-width: 800px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            background: #1c1c1c;
+            padding: 10px;
+        }
+
+        #url-input-container {
+            display: none;
+            margin: 20px auto;
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        #url-input-container input {
+            width: 70%;
+            padding: 10px;
+            border: 2px solid #007bff;
+            border-radius: 5px;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+
+        #url-input-container button {
+            width: 25%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        #url-input-container button:hover {
+            background: #0056b3;
+        }
+
+        .search-bar {
+            margin: 20px auto;
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #007bff;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .no-results {
+            color: red;
+            font-weight: bold;
+            margin-top: 20px;
+            text-align: center;
+            display: none;
+        }
+
+        .container {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px auto;
+            width: 90%;
+            max-width: 800px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 15px;
+            background: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            margin: 0 5px;
+        }
+
+        .tab:hover {
+            background: #007bff;
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .content {
+            display: none;
+            margin: 20px auto;
+            width: 90%;
+            max-width: 800px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .content h2 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #007bff;
+        }
+
+        .video-list, .pdf-list, .other-list {
+            text-align: left;
+        }
+
+        .video-list a, .pdf-list a, .other-list a {
+            display: block;
+            padding: 10px;
+            background: #f5f7fa;
+            margin: 5px 0;
+            border-radius: 5px;
+            text-decoration: none;
+            color: #007bff;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .video-list a:hover, .pdf-list a:hover, .other-list a:hover {
+            background: #007bff;
+            color: white;
+            transform: translateX(10px);
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 15px;
+            background: #1c1c1c;
+            color: white;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        .footer a {
+            color: #ffeb3b;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        SSC CGL All India Free Mock Test-2024
+        <div class="subheading">📥 Extracted By: <a href="https://t.me/VeerJaatOffline" target="_blank">ꪜꫀꫀ᥅ 𝙹𝙰𝙰𝚃</a></div>
+    </div>
+
+    <div id="video-player">
+        <video id="engineer-babu-player" class="video-js vjs-default-skin" controls preload="auto" width="640" height="360">
+            <p class="vjs-no-js">
+                To view this video please enable JavaScript, and consider upgrading to a web browser that
+                <a href="https://videojs.com/html5-video-support/" target="_blank">supports HTML5 video</a>
+            </p>
+        </video>
+    </div>
+
+    <div id="url-input-container">
+        <input type="text" id="url-input" placeholder="Enter video URL to play...">
+        <button onclick="playCustomUrl()">Play</button>
+    </div>
+
+    <button onclick="toggleUrlInput()" style="margin: 20px auto; padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; display: block; width: 90%; max-width: 600px;">Enter Custom URL</button>
+
+    <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search for videos, PDFs, or other resources..." oninput="filterContent()">
+    </div>
+
+    <div id="noResults" class="no-results">No results found.</div>
+
+    <div class="container">
+        <div class="tab" onclick="showContent('videos')">Videos</div>
+        <div class="tab" onclick="showContent('pdfs')">PDFs</div>
+        <div class="tab" onclick="showContent('others')">Others</div>
+    </div>
+
+    <div id="videos" class="content">
+        <h2>All Video Lectures</h2>
+        <div class="video-list">
+            
+        </div>
+    </div>
+
+    <div id="pdfs" class="content">
+        <h2>All PDFs</h2>
+        <div class="pdf-list">
+            <a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/56784057406503650_PDF.pdf" target="_blank">(Course Information and Syllabus) SSC CPO || English</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/23314525320616664_PDF.pdf" target="_blank">(Course Information and Syllabus) SSC CPO || Hindi</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/474865595188143000_PDF.pdf" target="_blank">(Course Information and Syllabus) SSC CGL || Hindi</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/358952924020479170_PDF.pdf" target="_blank">(Course Information and Syllabus) SSC CGL || English</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/311174092589852600_video_2162697.pdf" target="_blank">(General Knowledge (सामान्य ज्ञान)) अर्जुन सीरीज़ Episode - 1 | GK GS | पहला अस्त्र | Kumar Gaurav Sir | SSC Utkarsh</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/297316961775503000_video_2165044.pdf" target="_blank">(General Knowledge (सामान्य ज्ञान)) SSC CGL 2024 | अर्जुन सीरीज़ Episode - 2 | GK GS | दूसरा अस्त्र | Kumar Gaurav Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/587250625160439300_video_2166235.pdf" target="_blank">(General Knowledge (सामान्य ज्ञान)) SSC CGL 2024 | अर्जुन सीरीज़ Episode - 3 | GK GS | तीसरा अस्त्र | Kumar Gaurav Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/97115041961371100_video_2170500.pdf" target="_blank">(General Knowledge (सामान्य ज्ञान)) SSC CGL 2024 | अर्जुन सीरीज़ Episode - 4 | GK GS | चौथा अस्त्र | Kumar Gaurav Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/847695119037047400_PDF.pdf" target="_blank">(General Knowledge (सामान्य ज्ञान)) SSC CGL 2024 | अर्जुन सीरीज़ Episode - 5 | GK GS | पाँचवाँ अस्त्र | Kumar Gaurav Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/818055553699947600_video_2179441.pdf" target="_blank">(General Knowledge (सामान्य ज्ञान)) SSC CGL 2024 | अर्जुन सीरीज़ Episode - 6 | GK GS | छठा अस्त्र | Kumar Gaurav Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/434511031328534800_video_2184775.pdf" target="_blank">(General Knowledge (सामान्य ज्ञान)) SSC CGL 2024 | अर्जुन सीरीज़ Episode - 7 | GK GS || Kumar Gaurav Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/208959093260318500_video_2186046.pdf" target="_blank">(General Knowledge (सामान्य ज्ञान)) SSC CGL 2024 | अर्जुन सीरीज़ Episode - 8 | GK GS || Kumar Gaurav Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/127206994407824300_video_2187544.pdf" target="_blank">(General Knowledge (सामान्य ज्ञान)) SSC CGL 2024 | अर्जुन सीरीज़ Episode - 9 | GK GS || Kumar Gaurav Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/211343829187106620_PDF.pdf" target="_blank">(भारत का इतिहास - वरुण सर) SSC Exam 2024 | History for SSC Exam #16 | Most Important Questions | Pandav Series | Varun Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/156619796918690300_PDF.pdf" target="_blank">(भारत का इतिहास - वरुण सर) SSC Exam 2024 | History for SSC Exam #17 | Most Important Questions | Pandav Series | Varun Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/67853052342818550_video_2189517.pdf" target="_blank">(भारत का इतिहास - वरुण सर) SSC Exam 2024 | Gandhi Yug | History for SSC Exam #1 | Pandav Series | Varun Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/329362479569102100_PDF.pdf" target="_blank">(भारत का इतिहास - वरुण सर) SSC Exam 2024 | Gandhi Yug | History for SSC Exam #2 | Pandav Series | Varun Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/388086089092885760_PDF.pdf" target="_blank">(भारत का इतिहास - वरुण सर) SSC Exam 2024 | Gandhi Yug | History for SSC Exam #4 | Pandav Series | Varun Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/765635561087998100_PDF.pdf" target="_blank">(भारत का इतिहास - वरुण सर) SSC Exam 2024 | Gandhi Yug | History for SSC Exam #5 | Pandav Series | Varun Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/119248296401034960_PDF.pdf" target="_blank">(भारत का इतिहास - वरुण सर) SSC Exam 2024 |दिल्ली सल्तनत | DELHI SULTANATE | History for SSC Exam #3 | Pandav Series | Varun Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/463209214097756100_PDF.pdf" target="_blank">(भारत का इतिहास - वरुण सर) SSC Exam 2024 | दिल्ली सल्तनत | Delhi Sultanate| History for SSC Exam #6 | Pandav Series | Varun Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/678666632579536800_PDF.pdf" target="_blank">(भारत का इतिहास - वरुण सर) SSC Exam 2024 | दिल्ली सल्तनत | Delhi Sultanate| History for SSC Exam #7 | Pandav Series | Varun Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/664424720978199400_PDF.pdf" target="_blank">(भारत का इतिहास - वरुण सर) SSC Exam 2024 | मुगल वंश - MUGHAL VANSH | History for SSC Exam #8 | Pandav Series | Varun Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/439855271976734000_PDF.pdf" target="_blank">(भारत का इतिहास - वरुण सर) SSC Exam 2024 | मुगल वंश - MUGHAL VANSH | History for SSC Exam #9 | Pandav Series | Varun Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/128021531892226030_PDF.pdf" target="_blank">(भारत का इतिहास - वरुण सर) SSC Exam 2024 | मराठा साम्राज्य - Maratha Empire | History for SSC Exam #10 | Pandav Series | Varun Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/107568390709376110_PDF.pdf" target="_blank">(भारत का इतिहास - वरुण सर) SSC Exam 2024 | मराठा साम्राज्य - Maratha Empire | History for SSC Exam #11 | Pandav Series | Varun Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/848701390232323500_PDF.pdf" target="_blank">(भारत का इतिहास - वरुण सर) SSC Exam 2024 | History for SSC Exam #12 | Most Important Questions | Pandav Series | Varun Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/141737072309064220_PDF.pdf" target="_blank">(भारत का इतिहास - वरुण सर) SSC Exam 2024 | History for SSC Exam #13 | Most Important Questions | Pandav Series | Varun Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/466248615112658560_PDF.pdf" target="_blank">(भारत का इतिहास - वरुण सर) SSC Exam 2024 | History for SSC Exam #14 | Most Important Questions | Pandav Series | Varun Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/163023186930104260_PDF.pdf" target="_blank">(भारत का इतिहास - वरुण सर) SSC Exam 2024 | History for SSC Exam #15 | Most Important Questions | Pandav Series | Varun Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/93538146954171100_PDF.pdf" target="_blank">(English(अंग्रेजी) By Ravi Morya Sir) SSC Exam 2024 | English Vocabulary for SSC Exam #1 | Pandav Series | Ravi Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/34663930822297108_PDF.pdf" target="_blank">(English(अंग्रेजी) By Ravi Morya Sir) SSC Exam 2024 | English Vocabulary for SSC Exam #2 | Pandav Series | Ravi Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/84265333279336210_PDF.pdf" target="_blank">(English(अंग्रेजी) By Ravi Morya Sir) SSC Exam 2024 | English Vocabulary for SSC Exam #3 | Pandav Series | Ravi Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/134257432695580210_PDF.pdf" target="_blank">(English(अंग्रेजी) By Ravi Morya Sir) SSC Exam 2024 | English Grammar for SSC Exam #4 | Pandav Series | Ravi Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/582333095150404400_PDF.pdf" target="_blank">(English(अंग्रेजी) By Ravi Morya Sir) SSC Exam 2024 | English Mixed Questions for SSC Exam #5 | Pandav Series | Ravi Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/678664568491464100_PDF.pdf" target="_blank">(English(अंग्रेजी) By Ravi Morya Sir) SSC Exam 2024 | English for SSC Exam #6 | Most Important Questions | Pandav Series | Ravi Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/694141952038818700_PDF.pdf" target="_blank">(English(अंग्रेजी) By Ravi Morya Sir) SSC Exam 2024 | English for SSC Exam #7 | Most Important Questions | Pandav Series | Ravi Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/859549920156148200_PDF.pdf" target="_blank">(English(अंग्रेजी) By Ravi Morya Sir) SSC Exam 2024 | English for SSC Exam #8 | Most Important Questions | Pandav Series | Ravi Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/826067953313805700_PDF.pdf" target="_blank">(English(अंग्रेजी) By Ravi Morya Sir) SSC Exam 2024 | English for SSC Exam #9 | Most Important Questions | Pandav Series | Ravi Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/845800234553581200_PDF.pdf" target="_blank">(English(अंग्रेजी) By Ravi Morya Sir) SSC Exam 2024 | English for SSC Exam #10 | Error Based Important Questions |Pandav Series | Ravi Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/74147946109028860_PDF.pdf" target="_blank">(English(अंग्रेजी) By Ravi Morya Sir) SSC Exam 2024 | English for SSC Exam #11 | Error Based Important Questions |Pandav Series | Ravi Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/148420457282842500_PDF.pdf" target="_blank">(English(अंग्रेजी) By Ravi Morya Sir) SSC Exam 2024 | English for SSC Exam #12 | Error Based Important Questions |Pandav Series | Ravi Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/796879988096195000_PDF.pdf" target="_blank">(English(अंग्रेजी) By Ravi Morya Sir) SSC Exam 2024 | English for SSC Exam #13 | Synonyms & Antonyms  MCQs | Pandav Series | Ravi Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/863290854342506600_PDF.pdf" target="_blank">(English(अंग्रेजी) By Ravi Morya Sir) SSC Exam 2024 | English for SSC Exam #14 | One Words & Idioms Phrases MCQs |Pandav Series | Ravi Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/372820583379463100_PDF.pdf" target="_blank">(English(अंग्रेजी) By Ravi Morya Sir) SSC Exam 2024 | English for SSC Exam #15 | Error based MCQs |Pandav Series | Ravi Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/39346620215381820_PDF.pdf" target="_blank">(English(अंग्रेजी) By Ravi Morya Sir) SSC Exam 2024 | English for SSC Exam #16 | Sentence Improvements MCQs | Pandav Series | Ravi Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/16083457170222126_video_2189635.pdf" target="_blank">(General Knowledge By Kumar Gaurav Sir) SSC Exam 2024 | GK & GS for SSC Exam #1 | Pandav Series | Kumar Gaurav Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/523151692819716800_PDF.pdf" target="_blank">(General Knowledge By Kumar Gaurav Sir) SSC Exam 2024 | GK & GS for SSC Exam #2 | Pandav Series | Kumar Gaurav Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/413494940329049300_video_2192301.pdf" target="_blank">(General Knowledge By Kumar Gaurav Sir) SSC Exam 2024 | GK & GS for SSC Exam #3 | Pandav Series | Kumar Gaurav Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/860718823899900500_PDF.pdf" target="_blank">(General Knowledge By Kumar Gaurav Sir) SSC Exam 2024 | GK & GS for SSC Exam #4 | Pandav Series | Kumar Gaurav Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/304586304867496260_PDF.pdf" target="_blank">(General Knowledge By Kumar Gaurav Sir) SSC Exam 2024 | GK & GS for SSC Exam #5 | Pandav Series | Kumar Gaurav Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/250790306824272670_video_2198361.pdf" target="_blank">(General Knowledge By Kumar Gaurav Sir) SSC Exam 2024 | GK & GS for SSC Exam #6 | Pandav Series | Kumar Gaurav Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/284684183565570270_video_2201859.pdf" target="_blank">(General Knowledge By Kumar Gaurav Sir) SSC Exam 2024 | GK & GS for SSC Exam #7 | Pandav Series | Kumar Gaurav Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/262632985774972200_PDF.pdf" target="_blank">(General Knowledge By Kumar Gaurav Sir) SSC Exam 2024 | GK & GS for SSC Exam #8 | Pandav Series | Kumar Gaurav Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/875479400744030600_PDF.pdf" target="_blank">(General Knowledge By Kumar Gaurav Sir) SSC Exam 2024 | GK & GS for SSC Exam #9 | Pandav Series | Kumar Gaurav Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/44518510610564110_PDF.pdf" target="_blank">(General Knowledge By Kumar Gaurav Sir) SSC Exam 2024 | GK & GS for SSC Exam #10 | Pandav Series | Kumar Gaurav Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/85839384986712110_PDF.pdf" target="_blank">(General Knowledge By Kumar Gaurav Sir) Pandav Series | Static GK कैसे पढ़े? by Kumar Gaurav Sir | GK & GS for SSC Exam #11 | SSC Exam 2024</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/765578434767302400_PDF.pdf" target="_blank">(General Knowledge By Kumar Gaurav Sir) SSC Exam 2024 | GK & GS for SSC Exam #12 | Pandav Series | Kumar Gaurav Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/846532513725299700_PDF.pdf" target="_blank">(General Knowledge By Kumar Gaurav Sir) SSC Exam 2024 | GK & GS for SSC Exam #13 | Pandav Series | Kumar Gaurav Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/691006799387456800_PDF.pdf" target="_blank">(Advance Maths - Ashutosh Sir) SSC Exam 2024 | Trigonometry | Maths for SSC Exam #1 | Pandav Series | Ashutosh Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/733980970045703000_PDF.pdf" target="_blank">(Advance Maths - Ashutosh Sir) SSC Exam 2024 | Trigonometry | Maths for SSC Exam #2 | Pandav Series | Ashutosh Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/60459287781013220_PDF.pdf" target="_blank">(Advance Maths - Ashutosh Sir) SSC Exam 2024 | Trigonometry | Maths for SSC Exam #3 | Pandav Series | Ashutosh Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/196512346497234340_PDF.pdf" target="_blank">(Advance Maths - Ashutosh Sir) SSC Exam 2024 | Trigonometry | Maths for SSC Exam #4 | Pandav Series | Ashutosh Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/605408362611019500_PDF.pdf" target="_blank">(Advance Maths - Ashutosh Sir) SSC Exam 2024 | Trigonometry | Maths for SSC Exam #5 | Pandav Series | Ashutosh Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/130856692271108200_PDF.pdf" target="_blank">(Advance Maths - Ashutosh Sir) SSC Exam 2024 | Height & Distance | Maths for SSC Exam #6 | Pandav Series | Ashutosh Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/28781309813030_PDF.pdf" target="_blank">(Advance Maths - Ashutosh Sir) SSC Exam 2024 | Percentage | Maths for SSC Exam #7 | Pandav Series | Ashutosh Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/372052757767604800_PDF.pdf" target="_blank">(Advance Maths - Ashutosh Sir) SSC Exam 2024 | Percentage | Maths for SSC Exam #13 | Pandav Series | Ashutosh Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/285334859293393820_video_2201853.pdf" target="_blank">(Advance Maths - Ashutosh Sir) SSC Exam 2024 | Percentage | Maths for SSC Exam #8 | Pandav Series | Ashutosh Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/57505655198426940_video_2204940.pdf" target="_blank">(Advance Maths - Ashutosh Sir) SSC Exam 2024 | Percentage | Maths for SSC Exam #9 | Pandav Series | Ashutosh Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/884921587084982900_video_2207621.pdf" target="_blank">(Advance Maths - Ashutosh Sir) SSC Exam 2024 | Percentage | Maths for SSC Exam #11 | Pandav Series | Ashutosh Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/284188914625809150_video_2211016.pdf" target="_blank">(Advance Maths - Ashutosh Sir) SSC Exam 2024 | Percentage | Maths for SSC Exam #12 | Pandav Series | Ashutosh Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/103636182201693020_PDF.pdf" target="_blank">(Advance Maths - Ashutosh Sir) SSC Exam 2024 | Profit & Loss | Maths for SSC Exam #14 | Pandav Series | Ashutosh Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/142397927355896500_PDF.pdf" target="_blank">(Advance Maths - Ashutosh Sir) SSC Exam 2024 | Profit and Loss | Maths for SSC Exam #15 | Pandav Series | Ashutosh Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/4780379847770178_PDF.pdf" target="_blank">(Advance Maths - Ashutosh Sir) SSC Exam 2024 | Number System | Maths for SSC Exam #16 | Pandav Series | Ashutosh Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/431701112364056500_PDF.pdf" target="_blank">(Advance Maths - Ashutosh Sir) SSC Exam 2024 | Number System | Maths for SSC Exam #17 | Pandav Series | Ashutosh Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/468473532547927900_PDF.pdf" target="_blank">(Advance Maths - Ashutosh Sir) SSC Exam 2024 | Race Concepts | Maths for SSC Exam #18 | Pandav Series | Ashutosh Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/476184650527478500_PDF.pdf" target="_blank">(Computer - Deep Raj Sir) SSC Exam 2024 | Fundamentals of Computer | Computer for SSC Exam #1 | Pandav Series | Deepraj Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/726513304349820900_PDF.pdf" target="_blank">(Computer - Deep Raj Sir) SSC Exam 2024 | Fundamentals of Computer | Computer for SSC Exam #2 | Pandav Series | Deepraj Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/632974421835500400_PDF.pdf" target="_blank">(Computer - Deep Raj Sir) SSC Exam 2024 | Fundamentals of Computer | Computer for SSC Exam #3 | Pandav Series | Deepraj Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/441722158575645600_PDF.pdf" target="_blank">(Computer - Deep Raj Sir) SSC Exam 2024 | History of Computer | Computer for SSC Exam #4 | Pandav Series | Deepraj Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/642807846513181300_PDF.pdf" target="_blank">(Computer - Deep Raj Sir) SSC Exam 2024 | History of Computer | Computer for SSC Exam #5 | Pandav Series | Deepraj Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/117906628337644560_PDF.pdf" target="_blank">(Computer - Deep Raj Sir) SSC Exam 2024 | History of Computer | Computer for SSC Exam #6 | Pandav Series | Deepraj Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/523456509222886300_PDF.pdf" target="_blank">(Computer - Deep Raj Sir) SSC Exam 2024 | History of Computer | Computer for SSC Exam #7 | Pandav Series | Deepraj Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/25824937753420228_PDF.pdf" target="_blank">(Computer - Deep Raj Sir) SSC Exam 2024 | Computer Hardware | Computer for SSC Exam #8 | Pandav Series | Deepraj Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/761517445676448400_PDF.pdf" target="_blank">(Computer - Deep Raj Sir) SSC Exam 2024 | Computer Hardware | Computer for SSC Exam #9 | Pandav Series | Deepraj Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/284660647925990430_PDF.pdf" target="_blank">(Computer - Deep Raj Sir) SSC Exam 2024 | Computer Hardware | Computer for SSC Exam #10 | Pandav Series | Deepraj Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/94353190199949220_PDF.pdf" target="_blank">(Computer - Deep Raj Sir) SSC Exam 2024 | Computer Hardware | Computer for SSC Exam #11 | Pandav Series | Deepraj Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/358034833513403300_PDF.pdf" target="_blank">(Computer - Deep Raj Sir) SSC Exam 2024 | Computer Hardware | Computer for SSC Exam #12 | Pandav Series | Deepraj Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/756197965225863000_PDF.pdf" target="_blank">(Computer - Deep Raj Sir) SSC Exam 2024 | Computer Hardware | Computer for SSC Exam #13 | Pandav Series | Deepraj Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/719975154071136400_PDF.pdf" target="_blank">(Computer - Deep Raj Sir) SSC Exam 2024 | Computer Hardware | Computer for SSC Exam #14 | Pandav Series | Deepraj Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/594832829333430500_PDF.pdf" target="_blank">(Computer - Deep Raj Sir) SSC Exam 2024 | Computer Hardware | Computer for SSC Exam #15 | Pandav Series | Deepraj Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/231466822777335870_PDF.pdf" target="_blank">(Computer - Deep Raj Sir) SSC Exam 2024 | Computer Hardware | Computer for SSC Exam #16 | Pandav Series | Deepraj Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/548755642897423800_PDF.pdf" target="_blank">(Computer - Deep Raj Sir) SSC Exam 2024 | Computer Hardware | Computer for SSC Exam #17 | Pandav Series | Deepraj Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/381894731586392960_PDF.pdf" target="_blank">(Reasoning - Akshay Sir) SSC Exam 2024 | Blood Relation | Reasoning for SSC Exam #1 | Pandav Series | Akshay Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/822364702424166700_PDF.pdf" target="_blank">(Reasoning - Akshay Sir) SSC Exam 2024 | Coding Decoding | Reasoning for SSC Exam #2 | Pandav Series | Akshay Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/385031553901904600_PDF.pdf" target="_blank">(Reasoning - Akshay Sir) SSC Exam 2024 | Coding Decoding | Reasoning for SSC Exam #3 | Pandav Series | Akshay Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/48951952636662100_PDF.pdf" target="_blank">(Reasoning - Akshay Sir) SSC Exam 2024 | Coding Decoding | Reasoning for SSC Exam #4 | Pandav Series | Akshay Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/682495992569782900_PDF.pdf" target="_blank">(Reasoning - Akshay Sir) SSC Exam 2024 | Assumptions | Reasoning for SSC Exam #5 | Pandav Series | Akshay Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/362799881787961700_PDF.pdf" target="_blank">(Reasoning - Akshay Sir) SSC Exam 2024 | Direction| Reasoning for SSC Exam #6 | Pandav Series | Akshay Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/390676232637682750_PDF.pdf" target="_blank">(Reasoning - Akshay Sir) SSC Exam 2024 | Direction | Reasoning for SSC Exam #7 | Pandav Series | Akshay Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/618843651649355100_PDF.pdf" target="_blank">(Reasoning - Akshay Sir) SSC Exam 2024 | Arguments | Reasoning for SSC Exam #8 | Pandav Series | Akshay Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/19782439267509468_video_2205892.pdf" target="_blank">(Reasoning - Akshay Sir) SSC Exam 2024 | Missing Terms | Reasoning for SSC Exam #9 | Pandav Series | Akshay Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/899872363264298800_video_2207583.pdf" target="_blank">(Reasoning - Akshay Sir) SSC Exam 2024 | Missing Terms | Reasoning for SSC Exam #10 | Pandav Series | Akshay Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/406201356352113300_PDF.pdf" target="_blank">(Reasoning - Akshay Sir) SSC Exam 2024 | Mathematical Operation | Reasoning for SSC Exam #10 | Pandav Series | Akshay Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/580602203757265800_PDF.pdf" target="_blank">(Reasoning - Akshay Sir) SSC Exam 2024 | Mathematical Operation | Reasoning for SSC Exam #11 | Pandav Series | Akshay Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/773345435190640300_PDF.pdf" target="_blank">(Reasoning - Akshay Sir) SSC Exam 2024 | Syllogism | Reasoning for SSC Exam #12 | Pandav Series | Akshay Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/403690168640661800_PDF.pdf" target="_blank">(Reasoning - Akshay Sir) SSC Exam 2024 | Syllogism | Reasoning for SSC Exam #13 | Pandav Series | Akshay Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/file_manager/pdf/247427752659188600_PDF.pdf" target="_blank">(Reasoning - Akshay Sir) SSC Exam 2024 | Dice (पासा) | Reasoning for SSC Exam #14 | Pandav Series | Akshay Sir</a>
+        </div>
+    </div>
+
+    <div id="others" class="content">
+        <h2>Other Resources</h2>
+        <div class="other-list">
+            <a href="https://youtu.be/JtZJv_wUXVQ" target="_blank">(Course Information and Syllabus) आ रहा हूँ मैं | अर्जुन सीरीज़ Episode - 1 | GK GS | Kumar Gaurav Sir | SSC CGL 2024 | SSC Utkarsh</a><a href="https://youtu.be/-rN7F9--gsU" target="_blank">(Course Information and Syllabus) SSC CGL 2024 | अर्जुन सीरीज़ में अब क्या होगा? | कौन होंगे 5 महारथी ? Kumar Gaurav Sir</a><a href="https://youtu.be/56lm98uIo68" target="_blank">(General Knowledge (सामान्य ज्ञान)) अर्जुन सीरीज़ Episode - 1 | GK GS | पहला अस्त्र | Kumar Gaurav Sir | SSC Utkarsh</a><a href="https://youtu.be/nVT8O7jql-s" target="_blank">(General Knowledge (सामान्य ज्ञान)) SSC CGL 2024 | अर्जुन सीरीज़ Episode - 2 | GK GS | दूसरा अस्त्र | Kumar Gaurav Sir</a><a href="https://youtu.be/2rJvg6Zb-GE" target="_blank">(General Knowledge (सामान्य ज्ञान)) SSC CGL 2024 | अर्जुन सीरीज़ Episode - 3 | GK GS | तीसरा अस्त्र | Kumar Gaurav Sir</a><a href="https://youtu.be/V5UpGqSOKX8" target="_blank">(General Knowledge (सामान्य ज्ञान)) अर्जुन सीरीज 1st TEST कैसे देना हैं  || कुमार गौरव सर</a><a href="https://youtu.be/wCvfEfcq_5I" target="_blank">(General Knowledge (सामान्य ज्ञान)) SSC CGL 2024 | अर्जुन सीरीज़ Episode - 4 | GK GS | चौथा अस्त्र | Kumar Gaurav Sir</a><a href="https://youtu.be/smMJJzRlcqY" target="_blank">(General Knowledge (सामान्य ज्ञान)) SSC CGL 2024 | अर्जुन सीरीज़ Episode - 5 | GK GS | पाँचवाँ अस्त्र | Kumar Gaurav Sir</a><a href="https://youtu.be/1O6_SRZIDjY" target="_blank">(General Knowledge (सामान्य ज्ञान)) SSC CGL 2024 | अर्जुन सीरीज़ Episode - 6 | GK GS | छठा अस्त्र | Kumar Gaurav Sir</a><a href="https://youtu.be/HFXPgzpH1no" target="_blank">(General Knowledge (सामान्य ज्ञान)) SSC CGL 2024 | अर्जुन सीरीज़ Episode - 7 | GK GS || Kumar Gaurav Sir</a><a href="https://youtu.be/J285jEG_Ao4" target="_blank">(General Knowledge (सामान्य ज्ञान)) SSC CGL 2024 | अर्जुन सीरीज़ Episode - 8 | GK GS || Kumar Gaurav Sir</a><a href="https://youtu.be/OVwg96F9ZyA" target="_blank">(General Knowledge (सामान्य ज्ञान)) SSC CGL 2024 | अर्जुन सीरीज़ Episode - 9 | GK GS || Kumar Gaurav Sir</a><a href="https://youtu.be/nSorm0Yg4lk" target="_blank">(भारत का इतिहास - वरुण सर) SSC Exam 2024 | History for SSC Exam #16 | Most Important Questions | Pandav Series | Varun Sir</a><a href="https://youtu.be/aeVcYK6mSGM" target="_blank">(भारत का इतिहास - वरुण सर) SSC Exam 2024 | History for SSC Exam #17 | Most Important Questions | Pandav Series | Varun Sir</a><a href="https://youtu.be/tkWdP_Lx_hs" target="_blank">(भारत का इतिहास - वरुण सर) SSC Exam 2024 | Gandhi Yug | History for SSC Exam #1 | Pandav Series | Varun Sir</a><a href="https://youtu.be/n9pOrVgnKuw" target="_blank">(भारत का इतिहास - वरुण सर) SSC Exam 2024 | Gandhi Yug | History for SSC Exam #2 | Pandav Series | Varun Sir</a><a href="https://youtu.be/rkkxHXRuJwo" target="_blank">(भारत का इतिहास - वरुण सर) SSC Exam 2024 | Gandhi Yug | History for SSC Exam #4 | Pandav Series | Varun Sir</a><a href="https://youtu.be/MPuWwGc4_V0" target="_blank">(भारत का इतिहास - वरुण सर) SSC Exam 2024 | Gandhi Yug | History for SSC Exam #5 | Pandav Series | Varun Sir</a><a href="https://youtu.be/RlY5uDYOWto" target="_blank">(भारत का इतिहास - वरुण सर) SSC Exam 2024 |दिल्ली सल्तनत | DELHI SULTANATE | History for SSC Exam #3 | Pandav Series | Varun Sir</a><a href="https://youtu.be/u1lPCC-0sdo" target="_blank">(भारत का इतिहास - वरुण सर) SSC Exam 2024 | दिल्ली सल्तनत | Delhi Sultanate| History for SSC Exam #6 | Pandav Series | Varun Sir</a><a href="https://youtu.be/P4XgI67Sh-A" target="_blank">(भारत का इतिहास - वरुण सर) SSC Exam 2024 | दिल्ली सल्तनत | Delhi Sultanate| History for SSC Exam #7 | Pandav Series | Varun Sir</a><a href="https://youtu.be/KX79yAShkkE" target="_blank">(भारत का इतिहास - वरुण सर) SSC Exam 2024 | मुगल वंश - MUGHAL VANSH | History for SSC Exam #8 | Pandav Series | Varun Sir</a><a href="https://youtu.be/UQQwkmyFblw" target="_blank">(भारत का इतिहास - वरुण सर) SSC Exam 2024 | मुगल वंश - MUGHAL VANSH | History for SSC Exam #9 | Pandav Series | Varun Sir</a><a href="https://youtu.be/6bSBT253Vco" target="_blank">(भारत का इतिहास - वरुण सर) SSC Exam 2024 | मराठा साम्राज्य - Maratha Empire | History for SSC Exam #10 | Pandav Series | Varun Sir</a><a href="https://youtu.be/W0OOgmHL6TY" target="_blank">(भारत का इतिहास - वरुण सर) SSC Exam 2024 | मराठा साम्राज्य - Maratha Empire | History for SSC Exam #11 | Pandav Series | Varun Sir</a><a href="https://youtu.be/LedY8Fkr5zg" target="_blank">(भारत का इतिहास - वरुण सर) SSC Exam 2024 | History for SSC Exam #12 | Most Important Questions | Pandav Series | Varun Sir</a><a href="https://youtu.be/KUn5oXagV6o" target="_blank">(भारत का इतिहास - वरुण सर) SSC Exam 2024 | History for SSC Exam #13 | Most Important Questions | Pandav Series | Varun Sir</a><a href="https://youtu.be/PqkXK8VykRo" target="_blank">(भारत का इतिहास - वरुण सर) SSC Exam 2024 | History for SSC Exam #14 | Most Important Questions | Pandav Series | Varun Sir</a><a href="https://youtu.be/Xw8CAbrJP1k" target="_blank">(भारत का इतिहास - वरुण सर) SSC Exam 2024 | History for SSC Exam #15 | Most Important Questions | Pandav Series | Varun Sir</a><a href="https://youtu.be/g6RO4zOH5OQ" target="_blank">(English(अंग्रेजी) By Ravi Morya Sir) SSC Exam 2024 | English Vocabulary for SSC Exam #1 | Pandav Series | Ravi Sir</a><a href="https://youtu.be/XuJADbiJgD4" target="_blank">(English(अंग्रेजी) By Ravi Morya Sir) SSC Exam 2024 | English Vocabulary for SSC Exam #2 | Pandav Series | Ravi Sir</a><a href="https://youtu.be/pscunAX1tpg" target="_blank">(English(अंग्रेजी) By Ravi Morya Sir) SSC Exam 2024 | English Vocabulary for SSC Exam #3 | Pandav Series | Ravi Sir</a><a href="https://youtu.be/HMvst-UwajI" target="_blank">(English(अंग्रेजी) By Ravi Morya Sir) SSC Exam 2024 | English Grammar for SSC Exam #4 | Pandav Series | Ravi Sir</a><a href="https://youtu.be/LOgTpHZYbUA" target="_blank">(English(अंग्रेजी) By Ravi Morya Sir) SSC Exam 2024 | English Mixed Questions for SSC Exam #5 | Pandav Series | Ravi Sir</a><a href="https://youtu.be/HaOjaYJ8p8Q" target="_blank">(English(अंग्रेजी) By Ravi Morya Sir) SSC Exam 2024 | English for SSC Exam #6 | Most Important Questions | Pandav Series | Ravi Sir</a><a href="https://youtu.be/bMRf-Q7JXSk" target="_blank">(English(अंग्रेजी) By Ravi Morya Sir) SSC Exam 2024 | English for SSC Exam #7 | Most Important Questions | Pandav Series | Ravi Sir</a><a href="https://youtu.be/aZKNpIX2V7M" target="_blank">(English(अंग्रेजी) By Ravi Morya Sir) SSC Exam 2024 | English for SSC Exam #8 | Most Important Questions | Pandav Series | Ravi Sir</a><a href="https://youtu.be/OGutS33PgVg" target="_blank">(English(अंग्रेजी) By Ravi Morya Sir) SSC Exam 2024 | English for SSC Exam #9 | Most Important Questions | Pandav Series | Ravi Sir</a><a href="https://youtu.be/-ICp4dqgrwU" target="_blank">(English(अंग्रेजी) By Ravi Morya Sir) SSC Exam 2024 | English for SSC Exam #10 | Error Based Important Questions |Pandav Series | Ravi Sir</a><a href="https://youtu.be/Zf9T2BteIFM" target="_blank">(English(अंग्रेजी) By Ravi Morya Sir) SSC Exam 2024 | English for SSC Exam #11 | Error Based Important Questions |Pandav Series | Ravi Sir</a><a href="https://youtu.be/TkDkr-CyCVE" target="_blank">(English(अंग्रेजी) By Ravi Morya Sir) SSC Exam 2024 | English for SSC Exam #12 | Error Based Important Questions |Pandav Series | Ravi Sir</a><a href="https://youtu.be/vZavNDHJvZU" target="_blank">(English(अंग्रेजी) By Ravi Morya Sir) SSC Exam 2024 | English for SSC Exam #13 | Synonyms & Antonyms  MCQs | Pandav Series | Ravi Sir</a><a href="https://youtu.be/93YOMbVeFoU" target="_blank">(English(अंग्रेजी) By Ravi Morya Sir) SSC Exam 2024 | English for SSC Exam #14 | One Words & Idioms Phrases MCQs |Pandav Series | Ravi Sir</a><a href="https://youtu.be/pIc9hU1VS-w" target="_blank">(English(अंग्रेजी) By Ravi Morya Sir) SSC Exam 2024 | English for SSC Exam #15 | Error based MCQs |Pandav Series | Ravi Sir</a><a href="https://youtu.be/oFUISDqJ5K0" target="_blank">(English(अंग्रेजी) By Ravi Morya Sir) SSC Exam 2024 | English for SSC Exam #16 | Sentence Improvements MCQs | Pandav Series | Ravi Sir</a><a href="https://youtu.be/WKOL_O7FfxM" target="_blank">(General Knowledge By Kumar Gaurav Sir) SSC Exam 2024 | GK & GS for SSC Exam #1 | Pandav Series | Kumar Gaurav Sir</a><a href="https://youtu.be/lvR0-0SxYZk" target="_blank">(General Knowledge By Kumar Gaurav Sir) SSC Exam 2024 | GK & GS for SSC Exam #2 | Pandav Series | Kumar Gaurav Sir</a><a href="https://youtu.be/-3jkN0buqgU" target="_blank">(General Knowledge By Kumar Gaurav Sir) SSC Exam 2024 | GK & GS for SSC Exam #3 | Pandav Series | Kumar Gaurav Sir</a><a href="https://youtu.be/X5sKaugqaNw" target="_blank">(General Knowledge By Kumar Gaurav Sir) SSC Exam 2024 | GK & GS for SSC Exam #4 | Pandav Series | Kumar Gaurav Sir</a><a href="https://youtu.be/S2J9fYPqcIM" target="_blank">(General Knowledge By Kumar Gaurav Sir) SSC Exam 2024 | GK & GS for SSC Exam #5 | Pandav Series | Kumar Gaurav Sir</a><a href="https://youtu.be/u07obpYc0l4" target="_blank">(General Knowledge By Kumar Gaurav Sir) SSC Exam 2024 | GK & GS for SSC Exam #6 | Pandav Series | Kumar Gaurav Sir</a><a href="https://youtu.be/KMdQWBwkyBo" target="_blank">(General Knowledge By Kumar Gaurav Sir) SSC Exam 2024 | GK & GS for SSC Exam #7 | Pandav Series | Kumar Gaurav Sir</a><a href="https://youtu.be/0YrIV7ZraQg" target="_blank">(General Knowledge By Kumar Gaurav Sir) SSC Exam 2024 | GK & GS for SSC Exam #8 | Pandav Series | Kumar Gaurav Sir</a><a href="https://youtu.be/vo3umVkxKMA" target="_blank">(General Knowledge By Kumar Gaurav Sir) SSC Exam 2024 | GK & GS for SSC Exam #9 | Pandav Series | Kumar Gaurav Sir</a><a href="https://youtu.be/0bgLpNqyHMU" target="_blank">(General Knowledge By Kumar Gaurav Sir) SSC Exam 2024 | GK & GS for SSC Exam #10 | Pandav Series | Kumar Gaurav Sir</a><a href="https://youtu.be/hOu4f4jQMIE" target="_blank">(General Knowledge By Kumar Gaurav Sir) Pandav Series | Static GK कैसे पढ़े? by Kumar Gaurav Sir | GK & GS for SSC Exam #11 | SSC Exam 2024</a><a href="https://youtu.be/wHZoofJ5dRU" target="_blank">(General Knowledge By Kumar Gaurav Sir) SSC Exam 2024 | GK & GS for SSC Exam #12 | Pandav Series | Kumar Gaurav Sir</a><a href="https://youtu.be/bZqfW4Wa2-E" target="_blank">(General Knowledge By Kumar Gaurav Sir) SSC Exam 2024 | GK & GS for SSC Exam #13 | Pandav Series | Kumar Gaurav Sir</a><a href="https://youtu.be/_JTP5QJurUU" target="_blank">(Advance Maths - Ashutosh Sir) SSC Exam 2024 | Trigonometry | Maths for SSC Exam #1 | Pandav Series | Ashutosh Sir</a><a href="https://youtu.be/RguEb1fuK1M" target="_blank">(Advance Maths - Ashutosh Sir) SSC Exam 2024 | Trigonometry | Maths for SSC Exam #2 | Pandav Series | Ashutosh Sir</a><a href="https://youtu.be/PJ3IPe6l72c" target="_blank">(Advance Maths - Ashutosh Sir) SSC Exam 2024 | Trigonometry | Maths for SSC Exam #3 | Pandav Series | Ashutosh Sir</a><a href="https://youtu.be/tK7PE1pXCbw" target="_blank">(Advance Maths - Ashutosh Sir) SSC Exam 2024 | Trigonometry | Maths for SSC Exam #4 | Pandav Series | Ashutosh Sir</a><a href="https://youtu.be/IV4jPvzzC0U" target="_blank">(Advance Maths - Ashutosh Sir) SSC Exam 2024 | Trigonometry | Maths for SSC Exam #5 | Pandav Series | Ashutosh Sir</a><a href="https://youtu.be/aEISVOkb-Ts" target="_blank">(Advance Maths - Ashutosh Sir) SSC Exam 2024 | Height & Distance | Maths for SSC Exam #6 | Pandav Series | Ashutosh Sir</a><a href="https://youtu.be/bHC04z9qrj0" target="_blank">(Advance Maths - Ashutosh Sir) SSC Exam 2024 | Percentage | Maths for SSC Exam #7 | Pandav Series | Ashutosh Sir</a><a href="https://youtu.be/Irnsz6k-hp0" target="_blank">(Advance Maths - Ashutosh Sir) SSC Exam 2024 | Percentage | Maths for SSC Exam #8 | Pandav Series | Ashutosh Sir</a><a href="https://youtu.be/SPK42If5cM4" target="_blank">(Advance Maths - Ashutosh Sir) SSC Exam 2024 | Percentage | Maths for SSC Exam #9 | Pandav Series | Ashutosh Sir</a><a href="https://youtu.be/Z4iV1TliUWA" target="_blank">(Advance Maths - Ashutosh Sir) SSC Exam 2024 | Percentage | Maths for SSC Exam #11 | Pandav Series | Ashutosh Sir</a><a href="https://youtu.be/a23R5wxUHcE" target="_blank">(Advance Maths - Ashutosh Sir) SSC Exam 2024 | Percentage | Maths for SSC Exam #12 | Pandav Series | Ashutosh Sir</a><a href="https://youtu.be/wbw2vG4kjSU" target="_blank">(Advance Maths - Ashutosh Sir) SSC Exam 2024 | Percentage | Maths for SSC Exam #13 | Pandav Series | Ashutosh Sir</a><a href="https://youtu.be/P_pJfcXZKjo" target="_blank">(Advance Maths - Ashutosh Sir) SSC Exam 2024 | Profit & Loss | Maths for SSC Exam #14 | Pandav Series | Ashutosh Sir</a><a href="https://youtu.be/rkrYKmalLzw" target="_blank">(Advance Maths - Ashutosh Sir) SSC Exam 2024 | Profit and Loss | Maths for SSC Exam #13 | Pandav Series | Ashutosh Sir</a><a href="https://youtu.be/HEjItWrNEG0" target="_blank">(Advance Maths - Ashutosh Sir) SSC Exam 2024 | Algebra Most Important PYQs | Maths for SSC Exam #16 | Pandav Series | Ashutosh Sir</a><a href="https://youtu.be/PfdABuqRa1o" target="_blank">(Advance Maths - Ashutosh Sir) SSC Exam 2024 | Number System | Maths for SSC Exam #17 | Pandav Series | Ashutosh Sir</a><a href="https://youtu.be/yFfQlDAX948" target="_blank">(Advance Maths - Ashutosh Sir) SSC Exam 2024 | Race Concepts | Maths for SSC Exam #18 | Pandav Series | Ashutosh Sir</a><a href="https://youtu.be/NjHGejxFU88" target="_blank">(Computer - Deep Raj Sir) SSC Exam 2024 | Fundamentals of Computer | Computer for SSC Exam #1 | Pandav Series | Deepraj Sir</a><a href="https://youtu.be/iU6kOulg7so" target="_blank">(Computer - Deep Raj Sir) SSC Exam 2024 | Fundamentals of Computer | Computer for SSC Exam #2 | Pandav Series | Deepraj Sir</a><a href="https://youtu.be/R9huwOGKOQU" target="_blank">(Computer - Deep Raj Sir) SSC Exam 2024 | Fundamentals of Computer | Computer for SSC Exam #3 | Pandav Series | Deepraj Sir</a><a href="https://youtu.be/Qi3ayvV4d84" target="_blank">(Computer - Deep Raj Sir) SSC Exam 2024 | History of Computer | Computer for SSC Exam #4 | Pandav Series | Deepraj Sir</a><a href="https://youtu.be/UKq3Rw9LzYE" target="_blank">(Computer - Deep Raj Sir) SSC Exam 2024 | History of Computer | Computer for SSC Exam #5 | Pandav Series | Deepraj Sir</a><a href="https://youtu.be/_B4yqNlR2Y0" target="_blank">(Computer - Deep Raj Sir) SSC Exam 2024 | History of Computer | Computer for SSC Exam #6 | Pandav Series | Deepraj Sir</a><a href="https://youtu.be/Hyf3EYNBzt8" target="_blank">(Computer - Deep Raj Sir) SSC Exam 2024 | History of Computer | Computer for SSC Exam #7 | Pandav Series | Deepraj Sir</a><a href="https://youtu.be/9avmNNAr2XU" target="_blank">(Computer - Deep Raj Sir) SSC Exam 2024 | Computer Hardware | Computer for SSC Exam #8 | Pandav Series | Deepraj Sir</a><a href="https://youtu.be/ZdtsML5UYAY" target="_blank">(Computer - Deep Raj Sir) SSC Exam 2024 | Computer Hardware | Computer for SSC Exam #9 | Pandav Series | Deepraj Sir</a><a href="https://youtu.be/Gb2letKrg3w" target="_blank">(Computer - Deep Raj Sir) SSC Exam 2024 | Computer Hardware | Computer for SSC Exam #10 | Pandav Series | Deepraj Sir</a><a href="https://youtu.be/ROkehfcraWc" target="_blank">(Computer - Deep Raj Sir) SSC Exam 2024 | Computer Hardware | Computer for SSC Exam #11 | Pandav Series | Deepraj Sir</a><a href="https://youtu.be/MGWn7Inhp6M" target="_blank">(Computer - Deep Raj Sir) SSC Exam 2024 | Computer Hardware | Computer for SSC Exam #12 | Pandav Series | Deepraj Sir</a><a href="https://youtu.be/Cz8Iqf8T6CU" target="_blank">(Computer - Deep Raj Sir) SSC Exam 2024 | Computer Hardware | Computer for SSC Exam #13 | Pandav Series | Deepraj Sir</a><a href="https://youtu.be/b4MKVaAu2EM" target="_blank">(Computer - Deep Raj Sir) SSC Exam 2024 | Computer Hardware | Computer for SSC Exam #14 | Pandav Series | Deepraj Sir</a><a href="https://youtu.be/5dQ1xEGku5A" target="_blank">(Computer - Deep Raj Sir) SSC Exam 2024 | Computer Hardware | Computer for SSC Exam #15 | Pandav Series | Deepraj Sir</a><a href="https://youtu.be/PmJEdMP4oCg" target="_blank">(Computer - Deep Raj Sir) SSC Exam 2024 | Computer Hardware | Computer for SSC Exam #16 | Pandav Series | Deepraj Sir</a><a href="https://youtu.be/YVH0MMdnPi0" target="_blank">(Computer - Deep Raj Sir) SSC Exam 2024 | Computer Hardware | Computer for SSC Exam #17 | Pandav Series | Deepraj Sir</a><a href="https://youtu.be/NVPpg9GdlkA" target="_blank">(Reasoning - Akshay Sir) SSC Exam 2024 | Blood Relation | Reasoning for SSC Exam #1 | Pandav Series | Akshay Sir</a><a href="https://youtu.be/Y7tDbB71mKA" target="_blank">(Reasoning - Akshay Sir) SSC Exam 2024 | Coding Decoding | Reasoning for SSC Exam #2 | Pandav Series | Akshay Sir</a><a href="https://youtu.be/YBWVHSQhx1E" target="_blank">(Reasoning - Akshay Sir) SSC Exam 2024 | Coding Decoding | Reasoning for SSC Exam #3 | Pandav Series | Akshay Sir</a><a href="https://youtu.be/0pqnvAyKp64" target="_blank">(Reasoning - Akshay Sir) SSC Exam 2024 | Coding Decoding | Reasoning for SSC Exam #4 | Pandav Series | Akshay Sir</a><a href="https://youtu.be/o895p9htiII" target="_blank">(Reasoning - Akshay Sir) SSC Exam 2024 | Assumptions | Reasoning for SSC Exam #5 | Pandav Series | Akshay Sir</a><a href="https://youtu.be/rPjYnRk8eo4" target="_blank">(Reasoning - Akshay Sir) SSC Exam 2024 | Direction| Reasoning for SSC Exam #6 | Pandav Series | Akshay Sir</a><a href="https://youtu.be/vpzyxzQhJ08" target="_blank">(Reasoning - Akshay Sir) SSC Exam 2024 | Direction | Reasoning for SSC Exam #7 | Pandav Series | Akshay Sir</a><a href="https://youtu.be/nBuNRSkJsbg" target="_blank">(Reasoning - Akshay Sir) SSC Exam 2024 | Arguments | Reasoning for SSC Exam #8 | Pandav Series | Akshay Sir</a><a href="https://youtu.be/jh54XvuCrUc" target="_blank">(Reasoning - Akshay Sir) SSC Exam 2024 | Missing Terms | Reasoning for SSC Exam #9 | Pandav Series | Akshay Sir</a><a href="https://youtu.be/4_vqpJHblbI" target="_blank">(Reasoning - Akshay Sir) SSC Exam 2024 | Missing Terms | Reasoning for SSC Exam #10 | Pandav Series | Akshay Sir</a><a href="https://youtu.be/4_vqpJHblbI" target="_blank">(Reasoning - Akshay Sir) SSC Exam 2024 | Mathematical Operation | Reasoning for SSC Exam #10 | Pandav Series | Akshay Sir</a><a href="https://youtu.be/HXGMZvYDKDI" target="_blank">(Reasoning - Akshay Sir) SSC Exam 2024 | Mathematical Operation | Reasoning for SSC Exam #11 | Pandav Series | Akshay Sir</a><a href="https://youtu.be/Zo7KeSiixP0" target="_blank">(Reasoning - Akshay Sir) SSC Exam 2024 | Syllogism | Reasoning for SSC Exam #12 | Pandav Series | Akshay Sir</a><a href="https://youtu.be/xAA0aVD9NJI" target="_blank">(Reasoning - Akshay Sir) SSC Exam 2024 | Syllogism | Reasoning for SSC Exam #13 | Pandav Series | Akshay Sir</a><a href="https://youtu.be/cpi7f9UI1Ls" target="_blank">(Reasoning - Akshay Sir) SSC Exam 2024 | Dice (पासा) | Reasoning for SSC Exam #14 | Pandav Series | Akshay Sir</a><a href="https://apps-s3-prod.utkarshapp.com/admin_v1/bundle_management/course/217468317429_ssc%20cgl.jpeg" target="_blank">batch thumbnail</a>
+        </div>
+    </div>
+
+    <div class="footer">Extracted By - <a href="https://t.me/VeerJaatOffline" target="_blank">ʀ ᴇ ᴀ ᴄ ʜ ᴇ ʀ</a></div>
+
+    <script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
+    <script>
+        const player = videojs('engineer-babu-player', {
+            controls: true,
+            autoplay: false,
+            preload: 'auto',
+            fluid: true,
+            controlBar: {
+                children: [
+                    'playToggle',
+                    'volumePanel',
+                    'currentTimeDisplay',
+                    'timeDivider',
+                    'durationDisplay',
+                    'progressControl',
+                    'liveDisplay',
+                    'remainingTimeDisplay',
+                    'customControlSpacer',
+                    'playbackRateMenuButton',
+                    'chaptersButton',
+                    'descriptionsButton',
+                    'subsCapsButton',
+                    'audioTrackButton',
+                    'fullscreenToggle'
+                ]
+            }
+        });
+
+        function playVideo(url) {
+            if (url.includes('.m3u8')) {
+                document.getElementById('video-player').style.display = 'block';
+                player.src({ src: url, type: 'application/x-mpegURL' });
+                player.play().catch(() => {
+                    window.open(url, '_blank');
+                });
+            } else {
+                window.open(url, '_blank');
+            }
+        }
+
+        function toggleUrlInput() {
+            const urlInputContainer = document.getElementById('url-input-container');
+            urlInputContainer.style.display = urlInputContainer.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function playCustomUrl() {
+            const url = document.getElementById('url-input').value;
+            if (url) {
+                playVideo(url);
+            }
+        }
+
+        function showContent(tabName) {
+            const contents = document.querySelectorAll('.content');
+            contents.forEach(content => {
+                content.style.display = 'none';
+            });
+            const selectedContent = document.getElementById(tabName);
+            if (selectedContent) {
+                selectedContent.style.display = 'block';
+            }
+            filterContent();
+        }
+
+        function filterContent() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const categories = ['videos', 'pdfs', 'others'];
+            let hasResults = false;
+
+            categories.forEach(category => {
+                const items = document.querySelectorAll(`#${category} .${category}-list a`);
+                let categoryHasResults = false;
+
+                items.forEach(item => {
+                    const itemText = item.textContent.toLowerCase();
+                    if (itemText.includes(searchTerm)) {
+                        item.style.display = 'block';
+                        categoryHasResults = true;
+                        hasResults = true;
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+
+                const categoryHeading = document.querySelector(`#${category} h2`);
+                if (categoryHeading) {
+                    categoryHeading.style.display = categoryHasResults ? 'block' : 'none';
+                }
+            });
+
+            const noResultsMessage = document.getElementById('noResults');
+            if (noResultsMessage) {
+                noResultsMessage.style.display = hasResults ? 'none' : 'block';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            showContent('videos');
+        });
+    </script>
+</body>
+</html>
+    

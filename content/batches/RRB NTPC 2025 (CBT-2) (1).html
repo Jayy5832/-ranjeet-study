@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RRB NTPC 2025 (CBT-2)</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet" />
+  
+    <style>
+    :root {
+        --bg-main: #111115;
+        --header-bg: #181c22;
+        --header-txt: #fff;
+        --accent: #ffe082;
+        --card-bg: #23272f;
+        --accordion-bg: #262a33;
+        --txt-main: #e0e0e0;
+        --link: #4fc3f7;
+        --topic: #fdc657;
+        --border: #3336;
+        --accordion-hover: #323642;
+        --btn-bg: #1976d2;
+        --btn-txt: #fff;
+        --footer-bg: #1c1c1c;
+        --footer-txt: #fff;
+    }
+    body.light {
+        --bg-main: #f7f8fa;
+        --header-bg: #1976d2;
+        --header-txt: #232323;
+        --accent: #d2a900;
+        --card-bg: #e3e9f7;
+        --accordion-bg: #f8f8fa;
+        --txt-main: #232323;
+        --link: #1976d2;
+        --topic: #d2a900;
+        --border: #bdbdbd;
+        --accordion-hover: #e3e9f7;
+        --btn-bg: #1976d2;
+        --btn-txt: #fff;
+        --footer-bg: #e0e0e0;
+        --footer-txt: #232323;
+    }
+    body {
+        background: var(--bg-main);
+        color: var(--txt-main);
+        font-family: Arial,sans-serif;
+        transition: background 0.2s, color 0.2s;
+    }
+    .header {
+        background: var(--header-bg);
+        color: var(--header-txt);
+        padding: 18px 0 6px 0;
+        text-align: center;
+        font-size: 1.45em;
+        font-weight: bold;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+    .batch-name {
+        flex: 1 1 auto;
+        text-align: center;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 1.10em;
+        font-weight: 600;
+    }
+    .toggle-mode {
+        flex: 0 0 auto;
+        margin-left: auto;
+        margin-right: 15px;
+        background: none;
+        border: none;
+        color: var(--accent);
+        font-size: 1.3em;
+        cursor: pointer;
+        outline: none;
+        display: flex;
+        align-items: center;
+    }
+    .subheading {
+        font-size:16px;
+        margin-top:7px;
+        color: var(--accent);
+        font-weight:normal;
+    }
+    .subheading a { color:var(--accent);text-decoration:underline;}
+    .accordion-category {
+        margin: 18px 0;
+        background: var(--card-bg);
+        border-radius: 8px;
+        box-shadow: 0 2px 12px #0002;
+    }
+    body.light .accordion-category {
+        background: var(--card-bg) !important;
+    }
+    .accordion-header {
+        cursor: pointer;
+        padding: 14px 18px;
+        background: var(--card-bg);
+        color: var(--header-txt);
+        font-size: 1.13em;
+        font-weight: bold;
+        border: none;
+        outline: none;
+        width: 100%;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+        transition: background 0.2s;
+    }
+    body.light .accordion-header {
+        color: var(--header-txt) !important;
+        background: var(--card-bg) !important;
+    }
+    .accordion-header:hover { background: var(--accordion-hover);}
+    .accordion-content {
+        display: none;
+        padding: 0 18px 12px 18px;
+        background: var(--accordion-bg);
+        border-radius: 0 0 8px 8px;
+    }
+    .topic-block { margin: 10px 0;background: #222;border-radius: 6px;padding: 10px 12px;}
+    body.light .topic-block {background:#fff !important; color: var(--txt-main) !important;}
+    .topic-title {
+        font-size:1.02em;
+        font-weight:bold;
+        color:var(--topic);
+        margin-bottom:4px;
+    }
+    body.light .topic-title,
+    body.light .link-item { color: var(--txt-main) !important;}
+    .link-list { margin-left:12px;}
+    .link-item {margin: 3px 0;color:var(--link);font-size:0.97em;cursor:pointer;text-decoration:underline;transition:color 0.15s;display:inline-block;}
+    .link-item:hover { color:var(--accent);}
+    .youtube-responsive {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 14px;
+      background: #111;
+    }
+    .youtube-responsive iframe {
+      position: absolute;
+      top:0; left:0;
+      width:100%;
+      height:100%;
+      border:0;
+    }
+    .footer {
+        margin-top:30px;font-size:16px;font-weight:bold;padding:15px;background:var(--footer-bg);color:var(--footer-txt);text-align:center;border-radius:10px;
+    }
+    .footer a {color: var(--accent);}
+    </style>
+    <script>
+    function toggleAccordion(id) {
+        var elem = document.getElementById(id);
+        elem.style.display = elem.style.display === 'block' ? 'none' : 'block';
+    }
+    function toggleDarkLight() {
+        var body = document.body;
+        body.classList.toggle('light');
+        localStorage.setItem('theme', body.classList.contains('light') ? 'light' : 'dark');
+        document.getElementById('mode-icon').innerHTML = body.classList.contains('light') ? '🌞' : '🌙';
+    }
+    document.addEventListener('DOMContentLoaded',function(){
+        if(localStorage.getItem('theme')==='light'){document.body.classList.add('light');document.getElementById('mode-icon').innerHTML='🌞';}
+        else{document.getElementById('mode-icon').innerHTML='🌙';}
+    });
+    </script>
+    
+</head>
+<body>
+  <div class="header">
+    <span class="batch-name" title="RRB NTPC 2025 (CBT-2)">RRB NTPC 2025 (CBT-2)</span>
+    <button class="toggle-mode" onclick="toggleDarkLight()" title="Toggle Light/Dark Mode">
+      <span id="mode-icon">🌙</span>
+    </button>
+  </div>
+  <div class="subheading">🌟 AAWARA CHATS : <a href="https://t.me/+UbtwDWS3ufxkY2U1" target="_blank">JOIN CHANNEL</a></div>
+  
+    <div id="video-player" style="margin:22px auto 12px auto;width:92%;max-width:820px;">
+        <video id="engineer-babu-player" class="video-js vjs-default-skin" controls preload="auto" width="100%" height="380">
+            <p class="vjs-no-js">
+                To view this video please enable JavaScript, and consider upgrading to a web browser that
+                <a href="https://videojs.com/html5-video-support/" target="_blank">supports HTML5 video</a>
+            </p>
+        </video>
+    </div>
+    <div id="youtube-player" style="display:none;margin:22px auto 12px auto;width:92%;max-width:820px;">
+      <div class="youtube-responsive">
+        <iframe id="youtube-iframe" allowfullscreen></iframe>
+      </div>
+    </div>
+    <div id="url-input-container" style="display:none;margin:0 auto 10px auto;width:90%;max-width:600px;text-align:center;">
+        <input type="text" id="url-input" placeholder="Enter video URL to play..." style="width:70%;padding:10px;border:2px solid #007bff;border-radius:5px;font-size:16px;margin-right:10px;">
+        <button onclick="playCustomUrl()" style="width:25%;padding:10px;border:none;border-radius:5px;font-size:16px;background:#007bff;color:white;cursor:pointer;">Play</button>
+    </div>
+    <button onclick="toggleUrlInput()" style="margin: 0 auto 10px auto; padding: 10px 20px; background: #1976d2; color: white; border: none; border-radius: 5px; cursor: pointer; display: block; width: 90%; max-width: 600px; font-size: 1em;">Enter Custom URL</button>
+    <div class="search-bar" style="margin:18px auto 0 auto;width:90%;max-width:600px;text-align:center;">
+        <input type="text" id="searchInput" placeholder="Search for videos, PDFs, or other resources..." oninput="filterContent()" style="width:100%;padding:10px;border:2px solid #1976d2;border-radius:5px;font-size:16px;">
+    </div>
+    <div id="noResults" class="no-results" style="color:red;font-weight:bold;margin-top:20px;text-align:center;display:none;">No results found.</div>
+    
+  
+        <div class="accordion-category">
+          <button class="accordion-header" onclick="toggleAccordion('cat_0')">Intro (8)</button>
+          <div class="accordion-content" id="cat_0">
+        <div class="topic-block"><span class="topic-title">Announcement Regarding Maths Class Time & Date (1)</span><div class="link-list"><a class="link-item" href="#" onclick="playVideo('https://youtu.be/Q9Wxels97kc', 'Announcement Regarding Maths Class Time & Date');return false;">▶️ Announcement Regarding Maths Class Time & Date</a><br></div></div><div class="topic-block"><span class="topic-title">All Information About Batches By Rakesh Sir (1)</span><div class="link-list"><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/vod_non_drm_hls/migration/KTFq1UicIto/KTFq1UicIto.m3u8', 'All Information About Batches By Rakesh Sir');return false;">▶️ All Information About Batches By Rakesh Sir</a><br></div></div><div class="topic-block"><span class="topic-title">By Rakesh Sir (1)</span><div class="link-list"><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/vod_non_drm_ios/4477702/1752056523_7970157723271656/1752055883336_114990864761432690_video_VOD.m3u8', 'पढ़ाई कैसे करें ? | By Rakesh Sir');return false;">▶️ पढ़ाई कैसे करें ? | By Rakesh Sir</a><br></div></div><div class="topic-block"><span class="topic-title">पिछली Class And Class Notes कैसे देखें (1)</span><div class="link-list"><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/vod_non_drm_ios/4524485/1755615011_9787515907447065/1755614998438_794975845423145300_video_VOD.m3u8', 'पिछली Class And Class Notes कैसे देखें');return false;">▶️ पिछली Class And Class Notes कैसे देखें</a><br></div></div><div class="topic-block"><span class="topic-title">DPP Test  कैसे Attempt करे ? (1)</span><div class="link-list"><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/vod_non_drm_ios/4524482/1755614770_8418134616655435/1755614765529_498678745289198200_video_VOD.m3u8', 'DPP Test  कैसे Attempt करे ?');return false;">▶️ DPP Test  कैसे Attempt करे ?</a><br></div></div><div class="topic-block"><span class="topic-title">Maths Foundation Batch कैसे देखे ? (1)</span><div class="link-list"><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/vod_non_drm_ios/4524488/1755615063_3091627061360630/1755615053918_687576684791584900_video_VOD.m3u8', 'Maths Foundation Batch कैसे देखे ?');return false;">▶️ Maths Foundation Batch कैसे देखे ?</a><br></div></div><div class="topic-block"><span class="topic-title">Laptop me Class कैसे देखे ? (1)</span><div class="link-list"><a class="link-item" href="#" onclick="playVideo('https://youtu.be/JRpANDlzjbE', 'Laptop me Class कैसे देखे ?');return false;">▶️ Laptop me Class कैसे देखे ?</a><br></div></div><div class="topic-block"><span class="topic-title">Announcement Video Regarding Whatsapp Number (1)</span><div class="link-list"><a class="link-item" href="#" onclick="playVideo('https://youtu.be/JXO7zJb8C98', 'Announcement Video Regarding Whatsapp Number');return false;">▶️ Announcement Video Regarding Whatsapp Number</a><br></div></div></div></div>
+        <div class="accordion-category">
+          <button class="accordion-header" onclick="toggleAccordion('cat_1')">Arithmetic (30)</button>
+          <div class="accordion-content" id="cat_1">
+        <div class="topic-block"><span class="topic-title">Percentage (7)</span><div class="link-list"><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4522742/175549879115884392287/175549879115884392287_4392287.m3u8', 'Class-01 | Maths | Percentage');return false;">▶️ Class-01 | Maths | Percentage</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4523735/175558462547398959035/175558462547398959035_8959035.m3u8', 'Class-02 | Maths | Percentage');return false;">▶️ Class-02 | Maths | Percentage</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4524855/175567059919718959035/175567059919718959035_8959035.m3u8', 'Class-03 | Maths | Percentage');return false;">▶️ Class-03 | Maths | Percentage</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4526085/175575954828909047400/175575954828909047400_9047400.m3u8', 'Class-04 | Maths | Percentage');return false;">▶️ Class-04 | Maths | Percentage</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4530490/175619057616612356362/175619057616612356362_2356362.m3u8', 'Class-05 | Maths | Percentage');return false;">▶️ Class-05 | Maths | Percentage</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4531850/175627775448997195824/175627775448997195824_7195824.m3u8', 'Class-06 | Maths | Percentage');return false;">▶️ Class-06 | Maths | Percentage</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4533094/175636435982214120866/175636435982214120866_4120866.m3u8', 'Class-07 | Maths | Percentage');return false;">▶️ Class-07 | Maths | Percentage</a><br></div></div><div class="topic-block"><span class="topic-title">Percentage PNG 18-08 (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a31d11567d3_Percentage_Class01_class_png_1808.pdf" target="_blank">📄 Percentage PNG 18-08</a><br></div></div><div class="topic-block"><span class="topic-title">Percentage Sheet-01 (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a31dba7cac9_Percentage_sheet01.pdf" target="_blank">📄 Percentage Sheet-01</a><br></div></div><div class="topic-block"><span class="topic-title">Percentage Notes 18-08 (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a31e363d800_Percentage_Notes_1808.pdf" target="_blank">📄 Percentage Notes 18-08</a><br></div></div><div class="topic-block"><span class="topic-title">Percentage Practice Sheet-01 (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a31ef1bd7d6_Percentage_Practice_Sheet01.pdf" target="_blank">📄 Percentage Practice Sheet-01</a><br></div></div><div class="topic-block"><span class="topic-title">Percentage PNG 19-08 (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a4308b27427_Percentage_Class02_class_png_1908.pdf" target="_blank">📄 Percentage PNG 19-08</a><br></div></div><div class="topic-block"><span class="topic-title">Percentage Sheet-02 (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a44d7409503_Percentage_Sheet02.pdf" target="_blank">📄 Percentage Sheet-02</a><br></div></div><div class="topic-block"><span class="topic-title">Percentage Notes 19-08 (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a44ed491ca3_Percentage_Notes_1908.pdf" target="_blank">📄 Percentage Notes 19-08</a><br></div></div><div class="topic-block"><span class="topic-title">Percentage PNG 20-08 (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a598c716ae4_Percentage_Class03_PNG.pdf" target="_blank">📄 Percentage PNG 20-08</a><br></div></div><div class="topic-block"><span class="topic-title">Percentage Sheet-03 (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a59953ad54c_Percentage_Sheet03.pdf" target="_blank">📄 Percentage Sheet-03</a><br></div></div><div class="topic-block"><span class="topic-title">Percentage Notes 20-08 (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a59a0529690_Percentage_Notes_2008.pdf" target="_blank">📄 Percentage Notes 20-08</a><br></div></div><div class="topic-block"><span class="topic-title">Percentage Practice Sheet-03 (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a5c0093a49c_Percentage_sheet_3.pdf" target="_blank">📄 Percentage Practice Sheet-03</a><br></div></div><div class="topic-block"><span class="topic-title">Percentage PNG 21-08 (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a6dc4a9765c_Percentage_PNG_2108.pdf" target="_blank">📄 Percentage PNG 21-08</a><br></div></div><div class="topic-block"><span class="topic-title">Percentage Sheet-04 (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a6dd282e922_Percentages_sheet_04.pdf" target="_blank">📄 Percentage Sheet-04</a><br></div></div><div class="topic-block"><span class="topic-title">Percentage Notes 21-08 (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a6dd9819bd8_Percentage_Class_Notes_2108.pdf" target="_blank">📄 Percentage Notes 21-08</a><br></div></div><div class="topic-block"><span class="topic-title">Percentage Practice Sheet-04 (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a85d9e80a79_Percentage_Practice_Sheet04.pdf" target="_blank">📄 Percentage Practice Sheet-04</a><br></div></div><div class="topic-block"><span class="topic-title">Percentage PNG 26-08 (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68ada3f99de56_Percentage_PNG_2608.pdf" target="_blank">📄 Percentage PNG 26-08</a><br></div></div><div class="topic-block"><span class="topic-title">Percentage Sheet-05 (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68ada45e6cf99_Percentage_sheet5.pdf" target="_blank">📄 Percentage Sheet-05</a><br></div></div><div class="topic-block"><span class="topic-title">Percentage Notes 26-08 (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68ada543404b1_Percenatage_Notes_2608.pdf" target="_blank">📄 Percentage Notes 26-08</a><br></div></div><div class="topic-block"><span class="topic-title">Percentage Practice Sheet-05 (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68ada7749e1c0_Percentage_Practice_Sheet_05.pdf" target="_blank">📄 Percentage Practice Sheet-05</a><br></div></div><div class="topic-block"><span class="topic-title">Percentage PNG 27-08 (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68aeece2bbd8b_Percentage_PNG_2708.pdf" target="_blank">📄 Percentage PNG 27-08</a><br></div></div><div class="topic-block"><span class="topic-title">Percentage Sheet-06 (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68aeed498306a_Percentage_Sheet06.pdf" target="_blank">📄 Percentage Sheet-06</a><br></div></div><div class="topic-block"><span class="topic-title">Percentage Notes 27-08 (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68aeeeeb4b54a_Percentage_Notes_2708.pdf" target="_blank">📄 Percentage Notes 27-08</a><br></div></div><div class="topic-block"><span class="topic-title">Percentage Practice Sheet-06 (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68af1aeb37453_Percentage_sheet_06.pdf" target="_blank">📄 Percentage Practice Sheet-06</a><br></div></div></div></div>
+        <div class="accordion-category">
+          <button class="accordion-header" onclick="toggleAccordion('cat_2')">Reasoning (20)</button>
+          <div class="accordion-content" id="cat_2">
+        <div class="topic-block"><span class="topic-title">Intro (4)</span><div class="link-list"><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4511792/175428882194843107929/175428882194843107929_3107929.m3u8', 'Class-1 | Intro');return false;">▶️ Class-1 | Intro</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4512696/175437521211741268445/175437521211741268445_1268445.m3u8', 'Class-2 | Intro');return false;">▶️ Class-2 | Intro</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4513767/175446169252567195824/175446169252567195824_7195824.m3u8', 'Class-3 | Intro');return false;">▶️ Class-3 | Intro</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4515275/175457148656467316486/175457148656467316486_7316486.m3u8', 'Class-4 | Intro');return false;">▶️ Class-4 | Intro</a><br></div></div><div class="topic-block"><span class="topic-title">Inequality (1)</span><div class="link-list"><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4515625/175463472945807195824/175463472945807195824_7195824.m3u8', 'Class - 05 | Inequality');return false;">▶️ Class - 05 | Inequality</a><br></div></div><div class="topic-block"><span class="topic-title">Blood Relation (7)</span><div class="link-list"><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4517346/175491937241464120866/175491937241464120866_4120866.m3u8', 'Class - 06 | Blood Relation');return false;">▶️ Class - 06 | Blood Relation</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4517788/175498005496498291192/175498005496498291192_8291192.m3u8', 'Class - 07 | Blood Relation');return false;">▶️ Class - 07 | Blood Relation</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4520466/175515291061564292795/175515291061564292795_4292795.m3u8', 'Class - 08 | Blood Relation');return false;">▶️ Class - 08 | Blood Relation</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4524297/175560659545143590984/175560659545143590984_3590984.m3u8', 'Class - 09 | Blood Relation');return false;">▶️ Class - 09 | Blood Relation</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4525510/175569293147718367574/175569293147718367574_8367574.m3u8', 'Class - 10 | Blood Relation');return false;">▶️ Class - 10 | Blood Relation</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4526527/17557782982162416846/17557782982162416846_416846.m3u8', 'Class - 11 | Blood Relation');return false;">▶️ Class - 11 | Blood Relation</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4527685/175586520270396618747/175586520270396618747_6618747.m3u8', 'Class - 12 | Blood Relation');return false;">▶️ Class - 12 | Blood Relation</a><br></div></div><div class="topic-block"><span class="topic-title">Matrix (1)</span><div class="link-list"><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4532429/175629708759298959035/175629708759298959035_8959035.m3u8', 'Class - 13 | Matrix');return false;">▶️ Class - 13 | Matrix</a><br></div></div><div class="topic-block"><span class="topic-title">Class PNG (7)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/6899a492db7f3_Reas_7th.Aug_Class.pngRRB_NTPC_Graduate_Level_RRB_NTPC_2025_102_RRB_NTPC_2025_CBT2_RRB_ALP_NonTech_B02_RRB_GroupD_2025_B02_New_Batch_Free1100am_compressed.pdf" target="_blank">📄 Reas | 07 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/6899b372543b6_Reas_8th.Aug_Class.pngRRB_NTPC_Graduate_Level_RRB_NTPC_2025_102_RRB_NTPC_2025_CBT2_RRB_ALP_NonTech_B02_RRB_GroupD_2025_B02_New_Batch_Free1100am.pdf" target="_blank">📄 Reas | 08 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a5a2f3d5aa0_Reas_19th_aug_500pm_compressed.pdf" target="_blank">📄 Reas | 19 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a6c928ae4a8_Reas_20th_aug_500pm_compressed.pdf" target="_blank">📄 Reas | 20 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a82804c4668_Reas_21th_aug_500pm_compressed.pdf" target="_blank">📄 Reas | 21 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a968fcd2d85_Reas_22th_aug_500pm_compressed.pdf" target="_blank">📄 Reas | 22 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68aff3d1e802a_Reas_27th_aug_500pm_compressed.pdf" target="_blank">📄 Reas | 27 Aug | Class PNG</a><br></div></div></div></div>
+        <div class="accordion-category">
+          <button class="accordion-header" onclick="toggleAccordion('cat_3')">History (31)</button>
+          <div class="accordion-content" id="cat_3">
+        <div class="topic-block"><span class="topic-title">intro (1)</span><div class="link-list"><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4512053/175430327536506974029/175430327536506974029_6974029.m3u8', 'Class-1 | His | intro');return false;">▶️ Class-1 | His | intro</a><br></div></div><div class="topic-block"><span class="topic-title"> (5)</span><div class="link-list"><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4513003/175438972764615193874/175438972764615193874_5193874.m3u8', 'Class-2 | His |');return false;">▶️ Class-2 | His |</a><br><a class="link-item" href="#" onclick="playVideo('https://youtu.be/xrLtsrU21MY', 'Class-3 | His |');return false;">▶️ Class-3 | His |</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4514990/175456254095499906065/175456254095499906065_9906065.m3u8', 'Class-4 | His |');return false;">▶️ Class-4 | His |</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4515893/175464916177016618747/175464916177016618747_6618747.m3u8', 'Class-5 | His |');return false;">▶️ Class-5 | His |</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4516932/175490784269573287604/175490784269573287604_3287604.m3u8', 'Class-6 | His |');return false;">▶️ Class-6 | His |</a><br></div></div><div class="topic-block"><span class="topic-title">Charter Act (12)</span><div class="link-list"><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4518218/175499539495977195824/175499539495977195824_7195824.m3u8', 'Class-7 | His | Charter Act');return false;">▶️ Class-7 | His | Charter Act</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4519571/175508200130826399745/175508200130826399745_6399745.m3u8', 'Class-8 | His | Charter Act');return false;">▶️ Class-8 | His | Charter Act</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4520913/175516788970177118381/175516788970177118381_7118381.m3u8', 'Class-9 | His | Charter Act');return false;">▶️ Class-9 | His | Charter Act</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/vod_drm/4531112/1756210600_2839741195965797/1756210454729_106982779682253980_video_VOD.mpd?#keysV1=goIinFNjw2sx3-A9o_c2srhhaZ3Guqgt8pqqzQcazaD7xdIwFJWRmtfInvAh_N2ScDr3QXujxzrh9KwzYpxxJwSvD5xTjPkraoRPBWkFZbg=', 'Class-10 | His | Charter Act');return false;">▶️ Class-10 | His | Charter Act</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4524092/175559866047865722963/175559866047865722963_5722963.m3u8', 'Class-11 | His | Charter Act');return false;">▶️ Class-11 | His | Charter Act</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4525231/175568601279949183388/175568601279949183388_9183388.m3u8', 'Class-12 | His | Charter Act');return false;">▶️ Class-12 | His | Charter Act</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4526397/175577241862224392287/175577241862224392287_4392287.m3u8', 'Class-13 | His | Charter Act');return false;">▶️ Class-13 | His | Charter Act</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4527490/175585840417539047400/175585840417539047400_9047400.m3u8', 'Class-14 | His | Charter Act');return false;">▶️ Class-14 | His | Charter Act</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4529708/175611771157635780339/175611771157635780339_5780339.m3u8', 'Class-15 | His | Charter Act');return false;">▶️ Class-15 | His | Charter Act</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4530870/175620445177563103381/175620445177563103381_3103381.m3u8', 'Class-16 | His | Charter Act');return false;">▶️ Class-16 | His | Charter Act</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4532178/175629078476623103381/175629078476623103381_3103381.m3u8', 'Class-17 | His | Charter Act');return false;">▶️ Class-17 | His | Charter Act</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4533384/175637641013835146684/175637641013835146684_5146684.m3u8', 'Class-18 | His | Charter Act');return false;">▶️ Class-18 | His | Charter Act</a><br></div></div><div class="topic-block"><span class="topic-title">Class PNG (13)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/689323c6b9ad2_history_railway_class_01.pdf" target="_blank">📄 His | 04 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/6899a9099ab7f_History_Class_03_Portuguese_Dutch_png_1_compressed.pdf" target="_blank">📄 His | 06 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/6899ae16b200b_History_Class_04_BritishDanesFrench_png_1.pdf" target="_blank">📄 His | 07 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/689b0c7d280ae_History_Class_05_British_in_Bengal_png_1.pdf" target="_blank">📄 His | 08 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/689c677e1b19f_History_Class_06_Battle_of_Buxar_png_1_compressed.pdf" target="_blank">📄 His | 11 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/689c705be3eb0_Acts_compressed.pdf" target="_blank">📄 His | 12 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/689db9727bd75_History_Class_24_Revolt_of_1857_png_1.pdf" target="_blank">📄 His | 13 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a2ffb027edd_History_Class_25_INC_png.pdf" target="_blank">📄 His | 18 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a5a6dd43995_Partition_of_Bengal_Morley_Minto_Reform.pdf" target="_blank">📄 His | 19 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a6de1c84355_morley_minto_reform.pdf" target="_blank">📄 His | 20 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a8376549ea0_History_Class_30_Gandhian_Era_png_compressed.pdf" target="_blank">📄 His | 21 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68ad7e412c4e7_History_Class_32_Simon_Commission_png_compressed.pdf" target="_blank">📄 His | 25 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68aee50762070_History_Class_33_CDM_png_compressed.pdf" target="_blank">📄 His | 26 Aug | Class PNG</a><br></div></div></div></div>
+        <div class="accordion-category">
+          <button class="accordion-header" onclick="toggleAccordion('cat_4')">Geography (13)</button>
+          <div class="accordion-content" id="cat_4">
+        <div class="topic-block"><span class="topic-title">Introduction (9)</span><div class="link-list"><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4513332/175440549127576908824/175440549127576908824_6908824.m3u8', 'Class-01 | Geo | Introduction');return false;">▶️ Class-01 | Geo | Introduction</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4517377/175492160447349332248/175492160447349332248_9332248.m3u8', 'Class-02 | Geo | Introduction');return false;">▶️ Class-02 | Geo | Introduction</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4518649/175500743517328969043/175500743517328969043_8969043.m3u8', 'Class-03 | Geo | Introduction');return false;">▶️ Class-03 | Geo | Introduction</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4523302/175552713382497195824/175552713382497195824_7195824.m3u8', 'Class-04 | Geo | Introduction');return false;">▶️ Class-04 | Geo | Introduction</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4524463/175561376093074292795/175561376093074292795_4292795.m3u8', 'Class-05 | Geo | Introduction');return false;">▶️ Class-05 | Geo | Introduction</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4526741/175578628157745607949/175578628157745607949_5607949.m3u8', 'Class-06 | Geo | Introduction');return false;">▶️ Class-06 | Geo | Introduction</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4527906/175587127344403907752/175587127344403907752_3907752.m3u8', 'Class-07 | Geo | Introduction');return false;">▶️ Class-07 | Geo | Introduction</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4531445/175622163480937195824/175622163480937195824_7195824.m3u8', 'Class-08 | Geo | Introduction');return false;">▶️ Class-08 | Geo | Introduction</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4532692/175630814371388969043/175630814371388969043_8969043.m3u8', 'Class-09 | Geo | Introduction');return false;">▶️ Class-09 | Geo | Introduction</a><br></div></div><div class="topic-block"><span class="topic-title">Class PNG (4)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a565d9dcdbb_7PM_GEO.pdf" target="_blank">📄 Geography | 15 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a56660b0cd7_7_PM_Geo.pdf" target="_blank">📄 Geography | 16 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a566f179595_7_PM_Geo_17_Aug.pdf" target="_blank">📄 Geography | 17 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a56775a83a3_7_PM_Geo_19_Aug.pdf" target="_blank">📄 Geography | 19 Aug | Class PNG</a><br></div></div></div></div>
+        <div class="accordion-category">
+          <button class="accordion-header" onclick="toggleAccordion('cat_5')">Polity (16)</button>
+          <div class="accordion-content" id="cat_5">
+        <div class="topic-block"><span class="topic-title">intro (7)</span><div class="link-list"><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4512623/175437177899588770242/175437177899588770242_8770242.m3u8', 'Class-01 | Polity | intro');return false;">▶️ Class-01 | Polity | intro</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4517072/175491192471934120866/175491192471934120866_4120866.m3u8', 'Class-03 | Polity | intro');return false;">▶️ Class-03 | Polity | intro</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/vod_drm/4531111/1756210587_1035440716603598/1756210439016_186906195498472540_video_VOD.mpd?#keysV1=ltAuWud9TfLna9qP1i1aGT2lstCTE98d04Ns9QCY_QU8VmMt4nDU3NBOeCVeYp4pTbfWYqEEwvZV-jIs5-ThdYaBO5v9Qiu2A5wsm7IECFI=', 'Class-04 | Polity | intro');return false;">▶️ Class-04 | Polity | intro</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4520992/175517131160525607949/175517131160525607949_5607949.m3u8', 'Class-05 | Polity | intro');return false;">▶️ Class-05 | Polity | intro</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4524201/175560279680821268445/175560279680821268445_1268445.m3u8', 'Class-06 | Polity | intro');return false;">▶️ Class-06 | Polity | intro</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4525359/175568947685081268445/175568947685081268445_1268445.m3u8', 'Class-07 | Polity | intro');return false;">▶️ Class-07 | Polity | intro</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4527584/175586197185264800893/175586197185264800893_4800893.m3u8', 'Class-08 | Polity | intro');return false;">▶️ Class-08 | Polity | intro</a><br></div></div><div class="topic-block"><span class="topic-title">History Of Indian Constitution (1)</span><div class="link-list"><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4515968/175465243232577316486/175465243232577316486_7316486.m3u8', 'Class-02 | Polity | History Of Indian Constitution');return false;">▶️ Class-02 | Polity | History Of Indian Constitution</a><br></div></div><div class="topic-block"><span class="topic-title">1935 ACT (1)</span><div class="link-list"><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4529770/175612156611638367574/175612156611638367574_8367574.m3u8', 'Class-09 | Polity | 1935 ACT');return false;">▶️ Class-09 | Polity | 1935 ACT</a><br></div></div><div class="topic-block"><span class="topic-title">Class PNG (7)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/689add5c0c150_20250811173415295.pdf" target="_blank">📄 Pol | 11 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/689c47c59586c_20250812170619068.pdf" target="_blank">📄 Pol | 12 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a2b140277ed_Polity_14th_aug_400pm_compressed.pdf" target="_blank">📄 Pol | 14 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a572e89a384_Polity_19th_aug_400pm_compressed.pdf" target="_blank">📄 Pol | 19 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a6a2265d3ae_Polity_20th_aug_400pm_compressed.pdf" target="_blank">📄 Pol | 20 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a85d72ee00c_Polity_22th_aug_400pm_compressed.pdf" target="_blank">📄 Pol | 22 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68ad786472829_Polity_25th_aug_400pm_compressed.pdf" target="_blank">📄 Pol | 25 Aug | Class PNG</a><br></div></div></div></div>
+        <div class="accordion-category">
+          <button class="accordion-header" onclick="toggleAccordion('cat_6')">Physics (17)</button>
+          <div class="accordion-content" id="cat_6">
+        <div class="topic-block"><span class="topic-title">Introduction (4)</span><div class="link-list"><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4520179/175510233460693907752/175510233460693907752_3907752.m3u8', 'Class-01 | Physics | Introduction');return false;">▶️ Class-01 | Physics | Introduction</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4521326/175518920345604292795/175518920345604292795_4292795.m3u8', 'Class-02 | Physics | Introduction');return false;">▶️ Class-02 | Physics | Introduction</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4523400/175553540133473907752/175553540133473907752_3907752.m3u8', 'Class-03 | Physics | Introduction');return false;">▶️ Class-03 | Physics | Introduction</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4524560/175562178931046908824/175562178931046908824_6908824.m3u8', 'Class-04 | Physics | Introduction');return false;">▶️ Class-04 | Physics | Introduction</a><br></div></div><div class="topic-block"><span class="topic-title">Heat (3)</span><div class="link-list"><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4525719/175570770391423190878/175570770391423190878_3190878.m3u8', 'Class-05 | Physics | Heat');return false;">▶️ Class-05 | Physics | Heat</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4526823/175579419984019762013/175579419984019762013_9762013.m3u8', 'Class-06 | Physics | Heat');return false;">▶️ Class-06 | Physics | Heat</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4528032/1755880399535854708/1755880399535854708_54708.m3u8', 'Class-07 | Physics | Heat');return false;">▶️ Class-07 | Physics | Heat</a><br></div></div><div class="topic-block"><span class="topic-title">Phy (Hindi) Full Notes (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/673b097f42e0d_Phy_Hindi_Full_Notescompressed_1.pdf" target="_blank">📄 Phy (Hindi) Full Notes</a><br></div></div><div class="topic-block"><span class="topic-title">Phy (Eng) Full Notes (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/673b099309126_Phy_Eng_Full_Notescompressed.pdf" target="_blank">📄 Phy (Eng) Full Notes</a><br></div></div><div class="topic-block"><span class="topic-title">Class PNG (8)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/689d8c1e1052f_9_to_10_pm_06aug_1_compressed.pdf" target="_blank">📄 Phy | 06 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/689d8b8b14faa_9_to_10_pm_13aug.pdf" target="_blank">📄 Phy | 13 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a2af9caa8ba_9_to_10_pm_14aug_compressed.pdf" target="_blank">📄 Phy | 14 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a40fb13bd6c_9_to_10_pm_18aug.pdf" target="_blank">📄 Phy | 18 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a5705776339_9_to_10_pm_19aug.pdf" target="_blank">📄 Phy | 19 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a6aee0a56dc_9_to_10_pm_20aug_compressed.pdf" target="_blank">📄 Phy | 20 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a807b4ae287_9_to_10_pm_21aug.pdf" target="_blank">📄 Phy | 21 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68ac2518692f1_9_to_10_pm_30may.pdf" target="_blank">📄 Phy | 22 Aug | Class PNG</a><br></div></div></div></div>
+        <div class="accordion-category">
+          <button class="accordion-header" onclick="toggleAccordion('cat_7')">Biology (19)</button>
+          <div class="accordion-content" id="cat_7">
+        <div class="topic-block"><span class="topic-title">Introduction (2)</span><div class="link-list"><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6369287986112/6369287986112.m3u8', 'Class-01 | Biology | Introduction');return false;">▶️ Class-01 | Biology | Introduction</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6369331467112/6369331467112.m3u8', 'Class-02 | Biology | Introduction');return false;">▶️ Class-02 | Biology | Introduction</a><br></div></div><div class="topic-block"><span class="topic-title">Human Blood (8)</span><div class="link-list"><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4514882/175455491771393199068/175455491771393199068_3199068.m3u8', 'Class-03 | Biology | Human Blood');return false;">▶️ Class-03 | Biology | Human Blood</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4515761/175464188280336908824/175464188280336908824_6908824.m3u8', 'Class-04 | Biology | Human Blood');return false;">▶️ Class-04 | Biology | Human Blood</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4516799/175490094858846908824/175490094858846908824_6908824.m3u8', 'Class-05 | Biology | Human Blood');return false;">▶️ Class-05 | Biology | Human Blood</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4517997/1754987410980954708/1754987410980954708_54708.m3u8', 'Class-06 | Biology | Human Blood');return false;">▶️ Class-06 | Biology | Human Blood</a><br><a class="link-item" href="#" onclick="playVideo('https://youtu.be/FVu1QBEtjHU', 'Class-7 | Biology | Human Blood');return false;">▶️ Class-7 | Biology | Human Blood</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4520617/175515974214067140453/175515974214067140453_7140453.m3u8', 'Class-8 | Biology | Human Blood');return false;">▶️ Class-8 | Biology | Human Blood</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4524003/175559361150538309336/175559361150538309336_8309336.m3u8', 'Class- 9  | Biology | Human Blood');return false;">▶️ Class- 9  | Biology | Human Blood</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4525042/175567831785094819135/175567831785094819135_4819135.m3u8', 'Class-10 | Biology | Human Blood');return false;">▶️ Class-10 | Biology | Human Blood</a><br></div></div><div class="topic-block"><span class="topic-title">Human Heart (4)</span><div class="link-list"><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4526198/175576490329893590984/175576490329893590984_3590984.m3u8', 'Class-11 | Biology | Human Heart');return false;">▶️ Class-11 | Biology | Human Heart</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4527283/175585063430134819135/175585063430134819135_4819135.m3u8', 'Class-12 | Biology | Human Heart');return false;">▶️ Class-12 | Biology | Human Heart</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4530664/175619702249025193874/175619702249025193874_5193874.m3u8', 'Class-13 | Biology | Human Heart');return false;">▶️ Class-13 | Biology | Human Heart</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4531994/175628355693935193874/175628355693935193874_5193874.m3u8', 'Class-14 | Biology | Human Heart');return false;">▶️ Class-14 | Biology | Human Heart</a><br></div></div><div class="topic-block"><span class="topic-title">Endocrine System (1)</span><div class="link-list"><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4533234/175636981176229183388/175636981176229183388_9183388.m3u8', 'Class-15 | Biology | Endocrine System');return false;">▶️ Class-15 | Biology | Endocrine System</a><br></div></div><div class="topic-block"><span class="topic-title">Complete Biology Notes (English Medium) Part-1 (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/673afd81bcc85_Complete_Biology_Notes_English_Medium_Part1.pdf" target="_blank">📄 Complete Biology Notes (English Medium) Part-1</a><br></div></div><div class="topic-block"><span class="topic-title">Complete Biology Notes (English Medium) Part-2 (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/673afd9dc764d_Complete_Biology_Notes_English_Medium_Part2.pdf" target="_blank">📄 Complete Biology Notes (English Medium) Part-2</a><br></div></div><div class="topic-block"><span class="topic-title">Complete Biology Notes (Hindi Medium) (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/673afdb1eca12_Complete_Biology_Notes_Hindi_Medium.pdf" target="_blank">📄 Complete Biology Notes (Hindi Medium)</a><br></div></div><div class="topic-block"><span class="topic-title">Heart (Hindi) (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/673afdc522567_Heart_Hindi.pdf" target="_blank">📄 Heart (Hindi)</a><br></div></div></div></div>
+        <div class="accordion-category">
+          <button class="accordion-header" onclick="toggleAccordion('cat_8')">Static GK (25)</button>
+          <div class="accordion-content" id="cat_8">
+        <div class="topic-block"><span class="topic-title"> (1)</span><div class="link-list"><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4514081/175447896541294120866/175447896541294120866_4120866.m3u8', 'Class-01 | Static GK |');return false;">▶️ Class-01 | Static GK |</a><br></div></div><div class="topic-block"><span class="topic-title">भारत का परिचय (1)</span><div class="link-list"><a class="link-item" href="#" onclick="playVideo('https://youtu.be/nTTJpIHdpnk', 'Class-02 | Static GK | भारत का परिचय');return false;">▶️ Class-02 | Static GK | भारत का परिचय</a><br></div></div><div class="topic-block"><span class="topic-title">नदी एवं सहायक नदी (1)</span><div class="link-list"><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4517419/17549243115419416846/17549243115419416846_416846.m3u8', 'Class-03 | Static GK | नदी एवं सहायक नदी');return false;">▶️ Class-03 | Static GK | नदी एवं सहायक नदी</a><br></div></div><div class="topic-block"><span class="topic-title">झील और जलप्रपात (1)</span><div class="link-list"><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4518722/175501155978368939759/175501155978368939759_8939759.m3u8', 'Class-04 | Static GK | झील और जलप्रपात');return false;">▶️ Class-04 | Static GK | झील और जलप्रपात</a><br></div></div><div class="topic-block"><span class="topic-title">कृषि से जुडी महत्वपूर्ण क्रांति (2)</span><div class="link-list"><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4523320/175552802724349906065/175552802724349906065_9906065.m3u8', 'Class-05 | Static GK | कृषि से जुडी महत्वपूर्ण क्रांति');return false;">▶️ Class-05 | Static GK | कृषि से जुडी महत्वपूर्ण क्रांति</a><br><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4524419/175561108122967118381/175561108122967118381_7118381.m3u8', 'Class-06 | Static GK | कृषि से जुडी महत्वपूर्ण क्रांति');return false;">▶️ Class-06 | Static GK | कृषि से जुडी महत्वपूर्ण क्रांति</a><br></div></div><div class="topic-block"><span class="topic-title">MOCK TEST (1)</span><div class="link-list"><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4525650/175570050246136399745/175570050246136399745_6399745.m3u8', 'Class-07 | Static GK | MOCK TEST');return false;">▶️ Class-07 | Static GK | MOCK TEST</a><br></div></div><div class="topic-block"><span class="topic-title">Miniral resources (1)</span><div class="link-list"><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4526756/175578705245087195824/175578705245087195824_7195824.m3u8', 'Class-08 | Static GK | Miniral resources');return false;">▶️ Class-08 | Static GK | Miniral resources</a><br></div></div><div class="topic-block"><span class="topic-title">NATIONAL PARK (1)</span><div class="link-list"><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4527975/175587445334294292795/175587445334294292795_4292795.m3u8', 'Class-09 | Static GK | NATIONAL PARK');return false;">▶️ Class-09 | Static GK | NATIONAL PARK</a><br></div></div><div class="topic-block"><span class="topic-title">Tiger Reserve (1)</span><div class="link-list"><a class="link-item" href="#" onclick="playVideo('https://d14v4v80cpjht7.cloudfront.net/file_library/videos/channel_vod_non_drm_hls/4532661/17563057906138416846/17563057906138416846_416846.m3u8', 'Class-10 | Static GK | Tiger Reserve');return false;">▶️ Class-10 | Static GK | Tiger Reserve</a><br></div></div><div class="topic-block"><span class="topic-title">Class PNG (7)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68942f0925306_Delhi_Pol._2025_HCMAWO_B02_Delhi_Police_Constable_2025_B02_Delhi_Police_Driver_2025_B02_Static_GK_Spl14_Static_GK_Shivant_Sir_6th_aug_compressed.pdf" target="_blank">📄 Static GK | 06 August | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/689ae2ebbbf82_Shivant_sir_7pm_11_august_compressed.pdf" target="_blank">📄 Static GK | 11 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/689c5430d3a23_Shivant_sir_7_pm_12_Aug_compressed.pdf" target="_blank">📄 Static GK | 12 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a424ce758a4_Shivant_sir_7_pm_18th_Aug_compressed.pdf" target="_blank">📄 Static GK | 18 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a6c6534cfe7_Shivant_sir_7_pm_20th_Aug_compressed.pdf" target="_blank">📄 Static GK | 20 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a8093ae0a31_Shivant_sir_7_pm_21th_Aug_compressed.pdf" target="_blank">📄 Static GK | 21 Aug | Class PNG</a><br><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/68a957f25740c_Shivant_sir_7_pm_22th_Aug_compressed.pdf" target="_blank">📄 Static GK | 22 Aug | Class PNG</a><br></div></div><div class="topic-block"><span class="topic-title">Static GK (English-2025) Shivant Sir [PART-01] (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/6899da991533c_Static_GK_English2025_Shivant_Sir_PART01.pdf" target="_blank">📄 Static GK (English-2025) Shivant Sir [PART-01]</a><br></div></div><div class="topic-block"><span class="topic-title">Static GK (English-2025) Shivant Sir [PART-02] (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/6899de32ea1a4_Static_GK_English2025_Shivant_Sir_PART02.pdf" target="_blank">📄 Static GK (English-2025) Shivant Sir [PART-02]</a><br></div></div><div class="topic-block"><span class="topic-title">Static GK (English-2025) Shivant Sir [PART-03] (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/6899e04827a45_Static_GK_English2025_Shivant_Sir_PART03.pdf" target="_blank">📄 Static GK (English-2025) Shivant Sir [PART-03]</a><br></div></div><div class="topic-block"><span class="topic-title">Static GK Shivant Sir HINDI-2 [PART-01] (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/689acbdc04d52_Static_GK_Shivant_Sir_HINDI2_PART01.pdf" target="_blank">📄 Static GK Shivant Sir HINDI-2 [PART-01]</a><br></div></div><div class="topic-block"><span class="topic-title">Static GK Shivant Sir HINDI-2 [PART-02] (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/689acfb464e6c_Static_GK_Shivant_Sir_HINDI2_PART02.pdf" target="_blank">📄 Static GK Shivant Sir HINDI-2 [PART-02]</a><br></div></div><div class="topic-block"><span class="topic-title">Static GK Shivant Sir HINDI-2 [PART-03] (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/689ad1bc963e7_Static_GK_Shivant_Sir_HINDI2_PART03.pdf" target="_blank">📄 Static GK Shivant Sir HINDI-2 [PART-03]</a><br></div></div><div class="topic-block"><span class="topic-title">Static GK Shivant Sir HINDI-2 [PART-04] (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/689ad3cb47e76_Static_GK_Shivant_Sir_HINDI2_PART04.pdf" target="_blank">📄 Static GK Shivant Sir HINDI-2 [PART-04]</a><br></div></div><div class="topic-block"><span class="topic-title">Static GK Shivant Sir HINDI-2 [PART-05] (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/689ad619396a5_Static_GK_Shivant_Sir_HINDI2_PART05.pdf" target="_blank">📄 Static GK Shivant Sir HINDI-2 [PART-05]</a><br></div></div></div></div>
+        <div class="accordion-category">
+          <button class="accordion-header" onclick="toggleAccordion('cat_9')">Chemistry (18)</button>
+          <div class="accordion-content" id="cat_9">
+        <div class="topic-block"><span class="topic-title">Atomic Structure (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65b7b441eea5c_Atomic%20structure%20%20(DONE).pdf" target="_blank">📄 Atomic Structure</a><br></div></div><div class="topic-block"><span class="topic-title">Periodic table (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65c20750adc72_Periodic%20Table%20(done).pdf" target="_blank">📄 Periodic table</a><br></div></div><div class="topic-block"><span class="topic-title">Noble gases (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65ef2d34bf656_Noble%20gases.pdf" target="_blank">📄 Noble gases</a><br></div></div><div class="topic-block"><span class="topic-title">Acid Base and Salt (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65efda63cebec_acid%20base%20and%20salt%20DONE.pdf" target="_blank">📄 Acid Base and Salt</a><br></div></div><div class="topic-block"><span class="topic-title">Matter (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65fc23e101a26_METALS%20(DONE).pdf" target="_blank">📄 Matter</a><br></div></div><div class="topic-block"><span class="topic-title">Mixture (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/66137912bcbf2_Mixture.pdf" target="_blank">📄 Mixture</a><br></div></div><div class="topic-block"><span class="topic-title">Carbon and its Compounds (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/6613c827eea08_carbon%20and%20its%20compounds%20done.pdf" target="_blank">📄 Carbon and its Compounds</a><br></div></div><div class="topic-block"><span class="topic-title">Chemical Reaction (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/66150c2f1027f_chemical%20reaction_compressed.pdf" target="_blank">📄 Chemical Reaction</a><br></div></div><div class="topic-block"><span class="topic-title">Radioactivity (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/66150f95424ad_Radioactivity%20(DONE).pdf" target="_blank">📄 Radioactivity</a><br></div></div><div class="topic-block"><span class="topic-title">Polymers (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/661e4a51995a5_polymers.pdf" target="_blank">📄 Polymers</a><br></div></div><div class="topic-block"><span class="topic-title">Glass (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/661f6ddbf32b5_Glass_compressed.pdf" target="_blank">📄 Glass</a><br></div></div><div class="topic-block"><span class="topic-title">Valency (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/6620de2571211_Valency.pdf" target="_blank">📄 Valency</a><br></div></div><div class="topic-block"><span class="topic-title">Water Hybridization (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/662776f556299_WATER%20&%20HYBRIDISATION_compressed.pdf" target="_blank">📄 Water Hybridization</a><br></div></div><div class="topic-block"><span class="topic-title">Catalyst & Molecular Weight (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/66277742e9e54_catalyst%20&%20molecular%20weight_compressed.pdf" target="_blank">📄 Catalyst & Molecular Weight</a><br></div></div><div class="topic-block"><span class="topic-title">Fuel (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/6628e569af44a_Fuel_compressed.pdf" target="_blank">📄 Fuel</a><br></div></div><div class="topic-block"><span class="topic-title">Drugs (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/662f2aed64acc_Drugs_compressed.pdf" target="_blank">📄 Drugs</a><br></div></div><div class="topic-block"><span class="topic-title">Hydrocarbon (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/662f2b17a2a14_hydrocarbon_compressed.pdf" target="_blank">📄 Hydrocarbon</a><br></div></div><div class="topic-block"><span class="topic-title">Soap & Detergent (1)</span><div class="link-list"><a class="link-item" href="https://cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/663df66aaf4cd_Soap%20&%20detergent_compressed.pdf" target="_blank">📄 Soap & Detergent</a><br></div></div></div></div>
+  
+    <div class="footer">🌟 Extracted By - <a href="https://t.me/+UbtwDWS3ufxkY2U1" target="_blank">JOIN CHANNEL</a></div>
+    
+  
+    <script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
+    <script>
+    const player = videojs('engineer-babu-player', {
+        controls: true,
+        autoplay: false,
+        preload: 'auto',
+        fluid: true,
+        responsive: true,
+        fill: true,
+        playbackRates: [0.5, 1, 1.5, 2],
+        quality: {
+            default: 'high',
+            options: ['high', 'low']
+        }
+    });
+
+    // --- YouTube ID extraction ---
+    function getYouTubeVideoId(url) {
+        const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&\?]*).*/;
+        const match = url.match(regExp);
+        return (match && match[2].length === 11) ? match[2] : null;
+    }
+
+    function playVideo(url, title) {
+        document.getElementById('video-player').style.display = 'none';
+        document.getElementById('youtube-player').style.display = 'none';
+        try {
+            if (url.includes('youtube.com') || url.includes('youtu.be')) {
+                const videoId = getYouTubeVideoId(url);
+                if (videoId) {
+                    const embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&rel=0&modestbranding=1&vq=hd1080`;
+                    document.getElementById('youtube-iframe').src = embedUrl;
+                    document.getElementById('youtube-player').style.display = 'block';
+                    return;
+                }
+            }
+            document.getElementById('video-player').style.display = 'block';
+            if (url.includes('.m3u8')) {
+                player.src({
+                    src: url,
+                    type: 'application/x-mpegURL',
+                    withCredentials: false
+                });
+            } else if (url.includes('.mp4')) {
+                player.src({
+                    src: url,
+                    type: 'video/mp4',
+                    quality: 'high'
+                });
+            } else {
+                player.src({
+                    src: url,
+                    type: 'video/mp4',
+                    quality: 'high'
+                });
+            }
+            player.play().catch(error => {
+                console.error('Playback failed:', error);
+                window.open(url, '_blank');
+            });
+        } catch (error) {
+            console.error('Error setting video source:', error);
+            window.open(url, '_blank');
+        }
+    }
+
+    function toggleUrlInput() {
+        const urlInputContainer = document.getElementById('url-input-container');
+        urlInputContainer.style.display = urlInputContainer.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function playCustomUrl() {
+        const url = document.getElementById('url-input').value;
+        if (url) {
+            playVideo(url, 'Custom Video');
+        }
+    }
+
+    function filterContent() {
+        const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+        let hasResults = false;
+        document.querySelectorAll('.accordion-category').forEach(cat => {
+            let catHasResult = false;
+            cat.querySelectorAll('.topic-block').forEach(topicBlock => {
+                let topicHasResult = false;
+                topicBlock.querySelectorAll('.link-item').forEach(link => {
+                    if (link.textContent.toLowerCase().includes(searchTerm)) {
+                        link.style.display = 'inline-block';
+                        topicHasResult = true;
+                        catHasResult = true;
+                        hasResults = true;
+                    } else {
+                        link.style.display = 'none';
+                    }
+                });
+                topicBlock.style.display = topicHasResult ? 'block' : 'none';
+            });
+            cat.style.display = catHasResult ? 'block' : 'none';
+        });
+        document.getElementById('noResults').style.display = hasResults ? 'none' : 'block';
+    }
+
+    // ========== MP4/M3U8 SEEK FEATURE (left/right click/double-tap) ==========
+
+    // Desktop: left/right click seek
+    document.getElementById('engineer-babu-player').addEventListener('click', function(e) {
+        const rect = this.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const width = rect.width;
+        const seekSeconds = 10;
+
+        // Only seek if video is visible
+        if (document.getElementById('video-player').style.display !== 'none') {
+            if (x < width * 0.33) {
+                player.currentTime(Math.max(player.currentTime() - seekSeconds, 0));
+                showSeekFeedback('-10s');
+            } else if (x > width * 0.66) {
+                player.currentTime(Math.min(player.currentTime() + seekSeconds, player.duration()));
+                showSeekFeedback('+10s');
+            }
+        }
+    });
+
+    // Mobile: double-tap left/right seek
+    let lastTapLeft = 0;
+    let lastTapRight = 0;
+    document.getElementById('engineer-babu-player').addEventListener('touchend', function(e) {
+        const rect = this.getBoundingClientRect();
+        const x = e.changedTouches[0].clientX - rect.left;
+        const width = rect.width;
+        const seekSeconds = 10;
+        const now = Date.now();
+
+        if (document.getElementById('video-player').style.display !== 'none') {
+            if (x < width * 0.33) {
+                if (now - lastTapLeft < 400) {
+                    player.currentTime(Math.max(player.currentTime() - seekSeconds, 0));
+                    showSeekFeedback('-10s');
+                }
+                lastTapLeft = now;
+            } else if (x > width * 0.66) {
+                if (now - lastTapRight < 400) {
+                    player.currentTime(Math.min(player.currentTime() + seekSeconds, player.duration()));
+                    showSeekFeedback('+10s');
+                }
+                lastTapRight = now;
+            }
+        }
+    });
+
+    function showSeekFeedback(txt) {
+        let feedback = document.createElement('div');
+        feedback.innerText = txt;
+        feedback.style.position = 'absolute';
+        feedback.style.top = '55%';
+        feedback.style.left = '50%';
+        feedback.style.transform = 'translate(-50%,-50%)';
+        feedback.style.fontSize = '2em';
+        feedback.style.color = '#ffe082';
+        feedback.style.background = '#222c';
+        feedback.style.padding = '10px 20px';
+        feedback.style.borderRadius = '10px';
+        feedback.style.zIndex = '9999';
+        feedback.style.pointerEvents = 'none';
+        document.body.appendChild(feedback);
+        setTimeout(() => feedback.remove(), 600);
+    }
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Upsi 2025 Polity मलवध</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-color: #121212;
+      --text-color: #e8e8e8;
+      --primary-color: #1e88e5;
+      --secondary-color: #26a69a;
+      --success-color: #43a047;
+      --warning-color: #ff9800;
+      --card-bg: #1e1e1e;
+      --section-bg: #2a2a2a;
+      --link-color: #42a5f5;
+      --pdf-color: #ff7043;
+      --image-color: #26c6da;
+      --video-color: #ff3d71;
+      --button-text: #ffffff;
+      --gradient-primary: linear-gradient(135deg, #1e88e5 0%, #1976d2 100%);
+      --gradient-secondary: linear-gradient(135deg, #26a69a 0%, #00695c 100%);
+      --gradient-thumbnail: linear-gradient(135deg, #26c6da 0%, #0097a7 100%);
+      --gradient-video: linear-gradient(135deg, #ff3d71 0%, #c2185b 100%);
+      --shadow-glow: 0 4px 20px rgba(30, 136, 229, 0.25);
+      --border-color: #333333;
+    }
+
+    [data-theme="light"] {
+      --bg-color: #f8f9ff;
+      --text-color: #2d3748;
+      --primary-color: #0066cc;
+      --secondary-color: #e67e22;
+      --success-color: #27ae60;
+      --warning-color: #f39c12;
+      --card-bg: #ffffff;
+      --section-bg: #e9ecef;
+      --link-color: #0066cc;
+      --pdf-color: #e67e22;
+      --image-color: #16a085;
+      --video-color: #e91e63;
+      --button-text: #ffffff;
+      --gradient-primary: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      --gradient-secondary: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+      --gradient-thumbnail: linear-gradient(135deg, #16a085 0%, #f4d03f 100%);
+      --gradient-video: linear-gradient(135deg, #e91e63 0%, #ad1457 100%);
+      --shadow-glow: 0 4px 20px rgba(0, 102, 204, 0.2);
+      --border-color: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-color);
+      color: var(--text-color);
+      padding: 16px;
+      margin: 0;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    h1 {
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-align: center;
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
+      font-weight: 800;
+      margin: 12px 0 6px 0;
+      text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+      letter-spacing: -0.5px;
+    }
+
+    .conversion-info {
+      text-align: center;
+      margin: 4px 0 12px 0;
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+
+    .meta-info {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 14px;
+      margin: 8px auto 20px auto;
+      max-width: 380px;
+      text-align: center;
+      color: var(--text-color);
+      font-size: 0.95rem;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .total-links {
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .section-button {
+      display: block;
+      width: 100%;
+      padding: 14px 20px;
+      margin: 14px 0;
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: center;
+      color: var(--button-text);
+      background: var(--gradient-primary);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: var(--shadow-glow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .thumbnail-button {
+      background: var(--gradient-thumbnail);
+      box-shadow: 0 4px 20px rgba(38, 198, 218, 0.25);
+    }
+
+    .section-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .section-button:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 6px 25px rgba(30, 136, 229, 0.4);
+    }
+
+    .thumbnail-button:hover {
+      box-shadow: 0 6px 25px rgba(38, 198, 218, 0.4);
+    }
+
+    .section-button:hover::before {
+      left: 100%;
+    }
+
+    .section {
+      display: none;
+      margin-bottom: 20px;
+      animation: fadeInUp 0.4s ease;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .topic-button {
+      background: var(--gradient-secondary);
+      font-size: 0.95rem;
+      padding: 11px 18px;
+      box-shadow: 0 4px 20px rgba(38, 166, 154, 0.25);
+    }
+
+    .topic-button:hover {
+      box-shadow: 0 6px 25px rgba(38, 166, 154, 0.4);
+    }
+
+    .video-play-button {
+      background: var(--gradient-video);
+      color: var(--button-text);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-left: 8px;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(255, 61, 113, 0.3);
+    }
+
+    .video-play-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(255, 61, 113, 0.5);
+    }
+
+    .youtube-play-button {
+      background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%);
+      color: var(--button-text);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-left: 8px;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(255, 0, 0, 0.3);
+    }
+
+    .youtube-play-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(255, 0, 0, 0.5);
+    }
+
+    .popup-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 1000;
+    }
+
+    .popup-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #000000;
+      border-radius: 8px;
+      width: 95%;
+      max-width: 1200px;
+      height: 85vh;
+      max-height: 800px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+      overflow: hidden;
+    }
+
+    .close-button {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: #ffffff;
+      font-size: 28px;
+      cursor: pointer;
+      padding: 8px 14px;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .close-button:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: scale(1.1);
+    }
+
+    .video-container {
+      width: 100%;
+      height: 100%;
+      padding: 0;
+    }
+
+    .video-frame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 8px;
+    }
+
+    ul {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    li {
+      background: var(--card-bg);
+      margin: 10px 0;
+      padding: 14px 16px;
+      border-radius: 10px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+      font-size: 0.95rem;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      border: 1px solid var(--border-color);
+    }
+
+    li:hover {
+      transform: translateY(-3px) scale(1.01);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      border-color: var(--primary-color);
+      background: var(--section-bg);
+    }
+
+    .number {
+      font-weight: 700;
+      color: var(--secondary-color);
+      margin-right: 10px;
+      min-width: 26px;
+      font-size: 1rem;
+    }
+
+    .link-title {
+      color: var(--link-color);
+      text-decoration: none;
+      flex-grow: 1;
+      word-break: break-word;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+    }
+
+    .link-title:hover {
+      text-decoration: underline;
+      color: var(--primary-color);
+    }
+
+    .pdf-title {
+      color: var(--pdf-color);
+    }
+
+    .image-title {
+      color: var(--image-color);
+    }
+
+    .video-title {
+      color: var(--video-color);
+    }
+
+    .link-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: 8px;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+
+    .theme-toggle {
+      padding: 10px 20px;
+      background: var(--gradient-primary);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--button-text);
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .theme-toggle:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 6px 20px rgba(30, 136, 229, 0.4);
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 12px;
+      }
+      
+      .controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      
+      .theme-toggle {
+        width: 100%;
+        margin-bottom: 10px;
+      }
+      
+      li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      
+      .number {
+        margin-bottom: 4px;
+      }
+
+      .link-controls {
+        margin-left: 0;
+        margin-top: 8px;
+      }
+
+      .popup-content {
+        width: 98%;
+        height: 90vh;
+      }
+
+      .close-button {
+        top: 5px;
+        right: 5px;
+        width: 35px;
+        height: 35px;
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+<h1>Upsi 2025 Polity मलवध</h1>
+<div class="conversion-info">
+  <div><i class="fas fa-magic"></i> Converted by: ᴍᴀʀꜱʜᴍᴀʟʟᴏᴡ×͜×</div>
+  <div><i class="fas fa-clock"></i> 2026-01-11 at 20:25:19</div>
+</div>
+<div class="meta-info">
+  <div class="total-links">
+    <i class="fas fa-link"></i> Total links: 32
+  </div>
+</div>
+
+<div class="controls">
+  <button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-palette"></i> Toggle Theme</button>
+</div><button class='section-button thumbnail-button' onclick="toggleSection('thumbnails')">  <i class="fas fa-image"></i> Thumbnails (1)</button><div id='thumbnails' class='section'><button class='section-button topic-button' onclick="toggleSection('thumbnail_topic_Batch_Thumbnail_1')">  <i class="fas fa-folder"></i> Batch Thumbnail (1)</button><div id='thumbnail_topic_Batch_Thumbnail_1' class='section'><ul><li>  <span class='number'>1.</span>  <a href='https://selectionwayserver.hranker.com/courses/banners/1765013045618-poster_mool.jpg' class='link-title image-title' target='_blank'>UPSI 2025 POLITY +मूलविधि</a></li></ul></div></div><button class='section-button' onclick="toggleSection('classes')">  <i class="fas fa-video"></i> Classes (17)</button><div id='classes' class='section'><button class='section-button topic-button' onclick="toggleSection('class_topic_Introduction_1')">  <i class="fas fa-folder"></i> Introduction (1)</button><div id='class_topic_Introduction_1' class='section'><ul><li>  <span class='number'>1.</span>  <a href='https://www.youtube.com/watch?v=c4zSJcYVJzM' class='link-title video-title' target='_blank'>UPSI LAUNCH EVENT</a>  <div class='link-controls'>    <button class='youtube-play-button' onclick="window.open('https://www.youtube.com/watch?v=c4zSJcYVJzM', '_blank')">      <i class="fab fa-youtube"></i> YouTube    </button>  </div></li></ul></div><button class='section-button topic-button' onclick="toggleSection('class_topic_default_topic_2')">  <i class="fas fa-folder"></i> मूलविधि  (16)</button><div id='class_topic_default_topic_2' class='section'><ul><li>  <span class='number'>1.</span>  <a href='https://www.youtube.com/watch?v=R2so-hj3bKQ' class='link-title video-title' target='_blank'>Class - 01 || महिला अधिनियम by Jeet Rana sir</a>  <div class='link-controls'>    <button class='youtube-play-button' onclick="window.open('https://www.youtube.com/watch?v=R2so-hj3bKQ', '_blank')">      <i class="fab fa-youtube"></i> YouTube    </button>  </div></li><li>  <span class='number'>2.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwaylive.hranker.com/561/693afbb36385517afa497257/playlist-mpl-vod.m3u8&title=Class%20-%2002%20%7C%7C%20%E0%A4%AE%E0%A4%B9%E0%A4%BF%E0%A4%B2%E0%A4%BE%20%E0%A4%85%E0%A4%A7%E0%A4%BF%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%AE%20by%20Jeet%20Rana%20sir')">Class - 02 || महिला अधिनियम by Jeet Rana sir</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwaylive.hranker.com/561/693afbb36385517afa497257/playlist-mpl-vod.m3u8&title=Class%20-%2002%20%7C%7C%20%E0%A4%AE%E0%A4%B9%E0%A4%BF%E0%A4%B2%E0%A4%BE%20%E0%A4%85%E0%A4%A7%E0%A4%BF%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%AE%20by%20Jeet%20Rana%20sir')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwaylive.hranker.com/561/693afbb36385517afa497257/playlist-mpl-vod.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>3.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwaylive.hranker.com/561/693d0ebb6385517afab139e9/playlist-mpl-vod.m3u8&title=Class%20-%2003%20%7C%7C%20%E0%A4%AE%E0%A4%B9%E0%A4%BF%E0%A4%B2%E0%A4%BE%20%E0%A4%85%E0%A4%A7%E0%A4%BF%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%AE%20by%20Jeet%20Rana%20sir')">Class - 03 || महिला अधिनियम by Jeet Rana sir</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwaylive.hranker.com/561/693d0ebb6385517afab139e9/playlist-mpl-vod.m3u8&title=Class%20-%2003%20%7C%7C%20%E0%A4%AE%E0%A4%B9%E0%A4%BF%E0%A4%B2%E0%A4%BE%20%E0%A4%85%E0%A4%A7%E0%A4%BF%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%AE%20by%20Jeet%20Rana%20sir')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwaylive.hranker.com/561/693d0ebb6385517afab139e9/playlist-mpl-vod.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>4.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwaylive.hranker.com/561/69412d336385517afa686b40/playlist-mpl-vod.m3u8&title=Class%20-%2004%20%7C%7C%20%E0%A4%AE%E0%A4%B9%E0%A4%BF%E0%A4%B2%E0%A4%BE%20%E0%A4%85%E0%A4%A7%E0%A4%BF%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%AE%20by%20Jeet%20Rana%20sir')">Class - 04 || महिला अधिनियम by Jeet Rana sir</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwaylive.hranker.com/561/69412d336385517afa686b40/playlist-mpl-vod.m3u8&title=Class%20-%2004%20%7C%7C%20%E0%A4%AE%E0%A4%B9%E0%A4%BF%E0%A4%B2%E0%A4%BE%20%E0%A4%85%E0%A4%A7%E0%A4%BF%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%AE%20by%20Jeet%20Rana%20sir')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwaylive.hranker.com/561/69412d336385517afa686b40/playlist-mpl-vod.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>5.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwaylive.hranker.com/561/69464523df16ce64636af6ae/playlist-mpl-vod.m3u8&title=Class%20-%2005%20%7C%7C%20POSH%20Acts%20by%20Jeet%20Rana%20sir')">Class - 05 || POSH Acts by Jeet Rana sir</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwaylive.hranker.com/561/69464523df16ce64636af6ae/playlist-mpl-vod.m3u8&title=Class%20-%2005%20%7C%7C%20POSH%20Acts%20by%20Jeet%20Rana%20sir')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwaylive.hranker.com/561/69464523df16ce64636af6ae/playlist-mpl-vod.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>6.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwaylive.hranker.com/561/694a82ffb38db8674b292f3b/playlist-mpl-vod.m3u8&title=Class%20-%2006%20%7C%7C%20POSH%20Acts%20by%20Jeet%20Rana%20sir')">Class - 06 || POSH Acts by Jeet Rana sir</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwaylive.hranker.com/561/694a82ffb38db8674b292f3b/playlist-mpl-vod.m3u8&title=Class%20-%2006%20%7C%7C%20POSH%20Acts%20by%20Jeet%20Rana%20sir')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwaylive.hranker.com/561/694a82ffb38db8674b292f3b/playlist-mpl-vod.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>7.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwaylive.hranker.com/561/694bbcef2feca20f817dda2c/playlist-mpl-vod.m3u8&title=Class%20-%2007%20%7C%7C%20Child%20Acts%20%28%20%E0%A4%AC%E0%A4%BE%E0%A4%B2%20%E0%A4%85%E0%A4%A7%E0%A4%BF%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%AE%20%29%20by%20Jeet%20Rana%20sir')">Class - 07 || Child Acts ( बाल अधिनियम ) by Jeet Rana sir</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwaylive.hranker.com/561/694bbcef2feca20f817dda2c/playlist-mpl-vod.m3u8&title=Class%20-%2007%20%7C%7C%20Child%20Acts%20%28%20%E0%A4%AC%E0%A4%BE%E0%A4%B2%20%E0%A4%85%E0%A4%A7%E0%A4%BF%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%AE%20%29%20by%20Jeet%20Rana%20sir')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwaylive.hranker.com/561/694bbcef2feca20f817dda2c/playlist-mpl-vod.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>8.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwaylive.hranker.com/561/694d7071b54cadeb61410f91/playlist-mpl-vod.m3u8&title=Class%20-%2008%20%7C%7C%20Child%20Acts%20%28%20%E0%A4%AC%E0%A4%BE%E0%A4%B2%20%E0%A4%85%E0%A4%A7%E0%A4%BF%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%AE%20%29%20by%20Jeet%20Rana%20sir')">Class - 08 || Child Acts ( बाल अधिनियम ) by Jeet Rana sir</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwaylive.hranker.com/561/694d7071b54cadeb61410f91/playlist-mpl-vod.m3u8&title=Class%20-%2008%20%7C%7C%20Child%20Acts%20%28%20%E0%A4%AC%E0%A4%BE%E0%A4%B2%20%E0%A4%85%E0%A4%A7%E0%A4%BF%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%AE%20%29%20by%20Jeet%20Rana%20sir')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwaylive.hranker.com/561/694d7071b54cadeb61410f91/playlist-mpl-vod.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>9.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/69516b7ab54cadeb61361977/hls/master.m3u8&title=Class%20-%2009%20%7C%7C%20POCSO%20Act%20by%20Jeet%20Rana%20sir')">Class - 09 || POCSO Act by Jeet Rana sir</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/69516b7ab54cadeb61361977/hls/master.m3u8&title=Class%20-%2009%20%7C%7C%20POCSO%20Act%20by%20Jeet%20Rana%20sir')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/69516b7ab54cadeb61361977/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>10.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwaylive.hranker.com/561/69527443b54cadeb6168dd9f/playlist-mpl-vod.m3u8&title=Class%20-%2010%20%7C%7C%20NSA%20%28%E0%A4%B0%E0%A4%BE%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%AF%20%E0%A4%B8%E0%A5%81%E0%A4%B0%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A4%85%E0%A4%A7%E0%A4%BF%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%AE%29%20by%20Jeet%20Rana%20sir')">Class - 10 || NSA (राष्ट्रीय सुरक्षा अधिनियम) by Jeet Rana sir</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwaylive.hranker.com/561/69527443b54cadeb6168dd9f/playlist-mpl-vod.m3u8&title=Class%20-%2010%20%7C%7C%20NSA%20%28%E0%A4%B0%E0%A4%BE%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%AF%20%E0%A4%B8%E0%A5%81%E0%A4%B0%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A4%85%E0%A4%A7%E0%A4%BF%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%AE%29%20by%20Jeet%20Rana%20sir')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwaylive.hranker.com/561/69527443b54cadeb6168dd9f/playlist-mpl-vod.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>11.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwaylive.hranker.com/561/6953a193b54cadeb61376181/playlist-mpl-vod.m3u8&title=Class%20-%2011%20%7C%7C%20NSA%20%28%E0%A4%B0%E0%A4%BE%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%AF%20%E0%A4%B8%E0%A5%81%E0%A4%B0%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A4%85%E0%A4%A7%E0%A4%BF%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%AE%29%20by%20Jeet%20Rana%20sir')">Class - 11 || NSA (राष्ट्रीय सुरक्षा अधिनियम) by Jeet Rana sir</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwaylive.hranker.com/561/6953a193b54cadeb61376181/playlist-mpl-vod.m3u8&title=Class%20-%2011%20%7C%7C%20NSA%20%28%E0%A4%B0%E0%A4%BE%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%AF%20%E0%A4%B8%E0%A5%81%E0%A4%B0%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20%E0%A4%85%E0%A4%A7%E0%A4%BF%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%AE%29%20by%20Jeet%20Rana%20sir')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwaylive.hranker.com/561/6953a193b54cadeb61376181/playlist-mpl-vod.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>12.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwaylive.hranker.com/561/6957966fc1e281b4642da7d6/playlist-mpl-vod.m3u8&title=Class-%2012%20%7C%7C%20EPA%20%28%E0%A4%AA%E0%A4%B0%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%B5%E0%A4%B0%E0%A4%A3%20%E0%A4%B8%E0%A4%82%E0%A4%B0%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%A3%20%E0%A4%85%E0%A4%A7%E0%A4%BF%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%AE%29%20by%20Jeet%20Rana%20sir')">Class- 12 || EPA (पर्यावरण संरक्षण अधिनियम) by Jeet Rana sir</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwaylive.hranker.com/561/6957966fc1e281b4642da7d6/playlist-mpl-vod.m3u8&title=Class-%2012%20%7C%7C%20EPA%20%28%E0%A4%AA%E0%A4%B0%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%B5%E0%A4%B0%E0%A4%A3%20%E0%A4%B8%E0%A4%82%E0%A4%B0%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%A3%20%E0%A4%85%E0%A4%A7%E0%A4%BF%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%AE%29%20by%20Jeet%20Rana%20sir')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwaylive.hranker.com/561/6957966fc1e281b4642da7d6/playlist-mpl-vod.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>13.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwaylive.hranker.com/561/6958fbb29ed6d5d2426e7a20/playlist-mpl-vod.m3u8&title=Class-%2013%20%7C%7C%20EPA%20%28%E0%A4%AA%E0%A4%B0%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%B5%E0%A4%B0%E0%A4%A3%20%E0%A4%B8%E0%A4%82%E0%A4%B0%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%A3%20%E0%A4%85%E0%A4%A7%E0%A4%BF%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%AE%29%20by%20Jeet%20Rana%20sir')">Class- 13 || EPA (पर्यावरण संरक्षण अधिनियम) by Jeet Rana sir</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwaylive.hranker.com/561/6958fbb29ed6d5d2426e7a20/playlist-mpl-vod.m3u8&title=Class-%2013%20%7C%7C%20EPA%20%28%E0%A4%AA%E0%A4%B0%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%B5%E0%A4%B0%E0%A4%A3%20%E0%A4%B8%E0%A4%82%E0%A4%B0%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%A3%20%E0%A4%85%E0%A4%A7%E0%A4%BF%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%AE%29%20by%20Jeet%20Rana%20sir')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwaylive.hranker.com/561/6958fbb29ed6d5d2426e7a20/playlist-mpl-vod.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>14.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwaylive.hranker.com/561/695b754a9ed6d5d242cae7ae/playlist-mpl-vod.m3u8&title=Class-%2014%20%7C%7C%20EPA%20%28%E0%A4%AA%E0%A4%B0%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%B5%E0%A4%B0%E0%A4%A3%20%E0%A4%B8%E0%A4%82%E0%A4%B0%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%A3%20%E0%A4%85%E0%A4%A7%E0%A4%BF%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%AE%29%20by%20Jeet%20Rana%20sir')">Class- 14 || EPA (पर्यावरण संरक्षण अधिनियम) by Jeet Rana sir</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwaylive.hranker.com/561/695b754a9ed6d5d242cae7ae/playlist-mpl-vod.m3u8&title=Class-%2014%20%7C%7C%20EPA%20%28%E0%A4%AA%E0%A4%B0%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%B5%E0%A4%B0%E0%A4%A3%20%E0%A4%B8%E0%A4%82%E0%A4%B0%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%A3%20%E0%A4%85%E0%A4%A7%E0%A4%BF%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%AE%29%20by%20Jeet%20Rana%20sir')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwaylive.hranker.com/561/695b754a9ed6d5d242cae7ae/playlist-mpl-vod.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>15.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/695f55ea027f25d29ec64510/hls/master.m3u8&title=Class-%2015%20%7C%7C%20EPA%20%28%E0%A4%AA%E0%A4%B0%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%B5%E0%A4%B0%E0%A4%A3%20%E0%A4%B8%E0%A4%82%E0%A4%B0%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%A3%20%E0%A4%85%E0%A4%A7%E0%A4%BF%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%AE%29%20by%20Jeet%20Rana%20sir')">Class- 15 || EPA (पर्यावरण संरक्षण अधिनियम) by Jeet Rana sir</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/695f55ea027f25d29ec64510/hls/master.m3u8&title=Class-%2015%20%7C%7C%20EPA%20%28%E0%A4%AA%E0%A4%B0%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%B5%E0%A4%B0%E0%A4%A3%20%E0%A4%B8%E0%A4%82%E0%A4%B0%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%A3%20%E0%A4%85%E0%A4%A7%E0%A4%BF%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%AE%29%20by%20Jeet%20Rana%20sir')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/695f55ea027f25d29ec64510/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>16.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwaylive.hranker.com/561/695f9c562feca20f81ecddec/playlist-mpl-vod.m3u8&title=Class-%2016%20%7C%7C%20PIL%20%28%E0%A4%9C%E0%A4%A8%E0%A4%B9%E0%A4%BF%E0%A4%A4%20%E0%A4%AF%E0%A4%BE%E0%A4%9A%E0%A4%BF%E0%A4%95%E0%A4%BE%29%20by%20Jeet%20Rana%20sir')">Class- 16 || PIL (जनहित याचिका) by Jeet Rana sir</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwaylive.hranker.com/561/695f9c562feca20f81ecddec/playlist-mpl-vod.m3u8&title=Class-%2016%20%7C%7C%20PIL%20%28%E0%A4%9C%E0%A4%A8%E0%A4%B9%E0%A4%BF%E0%A4%A4%20%E0%A4%AF%E0%A4%BE%E0%A4%9A%E0%A4%BF%E0%A4%95%E0%A4%BE%29%20by%20Jeet%20Rana%20sir')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwaylive.hranker.com/561/695f9c562feca20f81ecddec/playlist-mpl-vod.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li></ul></div></div><button class='section-button' onclick="toggleSection('notes')">  <i class="fas fa-file-pdf"></i> Notes (14)</button><div id='notes' class='section'><button class='section-button topic-button' onclick="toggleSection('note_topic_default_topic_1')">  <i class="fas fa-folder"></i> मूलविधि  (14)</button><div id='note_topic_default_topic_1' class='section'><ul><li>  <span class='number'>1.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/Dowry%20Prohibition%20Act.pdf' class='link-title pdf-title' target='_blank'>Class - 01 || महिला अधिनियम by Jeet Rana sir</a></li><li>  <span class='number'>2.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/Woman%20Act%202.pdf' class='link-title pdf-title' target='_blank'>Class - 02 || महिला अधिनियम by Jeet Rana sir</a></li><li>  <span class='number'>3.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/Domestic%20Violence.pdf' class='link-title pdf-title' target='_blank'>Class - 03 || महिला अधिनियम by Jeet Rana sir</a></li><li>  <span class='number'>4.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/Domestic%20violence%2002.pdf' class='link-title pdf-title' target='_blank'>Class - 04 || महिला अधिनियम by Jeet Rana sir</a></li><li>  <span class='number'>5.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/POSH%20Act.pdf' class='link-title pdf-title' target='_blank'>Class - 05 || POSH Acts by Jeet Rana sir</a></li><li>  <span class='number'>6.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/POSH%20Acts%202_.pdf' class='link-title pdf-title' target='_blank'>Class - 06 || POSH Acts by Jeet Rana sir</a></li><li>  <span class='number'>7.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/child%20act%201.pdf' class='link-title pdf-title' target='_blank'>Class - 07 || Child Acts ( बाल अधिनियम ) by Jeet Rana sir</a></li><li>  <span class='number'>8.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/Child%20Act%2002.pdf' class='link-title pdf-title' target='_blank'>Class - 08 || Child Acts ( बाल अधिनियम ) by Jeet Rana sir</a></li><li>  <span class='number'>9.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/POCSO%20Act%20.pdf' class='link-title pdf-title' target='_blank'>Class - 09 || POCSO Act by Jeet Rana sir</a></li><li>  <span class='number'>10.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/NSA_.pdf' class='link-title pdf-title' target='_blank'>Class - 10 || NSA (राष्ट्रीय सुरक्षा अधिनियम) by Jeet Rana sir</a></li><li>  <span class='number'>11.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/moolvidhi-.pdf' class='link-title pdf-title' target='_blank'>Class - 11 || NSA (राष्ट्रीय सुरक्षा अधिनियम) by Jeet Rana sir</a></li><li>  <span class='number'>12.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/EPA%20Act_.pdf' class='link-title pdf-title' target='_blank'>Class- 12 || EPA (पर्यावरण संरक्षण अधिनियम) by Jeet Rana sir</a></li><li>  <span class='number'>13.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/EPA%20ACT%20BOARD%20PDF.pdf' class='link-title pdf-title' target='_blank'>Class- 13 || EPA (पर्यावरण संरक्षण अधिनियम) by Jeet Rana sir</a></li><li>  <span class='number'>14.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/PIL.pdf' class='link-title pdf-title' target='_blank'>Class- 16 || PIL (जनहित याचिका) by Jeet Rana sir</a></li></ul></div></div>
+<!-- Minimal Video Popup -->
+<div id="videoPopup" class="popup-overlay" onclick="closeVideoPopup(event)">
+  <div class="popup-content" onclick="event.stopPropagation()">
+    <button class="close-button" onclick="closeVideoPopup()">&times;</button>
+    <div class="video-container">
+      <iframe id="videoFrame" class="video-frame" src="" allowfullscreen></iframe>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Apply saved theme preference
+  document.addEventListener('DOMContentLoaded', function() {
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    if (savedTheme === 'light') {
+      document.body.setAttribute('data-theme', 'light');
+    }
+  });
+
+  // Toggle sections
+  function toggleSection(id) {
+    const section = document.getElementById(id);
+    if (section.style.display === 'block') {
+      section.style.display = 'none';
+    } else {
+      section.style.display = 'block';
+    }
+  }
+
+  // Toggle theme
+  function toggleTheme() {
+    const body = document.body;
+    const currentTheme = body.getAttribute('data-theme');
+    if (currentTheme === 'light') {
+      body.removeAttribute('data-theme');
+      localStorage.setItem('theme', 'dark');
+    } else {
+      body.setAttribute('data-theme', 'light');
+      localStorage.setItem('theme', 'light');
+    }
+  }
+
+  // Open video popup - minimal design
+  function openVideoPopup(videoUrl) {
+    const popup = document.getElementById('videoPopup');
+    const frame = document.getElementById('videoFrame');
+    
+    frame.src = videoUrl;
+    popup.style.display = 'block';
+    
+    // Prevent body scrolling when popup is open
+    document.body.style.overflow = 'hidden';
+  }
+
+  // Close video popup
+  function closeVideoPopup(event) {
+    if (event && event.target !== event.currentTarget) {
+      return;
+    }
+    
+    const popup = document.getElementById('videoPopup');
+    const frame = document.getElementById('videoFrame');
+    
+    popup.style.display = 'none';
+    frame.src = '';
+    
+    // Restore body scrolling
+    document.body.style.overflow = 'auto';
+  }
+
+  // Close popup with Escape key
+  document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+      closeVideoPopup();
+    }
+  });
+</script>
+</body>
+</html>

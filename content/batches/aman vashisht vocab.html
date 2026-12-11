@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Vocab Mastery Vod Batch</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-color: #121212;
+      --text-color: #e8e8e8;
+      --primary-color: #1e88e5;
+      --secondary-color: #26a69a;
+      --success-color: #43a047;
+      --warning-color: #ff9800;
+      --card-bg: #1e1e1e;
+      --section-bg: #2a2a2a;
+      --link-color: #42a5f5;
+      --pdf-color: #ff7043;
+      --image-color: #26c6da;
+      --video-color: #ff3d71;
+      --button-text: #ffffff;
+      --gradient-primary: linear-gradient(135deg, #1e88e5 0%, #1976d2 100%);
+      --gradient-secondary: linear-gradient(135deg, #26a69a 0%, #00695c 100%);
+      --gradient-thumbnail: linear-gradient(135deg, #26c6da 0%, #0097a7 100%);
+      --gradient-video: linear-gradient(135deg, #ff3d71 0%, #c2185b 100%);
+      --shadow-glow: 0 4px 20px rgba(30, 136, 229, 0.25);
+      --border-color: #333333;
+    }
+
+    [data-theme="light"] {
+      --bg-color: #f8f9ff;
+      --text-color: #2d3748;
+      --primary-color: #0066cc;
+      --secondary-color: #e67e22;
+      --success-color: #27ae60;
+      --warning-color: #f39c12;
+      --card-bg: #ffffff;
+      --section-bg: #e9ecef;
+      --link-color: #0066cc;
+      --pdf-color: #e67e22;
+      --image-color: #16a085;
+      --video-color: #e91e63;
+      --button-text: #ffffff;
+      --gradient-primary: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      --gradient-secondary: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+      --gradient-thumbnail: linear-gradient(135deg, #16a085 0%, #f4d03f 100%);
+      --gradient-video: linear-gradient(135deg, #e91e63 0%, #ad1457 100%);
+      --shadow-glow: 0 4px 20px rgba(0, 102, 204, 0.2);
+      --border-color: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-color);
+      color: var(--text-color);
+      padding: 16px;
+      margin: 0;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    h1 {
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-align: center;
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
+      font-weight: 800;
+      margin: 12px 0 6px 0;
+      text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+      letter-spacing: -0.5px;
+    }
+
+    .conversion-info {
+      text-align: center;
+      margin: 4px 0 12px 0;
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+
+    .meta-info {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 14px;
+      margin: 8px auto 20px auto;
+      max-width: 380px;
+      text-align: center;
+      color: var(--text-color);
+      font-size: 0.95rem;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .total-links {
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .section-button {
+      display: block;
+      width: 100%;
+      padding: 14px 20px;
+      margin: 14px 0;
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: center;
+      color: var(--button-text);
+      background: var(--gradient-primary);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: var(--shadow-glow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .thumbnail-button {
+      background: var(--gradient-thumbnail);
+      box-shadow: 0 4px 20px rgba(38, 198, 218, 0.25);
+    }
+
+    .section-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .section-button:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 6px 25px rgba(30, 136, 229, 0.4);
+    }
+
+    .thumbnail-button:hover {
+      box-shadow: 0 6px 25px rgba(38, 198, 218, 0.4);
+    }
+
+    .section-button:hover::before {
+      left: 100%;
+    }
+
+    .section {
+      display: none;
+      margin-bottom: 20px;
+      animation: fadeInUp 0.4s ease;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .topic-button {
+      background: var(--gradient-secondary);
+      font-size: 0.95rem;
+      padding: 11px 18px;
+      box-shadow: 0 4px 20px rgba(38, 166, 154, 0.25);
+    }
+
+    .topic-button:hover {
+      box-shadow: 0 6px 25px rgba(38, 166, 154, 0.4);
+    }
+
+    .video-play-button {
+      background: var(--gradient-video);
+      color: var(--button-text);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-left: 8px;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(255, 61, 113, 0.3);
+    }
+
+    .video-play-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(255, 61, 113, 0.5);
+    }
+
+    .youtube-play-button {
+      background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%);
+      color: var(--button-text);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-left: 8px;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(255, 0, 0, 0.3);
+    }
+
+    .youtube-play-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(255, 0, 0, 0.5);
+    }
+
+    .popup-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 1000;
+    }
+
+    .popup-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #000000;
+      border-radius: 8px;
+      width: 95%;
+      max-width: 1200px;
+      height: 85vh;
+      max-height: 800px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+      overflow: hidden;
+    }
+
+    .close-button {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: #ffffff;
+      font-size: 28px;
+      cursor: pointer;
+      padding: 8px 14px;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .close-button:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: scale(1.1);
+    }
+
+    .video-container {
+      width: 100%;
+      height: 100%;
+      padding: 0;
+    }
+
+    .video-frame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 8px;
+    }
+
+    ul {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    li {
+      background: var(--card-bg);
+      margin: 10px 0;
+      padding: 14px 16px;
+      border-radius: 10px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+      font-size: 0.95rem;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      border: 1px solid var(--border-color);
+    }
+
+    li:hover {
+      transform: translateY(-3px) scale(1.01);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      border-color: var(--primary-color);
+      background: var(--section-bg);
+    }
+
+    .number {
+      font-weight: 700;
+      color: var(--secondary-color);
+      margin-right: 10px;
+      min-width: 26px;
+      font-size: 1rem;
+    }
+
+    .link-title {
+      color: var(--link-color);
+      text-decoration: none;
+      flex-grow: 1;
+      word-break: break-word;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+    }
+
+    .link-title:hover {
+      text-decoration: underline;
+      color: var(--primary-color);
+    }
+
+    .pdf-title {
+      color: var(--pdf-color);
+    }
+
+    .image-title {
+      color: var(--image-color);
+    }
+
+    .video-title {
+      color: var(--video-color);
+    }
+
+    .link-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: 8px;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+
+    .theme-toggle {
+      padding: 10px 20px;
+      background: var(--gradient-primary);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--button-text);
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .theme-toggle:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 6px 20px rgba(30, 136, 229, 0.4);
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 12px;
+      }
+      
+      .controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      
+      .theme-toggle {
+        width: 100%;
+        margin-bottom: 10px;
+      }
+      
+      li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      
+      .number {
+        margin-bottom: 4px;
+      }
+
+      .link-controls {
+        margin-left: 0;
+        margin-top: 8px;
+      }
+
+      .popup-content {
+        width: 98%;
+        height: 90vh;
+      }
+
+      .close-button {
+        top: 5px;
+        right: 5px;
+        width: 35px;
+        height: 35px;
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+<h1>Vocab Mastery Vod Batch</h1>
+<div class="conversion-info">
+  <div><i class="fas fa-magic"></i> Converted by: ᴍᴀʀꜱʜᴍᴀʟʟᴏᴡ×͜×</div>
+  <div><i class="fas fa-clock"></i> 2026-01-11 at 20:25:17</div>
+</div>
+<div class="meta-info">
+  <div class="total-links">
+    <i class="fas fa-link"></i> Total links: 171
+  </div>
+</div>
+
+<div class="controls">
+  <button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-palette"></i> Toggle Theme</button>
+</div><button class='section-button thumbnail-button' onclick="toggleSection('thumbnails')">  <i class="fas fa-image"></i> Thumbnails (1)</button><div id='thumbnails' class='section'><button class='section-button topic-button' onclick="toggleSection('thumbnail_topic_Batch_Thumbnail_1')">  <i class="fas fa-folder"></i> Batch Thumbnail (1)</button><div id='thumbnail_topic_Batch_Thumbnail_1' class='section'><ul><li>  <span class='number'>1.</span>  <a href='https://selectionwayserver.hranker.com/courses/banners/1766897927376-aman_sir_main_level_red.jpg' class='link-title image-title' target='_blank'>Vocab Mastery VOD Batch</a></li></ul></div></div><button class='section-button' onclick="toggleSection('classes')">  <i class="fas fa-video"></i> Classes (57)</button><div id='classes' class='section'><button class='section-button topic-button' onclick="toggleSection('class_topic_Idioms_1')">  <i class="fas fa-folder"></i> Idioms (15)</button><div id='class_topic_Idioms_1' class='section'><ul><li>  <span class='number'>1.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f171c/hls/master.m3u8&title=Idioms%20Lec%20-%201')">Idioms Lec - 1</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f171c/hls/master.m3u8&title=Idioms%20Lec%20-%201')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f171c/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>2.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f171b/hls/master.m3u8&title=Idioms%20Lec%20-%202')">Idioms Lec - 2</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f171b/hls/master.m3u8&title=Idioms%20Lec%20-%202')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f171b/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>3.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f171a/hls/master.m3u8&title=Idioms%20Lec%20-%203')">Idioms Lec - 3</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f171a/hls/master.m3u8&title=Idioms%20Lec%20-%203')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f171a/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>4.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f4ba8604ae4ee13aa014dc/hls/master.m3u8&title=Idioms%20Lec%20-%204')">Idioms Lec - 4</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f4ba8604ae4ee13aa014dc/hls/master.m3u8&title=Idioms%20Lec%20-%204')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f4ba8604ae4ee13aa014dc/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>5.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f1718/hls/master.m3u8&title=Idioms%20Lec%20-%205')">Idioms Lec - 5</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f1718/hls/master.m3u8&title=Idioms%20Lec%20-%205')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f1718/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>6.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f1717/hls/master.m3u8&title=Idioms%20Lec%20-%206')">Idioms Lec - 6</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f1717/hls/master.m3u8&title=Idioms%20Lec%20-%206')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f1717/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>7.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f1716/hls/master.m3u8&title=Idioms%20Lec%20-%207')">Idioms Lec - 7</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f1716/hls/master.m3u8&title=Idioms%20Lec%20-%207')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f1716/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>8.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f1715/hls/master.m3u8&title=Idioms%20Lec%20-%208')">Idioms Lec - 8</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f1715/hls/master.m3u8&title=Idioms%20Lec%20-%208')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f1715/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>9.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f1714/hls/master.m3u8&title=Idioms%20Lec%20-%209')">Idioms Lec - 9</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f1714/hls/master.m3u8&title=Idioms%20Lec%20-%209')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f1714/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>10.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f1713/hls/master.m3u8&title=Idioms%20Lec%20-%2010')">Idioms Lec - 10</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f1713/hls/master.m3u8&title=Idioms%20Lec%20-%2010')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f1713/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>11.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f1712/hls/master.m3u8&title=Idioms%20Lec%20-%2011')">Idioms Lec - 11</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f1712/hls/master.m3u8&title=Idioms%20Lec%20-%2011')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f1712/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>12.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f1711/hls/master.m3u8&title=Idioms%20Lec%20-%2012')">Idioms Lec - 12</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f1711/hls/master.m3u8&title=Idioms%20Lec%20-%2012')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f1711/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>13.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f1710/hls/master.m3u8&title=Idioms%20Lec%20-%2013')">Idioms Lec - 13</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f1710/hls/master.m3u8&title=Idioms%20Lec%20-%2013')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f1710/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>14.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68ef97005f33a20cd505f12e/hls/master.m3u8&title=Idioms%20Lec%20-%2014')">Idioms Lec - 14</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68ef97005f33a20cd505f12e/hls/master.m3u8&title=Idioms%20Lec%20-%2014')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68ef97005f33a20cd505f12e/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>15.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f170f/hls/master.m3u8&title=Idioms%20Lec%20-%2015')">Idioms Lec - 15</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f170f/hls/master.m3u8&title=Idioms%20Lec%20-%2015')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f05d2be4223185659f170f/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li></ul></div><button class='section-button topic-button' onclick="toggleSection('class_topic_Synonym_Antonym_2')">  <i class="fas fa-folder"></i> Synonym - Antonym (26)</button><div id='class_topic_Synonym_Antonym_2' class='section'><ul><li>  <span class='number'>1.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f51b73b7edd42fab460cb3/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-1')">ANTO SYNO Lec -1</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f51b73b7edd42fab460cb3/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-1')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f51b73b7edd42fab460cb3/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>2.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d25066372745f/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-2')">ANTO SYNO Lec -2</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d25066372745f/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-2')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f09661160d25066372745f/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>3.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d25066372745e/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-3')">ANTO SYNO Lec -3</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d25066372745e/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-3')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f09661160d25066372745e/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>4.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d25066372745d/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-4')">ANTO SYNO Lec -4</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d25066372745d/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-4')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f09661160d25066372745d/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>5.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d25066372745c/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-5')">ANTO SYNO Lec -5</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d25066372745c/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-5')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f09661160d25066372745c/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>6.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d25066372745b/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-6')">ANTO SYNO Lec -6</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d25066372745b/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-6')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f09661160d25066372745b/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>7.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d25066372745a/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-7')">ANTO SYNO Lec -7</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d25066372745a/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-7')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f09661160d25066372745a/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>8.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d250663727459/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-8')">ANTO SYNO Lec -8</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d250663727459/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-8')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f09661160d250663727459/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>9.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f4bbc73cb385cafccd6091/mp4/Anto_Syno_Lec_9_360p.mp4&title=ANTO%20SYNO%20Lec%20-900')">ANTO SYNO Lec -900</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f4bbc73cb385cafccd6091/mp4/Anto_Syno_Lec_9_360p.mp4&title=ANTO%20SYNO%20Lec%20-900')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f4bbc73cb385cafccd6091/mp4/Anto_Syno_Lec_9_360p.mp4' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>10.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d250663727457/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-10')">ANTO SYNO Lec -10</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d250663727457/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-10')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f09661160d250663727457/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>11.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d250663727456/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-11')">ANTO SYNO Lec -11</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d250663727456/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-11')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f09661160d250663727456/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>12.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d250663727455/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-12')">ANTO SYNO Lec -12</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d250663727455/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-12')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f09661160d250663727455/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>13.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d250663727454/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-13')">ANTO SYNO Lec -13</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d250663727454/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-13')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f09661160d250663727454/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>14.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d250663727453/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-14')">ANTO SYNO Lec -14</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d250663727453/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-14')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f09661160d250663727453/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>15.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d250663727452/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-15')">ANTO SYNO Lec -15</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d250663727452/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-15')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f09661160d250663727452/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>16.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d250663727451/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-16')">ANTO SYNO Lec -16</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d250663727451/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-16')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f09661160d250663727451/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>17.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d250663727450/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-17')">ANTO SYNO Lec -17</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d250663727450/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-17')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f09661160d250663727450/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>18.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d25066372744f/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-18')">ANTO SYNO Lec -18</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d25066372744f/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-18')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f09661160d25066372744f/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>19.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d25066372744e/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-19')">ANTO SYNO Lec -19</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d25066372744e/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-19')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f09661160d25066372744e/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>20.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d25066372744d/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-20')">ANTO SYNO Lec -20</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d25066372744d/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-20')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f09661160d25066372744d/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>21.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f4bca535a531ec8df46ca5/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-21')">ANTO SYNO Lec -21</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f4bca535a531ec8df46ca5/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-21')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f4bca535a531ec8df46ca5/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>22.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f148a8b7edd42faba1769d/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-22')">ANTO SYNO Lec -22</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f148a8b7edd42faba1769d/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-22')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f148a8b7edd42faba1769d/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>23.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d25066372744b/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-23')">ANTO SYNO Lec -23</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d25066372744b/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-23')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f09661160d25066372744b/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>24.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d250663727462/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-24')">ANTO SYNO Lec -24</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d250663727462/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-24')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f09661160d250663727462/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>25.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d250663727461/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-25')">ANTO SYNO Lec -25</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d250663727461/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-25')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f09661160d250663727461/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>26.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d25066372744a/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-26')">ANTO SYNO Lec -26</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f09661160d25066372744a/hls/master.m3u8&title=ANTO%20SYNO%20Lec%20-26')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f09661160d25066372744a/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li></ul></div><button class='section-button topic-button' onclick="toggleSection('class_topic_Root_words_OWS_3')">  <i class="fas fa-folder"></i> Root words + OWS (12)</button><div id='class_topic_Root_words_OWS_3' class='section'><ul><li>  <span class='number'>1.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f4bf8835a531ec8df4e4d4/hls/master.m3u8&title=Root%20words%20-%201')">Root words - 1</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f4bf8835a531ec8df4e4d4/hls/master.m3u8&title=Root%20words%20-%201')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f4bf8835a531ec8df4e4d4/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>2.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f08b28a0766a0fa9d495bd/hls/master.m3u8&title=Root%20words%20-%202')">Root words - 2</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f08b28a0766a0fa9d495bd/hls/master.m3u8&title=Root%20words%20-%202')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f08b28a0766a0fa9d495bd/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>3.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f08b28a0766a0fa9d495be/hls/master.m3u8&title=Root%20words%20-%203')">Root words - 3</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f08b28a0766a0fa9d495be/hls/master.m3u8&title=Root%20words%20-%203')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f08b28a0766a0fa9d495be/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>4.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f519d0b7edd42fab45cc94/hls/master.m3u8&title=Root%20words%20-%204')">Root words - 4</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f519d0b7edd42fab45cc94/hls/master.m3u8&title=Root%20words%20-%204')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f519d0b7edd42fab45cc94/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>5.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f08b28a0766a0fa9d495c0/hls/master.m3u8&title=Root%20words%20-%205')">Root words - 5</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f08b28a0766a0fa9d495c0/hls/master.m3u8&title=Root%20words%20-%205')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f08b28a0766a0fa9d495c0/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>6.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f4c53e35a531ec8df5c812/hls/master.m3u8&title=OWS%20Lec%20-%201')">OWS Lec - 1</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f4c53e35a531ec8df5c812/hls/master.m3u8&title=OWS%20Lec%20-%201')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f4c53e35a531ec8df5c812/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>7.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f07f4951236b2723e3dbc9/hls/master.m3u8&title=OWS%20Lec%20-%202')">OWS Lec - 2</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f07f4951236b2723e3dbc9/hls/master.m3u8&title=OWS%20Lec%20-%202')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f07f4951236b2723e3dbc9/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>8.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f07f4951236b2723e3dbc8/hls/master.m3u8&title=OWS%20Lec%20-%203')">OWS Lec - 3</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f07f4951236b2723e3dbc8/hls/master.m3u8&title=OWS%20Lec%20-%203')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f07f4951236b2723e3dbc8/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>9.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f07f4951236b2723e3dbc7/hls/master.m3u8&title=OWS%20Lec%20-%204')">OWS Lec - 4</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f07f4951236b2723e3dbc7/hls/master.m3u8&title=OWS%20Lec%20-%204')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f07f4951236b2723e3dbc7/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>10.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f07f4951236b2723e3dbc6/hls/master.m3u8&title=OWS%20Lec%20-%205')">OWS Lec - 5</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f07f4951236b2723e3dbc6/hls/master.m3u8&title=OWS%20Lec%20-%205')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f07f4951236b2723e3dbc6/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>11.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f07f4951236b2723e3dbc5/hls/master.m3u8&title=OWS%20Lec%20-%206')">OWS Lec - 6</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f07f4951236b2723e3dbc5/hls/master.m3u8&title=OWS%20Lec%20-%206')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f07f4951236b2723e3dbc5/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>12.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f07f4951236b2723e3dbc4/hls/master.m3u8&title=OWS%20Lec%20-%207')">OWS Lec - 7</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f07f4951236b2723e3dbc4/hls/master.m3u8&title=OWS%20Lec%20-%207')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f07f4951236b2723e3dbc4/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li></ul></div><button class='section-button topic-button' onclick="toggleSection('class_topic_Phrasal_verbs_4')">  <i class="fas fa-folder"></i> Phrasal verbs (4)</button><div id='class_topic_Phrasal_verbs_4' class='section'><ul><li>  <span class='number'>1.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f0846e009cb5852a1edb43/hls/master.m3u8&title=Phrasal%20verbs%20Lec%20-1')">Phrasal verbs Lec -1</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f0846e009cb5852a1edb43/hls/master.m3u8&title=Phrasal%20verbs%20Lec%20-1')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f0846e009cb5852a1edb43/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>2.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f0846e009cb5852a1edb44/hls/master.m3u8&title=Phrasal%20verbs%20Lec%20-2')">Phrasal verbs Lec -2</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f0846e009cb5852a1edb44/hls/master.m3u8&title=Phrasal%20verbs%20Lec%20-2')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f0846e009cb5852a1edb44/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>3.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f3c0adcadb3e241fc9f876/hls/master.m3u8&title=Phrasal%20verbs%20Lec%20-%203')">Phrasal verbs Lec - 3</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f3c0adcadb3e241fc9f876/hls/master.m3u8&title=Phrasal%20verbs%20Lec%20-%203')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f3c0adcadb3e241fc9f876/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li><li>  <span class='number'>4.</span>  <a href="javascript:void(0)" class='link-title video-title' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f4c4bb35a531ec8df5b223/hls/master.m3u8&title=Phrasal%20verbs%20practice')">Phrasal verbs practice</a>  <div class='link-controls'>    <button class='video-play-button' onclick="openVideoPopup('https://player.marshmallowapi.workers.dev?video=https://selectionwayrecordedmp4.hranker.com/561/68f4c4bb35a531ec8df5b223/hls/master.m3u8&title=Phrasal%20verbs%20practice')">      <i class="fas fa-play"></i> Play    </button>    <a href='https://selectionwayrecordedmp4.hranker.com/561/68f4c4bb35a531ec8df5b223/hls/master.m3u8' target='_blank' style='margin-left: 8px; color: var(--link-color); text-decoration: none; font-size: 0.8rem;'>Original</a>  </div></li></ul></div></div><button class='section-button' onclick="toggleSection('notes')">  <i class="fas fa-file-pdf"></i> Notes (113)</button><div id='notes' class='section'><button class='section-button topic-button' onclick="toggleSection('note_topic_ENGLISH_1')">  <i class="fas fa-folder"></i> ENGLISH (59)</button><div id='note_topic_ENGLISH_1' class='section'><ul><li>  <span class='number'>1.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760885076367-LEC-1_CONCISE.pdf' class='link-title pdf-title' target='_blank'>LEC-1 CONCISE idioms</a></li><li>  <span class='number'>2.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760885104372-LEC-1_SLIDE.pdf' class='link-title pdf-title' target='_blank'>LEC-1 SLIDE idioms</a></li><li>  <span class='number'>3.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760886229123-LEC-2_SLIDE.pdf' class='link-title pdf-title' target='_blank'>LEC-2 SLIDE idioms</a></li><li>  <span class='number'>4.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760886296560-LEC-2_CONCISE.pdf' class='link-title pdf-title' target='_blank'>LEC-2 CONCISE idioms</a></li><li>  <span class='number'>5.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760885053225-LEC-3_CONCISE.pdf' class='link-title pdf-title' target='_blank'>LEC-3 CONCISE IDIOMS</a></li><li>  <span class='number'>6.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760886405113-LEC-3_SLIDE.pdf' class='link-title pdf-title' target='_blank'>LEC-3 SLIDE IDIOMS</a></li><li>  <span class='number'>7.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760886312269-LEC-4_CONCISE'.pdf' class='link-title pdf-title' target='_blank'>LEC-4 CONCISE idioms</a></li><li>  <span class='number'>8.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760886817857-LEC-4_SLIDE.pdf' class='link-title pdf-title' target='_blank'>LEC-4 SLIDE idioms</a></li><li>  <span class='number'>9.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760886368544-LEC-5_SLIDE.pdf' class='link-title pdf-title' target='_blank'>LEC-5 SLIDE IDIOMS</a></li><li>  <span class='number'>10.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760886557074-LEC-5_CONCISE.pdf' class='link-title pdf-title' target='_blank'>LEC-5 CONCISE IDIOMS</a></li><li>  <span class='number'>11.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760885307319-LEC-6_SLIDE.pdf' class='link-title pdf-title' target='_blank'>LEC-6 SLIDE  idioms</a></li><li>  <span class='number'>12.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760886410185-LEC-6_CONCISE.pdf' class='link-title pdf-title' target='_blank'>LEC-6 CONCISE IDIOMS</a></li><li>  <span class='number'>13.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760885326585-LEC-7_CONCISE.pdf' class='link-title pdf-title' target='_blank'>LEC-7 CONCISE idioms</a></li><li>  <span class='number'>14.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760886478513-LEC-7_SLDIE.pdf' class='link-title pdf-title' target='_blank'>LEC-7 SLDIE IDIOMS</a></li><li>  <span class='number'>15.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760886500605-LEC-8_SLIDE.pdf' class='link-title pdf-title' target='_blank'>LEC-8 SLIDE IDIOMS</a></li><li>  <span class='number'>16.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760886518451-LEC-8_CONCISE.pdf' class='link-title pdf-title' target='_blank'>LEC-8 CONCISE IDIOMS</a></li><li>  <span class='number'>17.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760886470076-LEC-9_CONCISE.pdf' class='link-title pdf-title' target='_blank'>LEC-9 CONCISE IDIOMS</a></li><li>  <span class='number'>18.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760886537549-LEC-9_SLIDE.pdf' class='link-title pdf-title' target='_blank'>LEC-9 SLIDE IDIOMS</a></li><li>  <span class='number'>19.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760886309376-LEC-10_SLIDE.pdf' class='link-title pdf-title' target='_blank'>LEC-10 SLIDE idioms</a></li><li>  <span class='number'>20.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760886276280-LEC-10_CONCISE.pdf' class='link-title pdf-title' target='_blank'>LEC-10 CONCISE idioms</a></li><li>  <span class='number'>21.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760885132833-LEC-11_SLIDE.pdf' class='link-title pdf-title' target='_blank'>LEC-11 SLIDE idioms</a></li><li>  <span class='number'>22.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1762528374904-LEC-11_CONCISE.pdf' class='link-title pdf-title' target='_blank'>LEC-11 CONCISE idioms</a></li><li>  <span class='number'>23.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760885251959-LEC-12_SLDIE.pdf' class='link-title pdf-title' target='_blank'>LEC-12 SLide idioms</a></li><li>  <span class='number'>24.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760886387917-LEC-12_CONCISE.pdf' class='link-title pdf-title' target='_blank'>LEC-12 CONCISE IDIOMS</a></li><li>  <span class='number'>25.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760885267125-LEC-13_CONCISE.pdf' class='link-title pdf-title' target='_blank'>LEC-13 CONCISE idioms</a></li><li>  <span class='number'>26.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760886452836-LEC-13_SLIDE.pdf' class='link-title pdf-title' target='_blank'>LEC-13 SLIDE IDIOMS</a></li><li>  <span class='number'>27.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760886231846-LEC-14_SLIDE.pdf' class='link-title pdf-title' target='_blank'>LEC-14 SLIDE idioms</a></li><li>  <span class='number'>28.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760886051482-LEC-14_CONCISE.pdf' class='link-title pdf-title' target='_blank'>LEC-14 CONCISE idioms</a></li><li>  <span class='number'>29.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760886329853-LEC-15_CONCISE.pdf' class='link-title pdf-title' target='_blank'>LEC-15 CONCISE idioms</a></li><li>  <span class='number'>30.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760885286563-LEC-15_SLIDE.pdf' class='link-title pdf-title' target='_blank'>LEC-15 SLIDE idioms</a></li><li>  <span class='number'>31.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760895968054-LEC-13_SLIDE.pdf' class='link-title pdf-title' target='_blank'>LEC-13 SLIDE</a></li><li>  <span class='number'>32.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760896048510-LEC-15_SLIDE.pdf' class='link-title pdf-title' target='_blank'>LEC-15 SLIDE</a></li><li>  <span class='number'>33.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760896111725-LEC-16_SLIDE.pdf' class='link-title pdf-title' target='_blank'>LEC-16 SLIDE</a></li><li>  <span class='number'>34.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760896150730-LEC-17_SLIDE.pdf' class='link-title pdf-title' target='_blank'>LEC-17 SLIDE</a></li><li>  <span class='number'>35.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/LEC-18%20SLIDE.pdf' class='link-title pdf-title' target='_blank'>LEC-18 SLIDE</a></li><li>  <span class='number'>36.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/LEC-18%20CONCISE.pdf' class='link-title pdf-title' target='_blank'>LEC-18 CONCISE</a></li><li>  <span class='number'>37.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/LEC-19%20SLIDE.pdf' class='link-title pdf-title' target='_blank'>LEC-19 SLIDE</a></li><li>  <span class='number'>38.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/LEC-19%20CONCISE.pdf' class='link-title pdf-title' target='_blank'>LEC-19 CONCISE</a></li><li>  <span class='number'>39.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/LEC-20%20SLIDE.pdf' class='link-title pdf-title' target='_blank'>LEC-20 SLIDE</a></li><li>  <span class='number'>40.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/LEC-20%20CONCISE.pdf' class='link-title pdf-title' target='_blank'>LEC-20 CONCISE</a></li><li>  <span class='number'>41.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/LEC-21%20CONCISE.pdf' class='link-title pdf-title' target='_blank'>LEC-21 CONCISE</a></li><li>  <span class='number'>42.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/LEC-21%20SLIDE.pdf' class='link-title pdf-title' target='_blank'>LEC-21 SLIDE</a></li><li>  <span class='number'>43.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/LEC-22%20SLIDE.pdf' class='link-title pdf-title' target='_blank'>LEC-22 SLIDE</a></li><li>  <span class='number'>44.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/LEC-22%20CONCISE.pdf' class='link-title pdf-title' target='_blank'>LEC-22 CONCISE</a></li><li>  <span class='number'>45.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/LEC-23%20CONCISE.pdf' class='link-title pdf-title' target='_blank'>LEC-23 CONCISE</a></li><li>  <span class='number'>46.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/LEC-23%20SLIDE.pdf' class='link-title pdf-title' target='_blank'>LEC-23 SLIDE</a></li><li>  <span class='number'>47.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/LEC-24%20CONCISE.pdf' class='link-title pdf-title' target='_blank'>LEC-24 CONCISE</a></li><li>  <span class='number'>48.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/LEC-24%20SLIDE.pdf' class='link-title pdf-title' target='_blank'>LEC-24 SLIDE</a></li><li>  <span class='number'>49.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/LEC-25%20SLIDE.pdf' class='link-title pdf-title' target='_blank'>LEC-25 SLIDE</a></li><li>  <span class='number'>50.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/LEC-25%20CONCISE.pdf' class='link-title pdf-title' target='_blank'>LEC-25 CONCISE</a></li><li>  <span class='number'>51.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/LEC-26%20CONCISE.pdf' class='link-title pdf-title' target='_blank'>LEC-26 CONCISE</a></li><li>  <span class='number'>52.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/LEC-26%20SLIDE.pdf' class='link-title pdf-title' target='_blank'>LEC-26 SLIDE</a></li><li>  <span class='number'>53.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/LEC-1%20CONCISE%20phrasal%20verbs.pdf' class='link-title pdf-title' target='_blank'>LEC-1 CONCISE phrasal verbs</a></li><li>  <span class='number'>54.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/LEC-1%20SLIDE%20phrasal%20verbs.pdf' class='link-title pdf-title' target='_blank'>LEC-1 SLIDE phrasal verbs</a></li><li>  <span class='number'>55.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/LEC-2%20CONCISE%20phrasal%20verbs.pdf' class='link-title pdf-title' target='_blank'>LEC-2 CONCISE phrasal verbs</a></li><li>  <span class='number'>56.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/LEC-2%20SLIDE%20phrasal%20verbs.pdf' class='link-title pdf-title' target='_blank'>LEC-2 SLIDE phrasal verbs</a></li><li>  <span class='number'>57.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/LEC-3%20SLIDE%20phrasal%20verbs.pdf' class='link-title pdf-title' target='_blank'>LEC-3 SLIDE phrasal verbs</a></li><li>  <span class='number'>58.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/LEC-3%20CONCISE%20phrasal%20verbs.pdf' class='link-title pdf-title' target='_blank'>LEC-3 CONCISE phrasal verbs</a></li><li>  <span class='number'>59.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/Phrasal%20Verbs%20240%20%20Paid%20and%20Yt%20CL.pdf' class='link-title pdf-title' target='_blank'>Phrasal Verbs 240  Paid and Yt CL</a></li></ul></div><button class='section-button topic-button' onclick="toggleSection('note_topic_Synonym_Antonym_2')">  <i class="fas fa-folder"></i> Synonym - Antonym (30)</button><div id='note_topic_Synonym_Antonym_2' class='section'><ul><li>  <span class='number'>1.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760895311507-LEC-1_SLIDE.pdf' class='link-title pdf-title' target='_blank'>ANTO SYNO Lec -1</a></li><li>  <span class='number'>2.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760895362451-LEC-1_CONCISE.pdf' class='link-title pdf-title' target='_blank'>ANTO SYNO Lec -1</a></li><li>  <span class='number'>3.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760895440259-LEC-2_CONCISE.pdf' class='link-title pdf-title' target='_blank'>ANTO SYNO Lec -2</a></li><li>  <span class='number'>4.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760895382617-LEC-2_SLIDE.pdf' class='link-title pdf-title' target='_blank'>ANTO SYNO Lec -2</a></li><li>  <span class='number'>5.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760895471069-LEC-3_SLIDE.pdf' class='link-title pdf-title' target='_blank'>ANTO SYNO Lec -3</a></li><li>  <span class='number'>6.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760895493745-LEC-3_CONCISE.pdf' class='link-title pdf-title' target='_blank'>ANTO SYNO Lec -3</a></li><li>  <span class='number'>7.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760895519372-LEC-4_SLIDE.pdf' class='link-title pdf-title' target='_blank'>ANTO SYNO Lec -4</a></li><li>  <span class='number'>8.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760895535753-LEC-4_CONCISE.pdf' class='link-title pdf-title' target='_blank'>ANTO SYNO Lec -4</a></li><li>  <span class='number'>9.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760895555286-LEC-5_SLIDE.pdf' class='link-title pdf-title' target='_blank'>ANTO SYNO Lec -5</a></li><li>  <span class='number'>10.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760895574336-LEC-5_CONCISE.pdf' class='link-title pdf-title' target='_blank'>ANTO SYNO Lec -5</a></li><li>  <span class='number'>11.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760895614185-LEC-6_CONCISE.pdf' class='link-title pdf-title' target='_blank'>ANTO SYNO Lec -6</a></li><li>  <span class='number'>12.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760895595359-LEC-6_SLIDE.pdf' class='link-title pdf-title' target='_blank'>ANTO SYNO Lec -6</a></li><li>  <span class='number'>13.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760895716818-LEC-7_CONCISE.pdf' class='link-title pdf-title' target='_blank'>ANTO SYNO Lec -7</a></li><li>  <span class='number'>14.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760895698026-LEC-7_SLIDE_(1).pdf' class='link-title pdf-title' target='_blank'>ANTO SYNO Lec -7</a></li><li>  <span class='number'>15.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760895761322-LEC-8_CONCISE.pdf' class='link-title pdf-title' target='_blank'>ANTO SYNO Lec -8</a></li><li>  <span class='number'>16.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760895742708-LEC-8_SLIDE.pdf' class='link-title pdf-title' target='_blank'>ANTO SYNO Lec -8</a></li><li>  <span class='number'>17.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760895802633-LEC-9_SLIDE.pdf' class='link-title pdf-title' target='_blank'>ANTO SYNO Lec -900</a></li><li>  <span class='number'>18.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760895821794-LEC-9_CONCISE.pdf' class='link-title pdf-title' target='_blank'>ANTO SYNO Lec -900</a></li><li>  <span class='number'>19.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760895856805-LEC-10_CONCISE.pdf' class='link-title pdf-title' target='_blank'>ANTO SYNO Lec -10</a></li><li>  <span class='number'>20.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760895841395-LEC-10_SLIDE.pdf' class='link-title pdf-title' target='_blank'>ANTO SYNO Lec -10</a></li><li>  <span class='number'>21.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760895875211-LEC-11_SLIDE.pdf' class='link-title pdf-title' target='_blank'>ANTO SYNO Lec -11</a></li><li>  <span class='number'>22.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760895892285-LEC-11_CONCISE.pdf' class='link-title pdf-title' target='_blank'>ANTO SYNO Lec -11</a></li><li>  <span class='number'>23.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760895913031-LEC-12_SLIDE.pdf' class='link-title pdf-title' target='_blank'>ANTO SYNO Lec -12</a></li><li>  <span class='number'>24.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760895936456-LEC-12_CONCISE.pdf' class='link-title pdf-title' target='_blank'>ANTO SYNO Lec -12</a></li><li>  <span class='number'>25.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760895984483-LEC-13_CONCISE.pdf' class='link-title pdf-title' target='_blank'>ANTO SYNO Lec -13</a></li><li>  <span class='number'>26.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760896006416-LEC-14_SLIDE.pdf' class='link-title pdf-title' target='_blank'>ANTO SYNO Lec -14</a></li><li>  <span class='number'>27.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760896024308-LEC-14_CONCISE.pdf' class='link-title pdf-title' target='_blank'>ANTO SYNO Lec -14</a></li><li>  <span class='number'>28.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760896066808-LEC-15_CONCISE.pdf' class='link-title pdf-title' target='_blank'>ANTO SYNO Lec -15</a></li><li>  <span class='number'>29.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760896128307-LEC-16_CONCISE.pdf' class='link-title pdf-title' target='_blank'>ANTO SYNO Lec -16</a></li><li>  <span class='number'>30.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760896167332-LEC-17_CONCISE.pdf' class='link-title pdf-title' target='_blank'>ANTO SYNO Lec -17</a></li></ul></div><button class='section-button topic-button' onclick="toggleSection('note_topic_Root_words_OWS_3')">  <i class="fas fa-folder"></i> Root words + OWS (24)</button><div id='note_topic_Root_words_OWS_3' class='section'><ul><li>  <span class='number'>1.</span>  <a href='https://hranker-node.s3.ap-south-1.amazonaws.com/pdfs/files/LEC-1%20RW%20SLIDE.pdf' class='link-title pdf-title' target='_blank'>Root words - 1</a></li><li>  <span class='number'>2.</span>  <a href='https://hranker-node.s3.ap-south-1.amazonaws.com/pdfs/files/LEC-1%20RW%20CONCISE.pdf' class='link-title pdf-title' target='_blank'>Root words - 1</a></li><li>  <span class='number'>3.</span>  <a href='https://hranker-node.s3.ap-south-1.amazonaws.com/pdfs/files/LEC-2%20RW%20SLIDE.pdf' class='link-title pdf-title' target='_blank'>Root words - 2</a></li><li>  <span class='number'>4.</span>  <a href='https://hranker-node.s3.ap-south-1.amazonaws.com/pdfs/files/LEC-2%20RW%20CONCISE.pdf' class='link-title pdf-title' target='_blank'>Root words - 2</a></li><li>  <span class='number'>5.</span>  <a href='https://hranker-node.s3.ap-south-1.amazonaws.com/pdfs/files/LEC-3%20RW%20CONCISE%20OWS.pdf' class='link-title pdf-title' target='_blank'>Root words - 3</a></li><li>  <span class='number'>6.</span>  <a href='https://hranker-node.s3.ap-south-1.amazonaws.com/pdfs/files/LEC-3%20RW%20SLIDE%20OWS.pdf' class='link-title pdf-title' target='_blank'>Root words - 3</a></li><li>  <span class='number'>7.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760896443797-ROOT_WORD_LEC-4_RW_SLIDE.pdf' class='link-title pdf-title' target='_blank'>Root words - 4</a></li><li>  <span class='number'>8.</span>  <a href='https://selectionwayserver.hranker.com/pdfs/files/1760896462210-ROOT_WORD_LEC-4_CONCISE.pdf' class='link-title pdf-title' target='_blank'>Root words - 4</a></li><li>  <span class='number'>9.</span>  <a href='https://hranker-node.s3.ap-south-1.amazonaws.com/pdfs/files/LEC-5%20RW%20SLIDE.pdf' class='link-title pdf-title' target='_blank'>Root words - 5</a></li><li>  <span class='number'>10.</span>  <a href='https://hranker-node.s3.ap-south-1.amazonaws.com/pdfs/files/LEC-5%20RW%20CONCISE.pdf' class='link-title pdf-title' target='_blank'>Root words - 5</a></li><li>  <span class='number'>11.</span>  <a href='https://hranker-node.s3.ap-south-1.amazonaws.com/pdfs/files/LEC-6%20CONCISE%20OWS.pdf' class='link-title pdf-title' target='_blank'>OWS Lec - 1</a></li><li>  <span class='number'>12.</span>  <a href='https://hranker-node.s3.ap-south-1.amazonaws.com/pdfs/files/LEC-6%20SLIDE%20OWS.pdf' class='link-title pdf-title' target='_blank'>OWS Lec - 1</a></li><li>  <span class='number'>13.</span>  <a href='https://hranker-node.s3.ap-south-1.amazonaws.com/pdfs/files/LEC-7%20CONCISE%20OWS.pdf' class='link-title pdf-title' target='_blank'>OWS Lec - 2</a></li><li>  <span class='number'>14.</span>  <a href='https://hranker-node.s3.ap-south-1.amazonaws.com/pdfs/files/LEC-7%20SLIDEOWS.pdf' class='link-title pdf-title' target='_blank'>OWS Lec - 2</a></li><li>  <span class='number'>15.</span>  <a href='https://hranker-node.s3.ap-south-1.amazonaws.com/pdfs/files/LEC-8%20SLIDE%20OWS.pdf' class='link-title pdf-title' target='_blank'>OWS Lec - 3</a></li><li>  <span class='number'>16.</span>  <a href='https://hranker-node.s3.ap-south-1.amazonaws.com/pdfs/files/LEC-8%20CONCISE%20OWS.pdf' class='link-title pdf-title' target='_blank'>OWS Lec - 3</a></li><li>  <span class='number'>17.</span>  <a href='https://hranker-node.s3.ap-south-1.amazonaws.com/pdfs/files/LEC-9%20CONCISE%20OWS.pdf' class='link-title pdf-title' target='_blank'>OWS Lec - 4</a></li><li>  <span class='number'>18.</span>  <a href='https://hranker-node.s3.ap-south-1.amazonaws.com/pdfs/files/LEC-9%20SLIDE%20OWS.pdf' class='link-title pdf-title' target='_blank'>OWS Lec - 4</a></li><li>  <span class='number'>19.</span>  <a href='https://hranker-node.s3.ap-south-1.amazonaws.com/pdfs/files/LEC-10%20CONCISE%20OWS.pdf' class='link-title pdf-title' target='_blank'>OWS Lec - 5</a></li><li>  <span class='number'>20.</span>  <a href='https://hranker-node.s3.ap-south-1.amazonaws.com/pdfs/files/LEC-10%20SLIDE%20OWS.pdf' class='link-title pdf-title' target='_blank'>OWS Lec - 5</a></li><li>  <span class='number'>21.</span>  <a href='https://hranker-node.s3.ap-south-1.amazonaws.com/pdfs/files/LEC-11%20CONCISE%20OWS.pdf' class='link-title pdf-title' target='_blank'>OWS Lec - 6</a></li><li>  <span class='number'>22.</span>  <a href='https://hranker-node.s3.ap-south-1.amazonaws.com/pdfs/files/LEC-11%20SLIDE%20OWS.pdf' class='link-title pdf-title' target='_blank'>OWS Lec - 6</a></li><li>  <span class='number'>23.</span>  <a href='https://hranker-node.s3.ap-south-1.amazonaws.com/pdfs/files/LEC-12%20SLIDE%20OWS.pdf' class='link-title pdf-title' target='_blank'>OWS Lec - 7</a></li><li>  <span class='number'>24.</span>  <a href='https://hranker-node.s3.ap-south-1.amazonaws.com/pdfs/files/LEC-12%20CONCISE%20OWS.pdf' class='link-title pdf-title' target='_blank'>OWS Lec - 7</a></li></ul></div></div>
+<!-- Minimal Video Popup -->
+<div id="videoPopup" class="popup-overlay" onclick="closeVideoPopup(event)">
+  <div class="popup-content" onclick="event.stopPropagation()">
+    <button class="close-button" onclick="closeVideoPopup()">&times;</button>
+    <div class="video-container">
+      <iframe id="videoFrame" class="video-frame" src="" allowfullscreen></iframe>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Apply saved theme preference
+  document.addEventListener('DOMContentLoaded', function() {
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    if (savedTheme === 'light') {
+      document.body.setAttribute('data-theme', 'light');
+    }
+  });
+
+  // Toggle sections
+  function toggleSection(id) {
+    const section = document.getElementById(id);
+    if (section.style.display === 'block') {
+      section.style.display = 'none';
+    } else {
+      section.style.display = 'block';
+    }
+  }
+
+  // Toggle theme
+  function toggleTheme() {
+    const body = document.body;
+    const currentTheme = body.getAttribute('data-theme');
+    if (currentTheme === 'light') {
+      body.removeAttribute('data-theme');
+      localStorage.setItem('theme', 'dark');
+    } else {
+      body.setAttribute('data-theme', 'light');
+      localStorage.setItem('theme', 'light');
+    }
+  }
+
+  // Open video popup - minimal design
+  function openVideoPopup(videoUrl) {
+    const popup = document.getElementById('videoPopup');
+    const frame = document.getElementById('videoFrame');
+    
+    frame.src = videoUrl;
+    popup.style.display = 'block';
+    
+    // Prevent body scrolling when popup is open
+    document.body.style.overflow = 'hidden';
+  }
+
+  // Close video popup
+  function closeVideoPopup(event) {
+    if (event && event.target !== event.currentTarget) {
+      return;
+    }
+    
+    const popup = document.getElementById('videoPopup');
+    const frame = document.getElementById('videoFrame');
+    
+    popup.style.display = 'none';
+    frame.src = '';
+    
+    // Restore body scrolling
+    document.body.style.overflow = 'auto';
+  }
+
+  // Close popup with Escape key
+  document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+      closeVideoPopup();
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Five Year Plans | Ankit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #fffbf2; --card-bg: #ffffff; --card-border: #f0e6d2; --text-main: #2b1810; --text-muted: #7c6858;
+      --accent-gold: #c2410c; --accent-emerald: #15803d; --accent-blue: #1d4ed8; --danger: #dc2626;
+      --opt-bg: #fffaf0; --opt-border: #e8d9c5; --green-light: #ecfdf5; --orange-light: rgba(194, 65, 12, 0.1);
+    }
+    [data-theme="dark"] {
+      --bg: #090d16; --card-bg: #111827; --card-border: rgba(255, 255, 255, 0.12); --text-main: #f8fafc; --text-muted: #94a3b8;
+      --accent-gold: #fb923c; --accent-emerald: #10b981; --accent-blue: #38bdf8; --danger: #ef4444;
+      --opt-bg: rgba(255, 255, 255, 0.04); --opt-border: rgba(255, 255, 255, 0.1); --green-light: rgba(16, 185, 129, 0.15); --orange-light: rgba(251, 146, 60, 0.15);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background-color: var(--bg); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 16px; font-size: 16px; }
+    .wrapper { width: 100%; max-width: 500px; margin: 0 auto; }
+    .top-pill-tag { display: inline-flex; align-items: center; gap: 6px; background: rgba(194, 65, 12, 0.1); border: 1px solid rgba(194, 65, 12, 0.3); color: var(--accent-gold); font-size: 0.76rem; font-weight: 800; padding: 6px 16px; border-radius: 30px; margin-bottom: 12px; }
+    .hero-title { font-family: 'Outfit', sans-serif; font-size: 1.6rem; font-weight: 900; line-height: 1.25; color: var(--text-main); margin-bottom: 6px; text-transform: uppercase; text-align: center; }
+    .hero-sub { font-size: 0.85rem; color: var(--text-muted); font-weight: 700; margin-bottom: 16px; text-align: center; }
+    .presenter-card { background: linear-gradient(135deg, rgba(255, 247, 230, 0.9), rgba(255, 237, 213, 0.9)); border: 1.5px solid #fed7aa; border-radius: 20px; padding: 16px; text-align: center; margin-bottom: 16px; }
+    [data-theme="dark"] .presenter-card { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.12); }
+    .presenter-label { font-size: 0.72rem; font-weight: 900; color: #9a3412; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+    .presenter-name { font-family: 'Outfit', sans-serif; font-size: 1.5rem; font-weight: 900; color: var(--text-main); }
+    .stats-trio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+    .stat-mini-box { background: var(--card-bg); border: 1.5px solid var(--card-border); border-radius: 16px; padding: 12px 6px; text-align: center; }
+    .stat-num { font-family: 'Outfit', sans-serif; font-size: 1.25rem; font-weight: 900; color: var(--text-main); }
+    .stat-lbl { font-size: 0.68rem; font-weight: 700; color: var(--text-muted); margin-top: 2px; }
+    .card { background: var(--card-bg); border: 1.5px solid var(--card-border); border-radius: 24px; padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.04); width: 100%; margin-bottom: 16px; }
+    .btn-main { width: 100%; padding: 15px; border-radius: 16px; border: none; background: linear-gradient(135deg, #7f1d1d, #450a0a); color: #fff; font-family: 'Outfit', sans-serif; font-size: 1.05rem; font-weight: 900; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 6px 20px rgba(127, 29, 29, 0.35); text-transform: uppercase; margin-top: 14px; }
+    .btn-join-tg { width: 100%; padding: 13px; border-radius: 14px; border: 1.5px solid #fed7aa; background: #fffaf0; color: #9a3412; font-weight: 800; font-size: 0.88rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; margin-top: 10px; }
+    .q-text { font-size: 1.05rem; font-weight: 700; line-height: 1.55; margin-bottom: 18px; }
+    .options-list { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn { width: 100%; text-align: left; padding: 14px 16px; background: var(--opt-bg); border: 1.5px solid var(--opt-border); border-radius: 14px; color: var(--text-main); font-size: 0.92rem; cursor: pointer; display: flex; align-items: flex-start; gap: 12px; }
+    .opt-btn.selected { border-color: var(--accent-gold) !important; background: var(--orange-light) !important; font-weight: 700; }
+    .opt-btn.correct { background: var(--green-light) !important; border-color: var(--accent-emerald) !important; color: var(--accent-emerald) !important; font-weight: 800; }
+    .opt-btn.correct .opt-tag { background: var(--accent-emerald) !important; color: #fff !important; }
+    .opt-btn.wrong { background: rgba(220, 38, 38, 0.12) !important; border-color: var(--danger) !important; color: var(--danger) !important; }
+    .opt-btn.wrong .opt-tag { background: var(--danger) !important; color: #fff !important; }
+    .opt-tag { width: 26px; height: 26px; border-radius: 50%; background: rgba(0, 0, 0, 0.06); display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800; flex-shrink: 0; }
+    .expl-box { margin-top: 14px; padding: 14px; background: var(--orange-light); border-left: 4px solid var(--accent-gold); border-radius: 8px; font-size: 0.85rem; line-height: 1.55; display: none; }
+    .nav-btns { display: flex; gap: 8px; margin-top: 18px; }
+    .nav-btn { flex: 1; padding: 13px; border-radius: 12px; border: 1.5px solid var(--card-border); background: var(--opt-bg); color: var(--text-main); cursor: pointer; font-weight: 700; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; gap: 5px; }
+    .score-hero-card { background: var(--card-bg); border: 1.5px solid var(--card-border); border-radius: 24px; padding: 28px 18px; text-align: center; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); }
+    .score-trophy-img { font-size: 46px; margin-bottom: 6px; }
+    .score-topic-title { font-family: 'Outfit', sans-serif; font-size: 1.55rem; font-weight: 900; color: var(--text-main); margin-bottom: 2px; }
+    .score-sub-inst { font-size: 0.76rem; font-weight: 800; color: var(--text-muted); letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 16px; }
+    .score-giant-number { font-family: 'Outfit', sans-serif; font-size: 3.2rem; font-weight: 900; color: #ff5722; line-height: 1; margin-bottom: 6px; letter-spacing: -1px; }
+    .score-candidate-line { font-size: 0.8rem; font-weight: 900; color: var(--text-muted); letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 20px; }
+    .score-stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+    .score-stat-card { border-radius: 16px; padding: 14px 6px; text-align: center; }
+    .score-stat-card.c-green { background: #ecfdf5; }
+    .score-stat-card.c-green b { color: #16a34a; }
+    .score-stat-card.c-red { background: #fef2f2; }
+    .score-stat-card.c-red b { color: #dc2626; }
+    .score-stat-card.c-peach { background: #fff7ed; }
+    .score-stat-card.c-peach b { color: #ea580c; }
+    .score-stat-card b { font-family: 'Outfit', sans-serif; font-size: 1.6rem; font-weight: 900; display: block; line-height: 1.1; }
+    .score-stat-card span { font-size: 0.75rem; font-weight: 800; color: var(--text-main); margin-top: 4px; display: block; }
+    .btn-score-red { width: 100%; padding: 14px; border-radius: 14px; border: none; background: linear-gradient(135deg, #ef4444, #dc2626); color: #ffffff; font-family: 'Outfit', sans-serif; font-size: 0.98rem; font-weight: 900; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 10px; box-shadow: 0 4px 16px rgba(220, 38, 38, 0.3); }
+    .btn-score-blue { width: 100%; padding: 14px; border-radius: 14px; border: none; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff; font-family: 'Outfit', sans-serif; font-size: 0.98rem; font-weight: 900; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 10px; box-shadow: 0 4px 16px rgba(37, 99, 235, 0.3); }
+    .btn-score-retake { width: 100%; padding: 13px; border-radius: 14px; border: 1.5px solid var(--card-border); background: var(--opt-bg); color: var(--text-main); font-family: 'Outfit', sans-serif; font-size: 0.95rem; font-weight: 900; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .sph-footer { text-align: center; margin-top: 24px; padding-top: 14px; border-top: 1px dashed var(--card-border); font-size: 0.75rem; color: var(--text-muted); }
+    .sph-footer a { color: var(--accent-blue); text-decoration: none; font-weight: 800; }
+  .en { display:block; font-size:0.86em; font-weight:500; color:var(--text-muted); margin-top:3px; line-height:1.45; }
+    .opt-btn .en { margin-top:1px; font-size:0.84em; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+
+    <!-- 1. START SCREEN -->
+    <div id="startScreen" style="text-align: center;">
+      <div class="top-pill-tag">
+        <i class="fa-solid fa-graduation-cap"></i> SPECIAL DRILL • ALL IN ONE
+      </div>
+      <h1 class="hero-title">Five Year Plans</h1>
+      <div class="hero-sub">Top 100 Questions • हिंदी + English</div>
+
+      <div class="presenter-card">
+        <div class="presenter-label">PRESENTED BY</div>
+        <div class="presenter-name">👑 Ankit 👑</div>
+        <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 2px;">Official Practice Portal</div>
+      </div>
+
+      <div class="stats-trio-grid">
+        <div class="stat-mini-box">
+          <div class="stat-num">100</div>
+          <div class="stat-lbl">Questions</div>
+        </div>
+        <div class="stat-mini-box">
+          <div class="stat-num">4 × 25</div>
+          <div class="stat-lbl">Sets</div>
+        </div>
+        <div class="stat-mini-box">
+          <div class="stat-num">+2 / -0.5</div>
+          <div class="stat-lbl">Marking</div>
+        </div>
+      </div>
+
+      <div class="card" style="text-align: left; padding: 14px;">
+        <label style="font-size: 0.76rem; font-weight: 800; color: var(--text-muted); display: block; margin-bottom: 6px;">🎮 खेलने का मोड चुनें (Choose Mode):</label>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;">
+          <label style="display: flex; align-items: center; gap: 6px; padding: 10px; border: 1.5px solid var(--card-border); border-radius: 12px; cursor: pointer; font-size: 0.8rem; font-weight: 800;">
+            <input type="radio" name="standaloneMode" value="instant" checked onchange="toggleTimingRow(false)" /> 🎯 तुरंत उत्तर
+          </label>
+          <label style="display: flex; align-items: center; gap: 6px; padding: 10px; border: 1.5px solid var(--card-border); border-radius: 12px; cursor: pointer; font-size: 0.8rem; font-weight: 800;">
+            <input type="radio" name="standaloneMode" value="mock" onchange="toggleTimingRow(true)" /> ⏱️ फुल मॉक
+          </label>
+        </div>
+
+        <div id="standaloneTimingBox" style="display: none;">
+          <label style="font-size: 0.75rem; font-weight: 800; color: var(--accent-gold); display: block; margin-bottom: 4px;">⏱️ प्रति प्रश्न समय (Per Question Timer):</label>
+          <select id="standaloneTimerSelect" style="width: 100%; padding: 10px; border-radius: 10px; border: 1.5px solid var(--card-border); font-size: 0.8rem; font-weight: 800; background: var(--opt-bg); color: var(--text-main);">
+            <option value="30">⚡ 30 सेकंड / सवाल (Speed Drill)</option>
+            <option value="45">⏱️ 45 सेकंड / सवाल (Exam Standard)</option>
+            <option value="60">🎯 60 सेकंड / सवाल (Deep Practice)</option>
+            <option value="0">♾️ कोई टाइमर नहीं (Self-Paced)</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn-main" onclick="showSets()">
+        🚀 START PRACTICE ➔
+      </button>
+
+      <div id="setPicker" style="display:none; margin-top:12px;">
+        <div style="font-size:0.8rem; font-weight:800; color:var(--text-muted); margin-bottom:8px;">📚 सेट चुनें (Choose a Set) — 25 Questions each</div>
+        <button class="btn-main set-btn" style="margin-top:8px;" onclick="startSet(1)">SET 1 • Q 1–25</button>
+        <button class="btn-main set-btn" style="margin-top:8px;" onclick="startSet(2)">SET 2 • Q 26–50</button>
+        <button class="btn-main set-btn" style="margin-top:8px;" onclick="startSet(3)">SET 3 • Q 51–75</button>
+        <button class="btn-main set-btn" style="margin-top:8px;" onclick="startSet(4)">SET 4 • Q 76–100</button>
+      </div>
+
+      <a href="https://t.me/PAREEKSHA_KENDRA" target="_blank" class="btn-join-tg">
+        <i class="fa-brands fa-telegram" style="font-size:18px;"></i> JOIN US — Pareeksha Kendra Telegram
+      </a>
+
+      <div class="sph-footer">
+        <div>🚀 Powered by <b>Silent Preparation Hub (SPH)</b></div>
+        <div style="display:flex; justify-content:center; gap:14px; margin-top:6px;">
+          <a href="https://whatsapp.com/channel/0029Vb8YQJZElah28mUs922k" target="_blank">🟢 WhatsApp Channel</a>
+          <span>•</span>
+          <a href="https://ankitraj75238-jpg.github.io/sph-app/public/laptop.html" target="_blank">💻 SPH Web Portal</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. QUIZ SCREEN -->
+    <div id="quizScreen" class="card" style="display: none; margin-top: 10px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid var(--card-border);">
+        <span id="qIndexLabel" style="font-weight:800; font-size:0.85rem;">Q 1/25</span>
+        <span id="modeBadge" style="background:var(--orange-light); color:var(--accent-gold); padding:4px 10px; border-radius:20px; font-weight:800; font-size:0.75rem;">🎯 INSTANT QUIZ</span>
+      </div>
+
+      <div class="q-text" id="qText">सवाल लोड हो रहा है...</div>
+      <div class="options-list" id="optionsContainer"></div>
+      <div class="expl-box" id="explanationContainer"></div>
+
+      <div class="nav-btns">
+        <button class="nav-btn" id="prevBtn" onclick="prevQuestion()"><i class="fa-solid fa-chevron-left"></i> Prev</button>
+        <button class="nav-btn btn-main" style="margin-top:0; flex:1.3;" id="nextBtn" onclick="handleNextClick()">Next <i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </div>
+
+    <!-- 3. SCORECARD SCREEN -->
+    <div id="scorecardScreen" style="display: none; margin-top: 10px;">
+      <div class="score-hero-card">
+        <div class="score-trophy-img">🏆</div>
+        <div class="score-topic-title">Five Year Plans</div>
+        <div class="score-sub-inst">PAREEKSHA KENDRA OFFICIAL RESULT</div>
+
+        <div class="score-giant-number" id="resMarksText">0.0 / 50</div>
+        <div class="score-candidate-line" id="resCandidateLine">CANDIDATE: ASPIRANT • MARKS: 0.0</div>
+
+        <div class="score-stats-grid">
+          <div class="score-stat-card c-green">
+            <b id="resCorrectCount">0</b>
+            <span>सही (Correct)</span>
+          </div>
+          <div class="score-stat-card c-red">
+            <b id="resWrongCount">0</b>
+            <span>गलत (Wrong)</span>
+          </div>
+          <div class="score-stat-card c-peach">
+            <b id="resSkipCount">0</b>
+            <span>छोड़े (Skipped)</span>
+          </div>
+        </div>
+
+        <button id="btnRevokeMistakes" class="btn-score-red" onclick="reSolveMistakesOnly()">
+          <i class="fa-solid fa-rotate-left"></i> केवल गलत सवाल हल करें (<span id="mistakeBadge">0</span> Qs)
+        </button>
+
+        <button class="btn-score-blue" onclick="startReviewMode()">
+          <i class="fa-solid fa-magnifying-glass"></i> सही उत्तर और व्याख्या देखें (Review Answers)
+        </button>
+
+        <button class="btn-score-retake" onclick="retakeFullTest()">
+          <i class="fa-solid fa-arrows-rotate"></i> दोबारा पूरा टेस्ट दें (Retake)
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const fullQuizRaw = [{"question": "भारत में योजना आयोग की स्थापना किस वर्ष की गई थी?", "qe": "In which year was the Planning Commission of India established?", "options": ["1947", "1950", "1952", "1955"], "oe": ["1947", "1950", "1952", "1955"], "answer": 1, "exp": "भारत में योजना आयोग का गठन मार्च 1950 में किया गया था ताकि पंचवर्षीय योजनाओं के माध्यम से देश का विकास किया जा सके।", "ee": "The Planning Commission was set up in March 1950 to guide development through Five Year Plans."}, {"question": "योजना आयोग के प्रथम अध्यक्ष कौन थे?", "qe": "Who was the first Chairman of the Planning Commission?", "options": ["डॉ. राजेन्द्र प्रसाद", "सरदार वल्लभभाई पटेल", "जवाहरलाल नेहरू", "डॉ. बी.आर. अंबेडकर"], "oe": ["Dr. Rajendra Prasad", "Sardar Vallabhbhai Patel", "Jawaharlal Nehru", "Dr. B.R. Ambedkar"], "answer": 2, "exp": "प्रधानमंत्री योजना आयोग के पदेन अध्यक्ष होते हैं, इसलिए भारत के प्रथम प्रधानमंत्री जवाहरलाल नेहरू इसके पहले अध्यक्ष थे।", "ee": "The PM is the ex-officio chairman, so first PM Jawaharlal Nehru was the first chairman."}, {"question": "प्रथम पंचवर्षीय योजना की समय अवधि क्या थी?", "qe": "What was the duration of the First Five Year Plan?", "options": ["1950-1955", "1951-1956", "1952-1957", "1956-1961"], "oe": ["1950-1955", "1951-1956", "1952-1957", "1956-1961"], "answer": 1, "exp": "भारत की प्रथम पंचवर्षीय योजना 1 अप्रैल 1951 से 31 मार्च 1956 तक चली थी।", "ee": "The First Plan ran from 1 April 1951 to 31 March 1956."}, {"question": "प्रथम पंचवर्षीय योजना किस मॉडल पर आधारित थी?", "qe": "On which model was the First Five Year Plan based?", "options": ["महालनोबिस मॉडल", "हैरोड़ डोमर मॉडल", "गाडगिल फार्मूला", "डी.पी. धर मॉडल"], "oe": ["Mahalanobis Model", "Harrod-Domar Model", "Gadgil Formula", "D.P. Dhar Model"], "answer": 1, "exp": "प्रथम पंचवर्षीय योजना हैरोड़-डोमर (Harrod-Domar) मॉडल पर आधारित थी।", "ee": "The First Plan was based on the Harrod-Domar model."}, {"question": "प्रथम पंचवर्षीय योजना का मुख्य उद्देश्य क्या था?", "qe": "What was the main objective of the First Five Year Plan?", "options": ["औद्योगिक विकास", "गरीबी उन्मूलन", "कृषि एवं विकास", "आत्मनिर्भरता"], "oe": ["Industrial development", "Poverty eradication", "Agriculture and development", "Self-reliance"], "answer": 2, "exp": "प्रथम पंचवर्षीय योजना का मुख्य उद्देश्य कृषि क्षेत्र का विकास और खाद्यान्न उत्पादन बढ़ाना था।", "ee": "The focus was agriculture and raising foodgrain production."}, {"question": "प्रथम पंचवर्षीय योजना में लक्षित जीडीपी (Target GDP) विकास दर कितनी थी?", "qe": "What was the target GDP growth rate in the First Plan?", "options": ["2.1%", "3.6%", "4.5%", "5.6%"], "oe": ["2.1%", "3.6%", "4.5%", "5.6%"], "answer": 0, "exp": "प्रथम पंचवर्षीय योजना में जीडीपी विकास दर का लक्ष्य 2.1% रखा गया था।", "ee": "The target was 2.1%."}, {"question": "प्रथम पंचवर्षीय योजना में वास्तविक जीडीपी प्राप्ति (Achieved GDP) कितनी थी?", "qe": "What GDP growth was achieved in the First Plan?", "options": ["2.1%", "3.6%", "4.3%", "5.0%"], "oe": ["2.1%", "3.6%", "4.3%", "5.0%"], "answer": 1, "exp": "प्रथम पंचवर्षीय योजना में लक्षित दर 2.1% के मुकाबले 3.6% की शानदार वास्तविक विकास दर हासिल की गई थी।", "ee": "3.6% was achieved against a 2.1% target."}, {"question": "प्रथम पंचवर्षीय योजना के दौरान निर्मित भाखड़ा नांगल बांध किस नदी पर स्थित है?", "qe": "On which river is the Bhakra Nangal Dam (built in the First Plan)?", "options": ["कृष्णा नदी", "महानदी", "सतलुज नदी", "भागीरथी नदी"], "oe": ["Krishna", "Mahanadi", "Sutlej", "Bhagirathi"], "answer": 2, "exp": "भाखड़ा नांगल बांध का निर्माण प्रथम पंचवर्षीय योजना के दौरान सतलुज नदी पर किया गया था।", "ee": "Bhakra Nangal Dam is on the Sutlej."}, {"question": "प्रथम पंचवर्षीय योजना के दौरान बनाया गया प्रसिद्ध हीराकुंड बांध किस नदी पर स्थित है?", "qe": "On which river is the Hirakud Dam (built in the First Plan)?", "options": ["सतलुज नदी", "महानदी", "कृष्णा नदी", "नर्मदा नदी"], "oe": ["Sutlej", "Mahanadi", "Krishna", "Narmada"], "answer": 1, "exp": "हीराकुंड बांध उड़ीसा में महानदी पर निर्मित भारत का एक प्रमुख बांध है, जिसका निर्माण प्रथम योजना के दौरान हुआ था।", "ee": "Hirakud Dam in Odisha is on the Mahanadi."}, {"question": "प्रथम पंचवर्षीय योजना से संबंधित नागार्जुन सागर बांध किस नदी पर स्थित है?", "qe": "On which river is the Nagarjuna Sagar Dam?", "options": ["कावेरी नदी", "गोदावरी नदी", "कृष्णा नदी", "महानदी"], "oe": ["Kaveri", "Godavari", "Krishna", "Mahanadi"], "answer": 2, "exp": "नागार्जुन सागर बांध परियोजना कृष्णा नदी पर स्थित है।", "ee": "Nagarjuna Sagar is on the Krishna."}, {"question": "दूसरी पंचवर्षीय योजना की अवधि क्या थी?", "qe": "What was the duration of the Second Five Year Plan?", "options": ["1951-1956", "1956-1961", "1961-1966", "1969-1974"], "oe": ["1951-1956", "1956-1961", "1961-1966", "1969-1974"], "answer": 1, "exp": "दूसरी पंचवर्षीय योजना की अवधि वर्ष 1956 से 1961 तक थी।", "ee": "The Second Plan ran from 1956 to 1961."}, {"question": "दूसरी पंचवर्षीय योजना का मुख्य उद्देश्य क्या था?", "qe": "What was the main objective of the Second Plan?", "options": ["कृषि विकास", "औद्योगिक विकास", "रोजगार सृजन", "गरीबी उन्मूलन"], "oe": ["Agricultural development", "Industrial development", "Employment generation", "Poverty eradication"], "answer": 1, "exp": "दूसरी पंचवर्षीय योजना का मुख्य उद्देश्य भारी उद्योगों और तीव्र औद्योगिकीकरण का विकास करना था।", "ee": "The focus was heavy industry and rapid industrialisation."}, {"question": "दूसरी पंचवर्षीय योजना किस मॉडल पर आधारित थी?", "qe": "On which model was the Second Plan based?", "options": ["हैरोड़ डोमर मॉडल", "गाडगिल मॉडल", "महालनोबिस मॉडल", "डी.पी. धर मॉडल"], "oe": ["Harrod-Domar Model", "Gadgil Model", "Mahalanobis Model", "D.P. Dhar Model"], "answer": 2, "exp": "दूसरी पंचवर्षीय योजना प्रसिद्ध सांख्यिकीविद् पी.सी. महालनोबिस के मॉडल पर आधारित थी।", "ee": "It was based on the P.C. Mahalanobis model."}, {"question": "दूसरी पंचवर्षीय योजना में लक्षित जीडीपी (Target GDP) और वास्तविक प्राप्ति क्रमशः कितनी थी?", "qe": "What were the target and achieved GDP growth in the Second Plan respectively?", "options": ["2.1% और 3.6%", "4.5% और 4.3%", "5.6% और 2.8%", "5.7% और 3.3%"], "oe": ["2.1% and 3.6%", "4.5% and 4.3%", "5.6% and 2.8%", "5.7% and 3.3%"], "answer": 1, "exp": "दूसरी पंचवर्षीय योजना में जीडीपी का लक्ष्य 4.5% रखा गया था, जबकि वास्तविक प्राप्ति 4.3% हुई थी।", "ee": "Target was 4.5%; achieved 4.3%."}, {"question": "पी.सी. महालनोबिस के जन्मदिवस (29 जून) को किस दिवस के रूप में मनाया जाता है?", "qe": "P.C. Mahalanobis's birthday (29 June) is celebrated as which day?", "options": ["विश्व जनसंख्या दिवस", "विश्व सांख्यिकी दिवस", "राष्ट्रीय विज्ञान दिवस", "विश्व स्वास्थ्य दिवस"], "oe": ["World Population Day", "World Statistics Day", "National Science Day", "World Health Day"], "answer": 1, "exp": "भारत के प्रसिद्ध सांख्यिकीविद् पी.सी. महालनोबिस के जन्मदिवस 29 जून को सांख्यिकी दिवस (विश्व सांख्यिकी दिवस के रूप में यहाँ दर्शाया गया है) के रूप में मनाया जाता है।", "ee": "29 June is observed as Statistics Day."}, {"question": "राउरकेला इस्पात संयंत्र भारत के किस राज्य में स्थित है?", "qe": "In which state is the Rourkela Steel Plant located?", "options": ["पश्चिम बंगाल", "झारखंड", "उड़ीसा", "छत्तीसगढ़"], "oe": ["West Bengal", "Jharkhand", "Odisha", "Chhattisgarh"], "answer": 2, "exp": "राउरकेला इस्पात संयंत्र उड़ीसा राज्य में स्थित है।", "ee": "Rourkela is in Odisha."}, {"question": "राउरकेला इस्पात संयंत्र की स्थापना किस देश के सहयोग से की गई थी?", "qe": "With which country's help was the Rourkela Steel Plant set up?", "options": ["रूस (USSR)", "यूनाइटेड किंगडम (U.K.)", "जर्मनी", "अमेरिका"], "oe": ["Russia (USSR)", "United Kingdom (U.K.)", "Germany", "USA"], "answer": 2, "exp": "राउरकेला इस्पात संयंत्र की स्थापना जर्मनी की सहायता से उड़ीसा में की गई थी।", "ee": "Rourkela was set up with German help."}, {"question": "दुर्गापुर इस्पात संयंत्र किस राज्य में स्थित है?", "qe": "In which state is the Durgapur Steel Plant located?", "options": ["उड़ीसा", "पश्चिम बंगाल", "झारखंड", "छत्तीसगढ़"], "oe": ["Odisha", "West Bengal", "Jharkhand", "Chhattisgarh"], "answer": 1, "exp": "दुर्गापुर इस्पात संयंत्र पश्चिम बंगाल में स्थित है।", "ee": "Durgapur is in West Bengal."}, {"question": "दुर्गापुर इस्पात संयंत्र की स्थापना में किस देश ने सहयोग किया था?", "qe": "Which country helped set up the Durgapur Steel Plant?", "options": ["जर्मनी", "रूस", "यूनाइटेड किंगडम (U.K.)", "अमेरिका"], "oe": ["Germany", "Russia", "United Kingdom (U.K.)", "USA"], "answer": 2, "exp": "पश्चिम बंगाल के दुर्गापुर इस्पात संयंत्र की स्थापना यूनाइटेड किंगडम (U.K.) की सहायता से की गई थी।", "ee": "Durgapur was set up with U.K. help."}, {"question": "भिलाई इस्पात संयंत्र वर्तमान में किस राज्य में स्थित है?", "qe": "In which state is the Bhilai Steel Plant located today?", "options": ["मध्य प्रदेश", "छत्तीसगढ़", "झारखंड", "बिहार"], "oe": ["Madhya Pradesh", "Chhattisgarh", "Jharkhand", "Bihar"], "answer": 1, "exp": "भिलाई इस्पात संयंत्र वर्तमान में छत्तीसगढ़ राज्य में स्थित है।", "ee": "Bhilai is in Chhattisgarh."}, {"question": "भिलाई इस्पात संयंत्र की स्थापना किस देश की सहायता से की गई थी?", "qe": "With which country's help was the Bhilai Steel Plant set up?", "options": ["जर्मनी", "यूनाइटेड किंगडम (U.K.)", "रूस (USSR)", "फ्रांस"], "oe": ["Germany", "United Kingdom (U.K.)", "Russia (USSR)", "France"], "answer": 2, "exp": "भिलाई इस्पात संयंत्र की स्थापना पूर्व सोवियत संघ (USSR / वर्तमान रूस) की सहायता से छत्तीसगढ़ में की गई थी।", "ee": "Bhilai was set up with Soviet Union (USSR/Russia) help."}, {"question": "भारत का प्रथम इस्पात संयंत्र कौन सा है?", "qe": "Which is India's first steel plant?", "options": ["भिलाई इस्पात संयंत्र", "राउरकेला इस्पात संयंत्र", "टिस्को (TISCO)", "दुर्गापुर इस्पात संयंत्र"], "oe": ["Bhilai Steel Plant", "Rourkela Steel Plant", "TISCO", "Durgapur Steel Plant"], "answer": 2, "exp": "भारत का पहला निजी क्षेत्र का इस्पात संयंत्र टिस्को (TISCO - Tata Iron and Steel Company) है।", "ee": "TISCO (Tata Iron and Steel Company) was the first, in the private sector."}, {"question": "भारत का प्रथम इस्पात संयंत्र 'टिस्को' (TISCO) कहाँ स्थित है?", "qe": "Where is India's first steel plant 'TISCO' located?", "options": ["जमशेदपुर (झारखंड)", "बोकारो (झारखंड)", "भिलाई (छत्तीसगढ़)", "राउरकेला (उड़ीसा)"], "oe": ["Jamshedpur (Jharkhand)", "Bokaro (Jharkhand)", "Bhilai (Chhattisgarh)", "Rourkela (Odisha)"], "answer": 0, "exp": "टिस्को (TISCO) की स्थापना जमशेदपुर (झारखंड) में की गई थी।", "ee": "TISCO was established at Jamshedpur (Jharkhand)."}, {"question": "तीसरी पंचवर्षीय योजना की समय अवधि क्या थी?", "qe": "What was the duration of the Third Five Year Plan?", "options": ["1956-1961", "1961-1966", "1966-1969", "1969-1974"], "oe": ["1956-1961", "1961-1966", "1966-1969", "1969-1974"], "answer": 1, "exp": "तीसरी पंचवर्षीय योजना वर्ष 1961 से 1966 तक चलाई गई थी।", "ee": "The Third Plan ran from 1961 to 1966."}, {"question": "तीसरी पंचवर्षीय योजना का मुख्य उद्देश्य क्या निर्धारित किया गया था?", "qe": "What was the main objective of the Third Plan?", "options": ["तीव्र औद्योगिकीकरण", "कृषि का आधुनिकीकरण", "आत्मनिर्भर अर्थव्यवस्था बनाना", "गरीबी हटाओ"], "oe": ["Rapid industrialisation", "Modernisation of agriculture", "Building a self-reliant economy", "Garibi Hatao"], "answer": 2, "exp": "तीसरी योजना का मुख्य उद्देश्य भारत को आत्मनिर्भर (Self Dependent / Reliant Economy) बनाना था।", "ee": "The aim was a self-reliant economy."}, {"question": "तीसरी पंचवर्षीय योजना निम्नलिखित में से किस फॉर्मूले पर आधारित थी?", "qe": "On which formula was the Third Plan based?", "options": ["हैरोड़ डोमर मॉडल", "महालनोबिस मॉडल", "गाडगिल फॉर्मूला", "डी.पी. धर मॉडल"], "oe": ["Harrod-Domar Model", "Mahalanobis Model", "Gadgil Formula", "D.P. Dhar Model"], "answer": 2, "exp": "तीसरी पंचवर्षीय योजना गाडगिल फॉर्मूला (Gadgil Formula) पर आधारित थी।", "ee": "The Third Plan was based on the Gadgil Formula."}, {"question": "तीसरी पंचवर्षीय योजना में लक्षित जीडीपी (Target GDP) और वास्तविक प्राप्ति क्रमशः क्या थी?", "qe": "What were the target and achieved GDP growth in the Third Plan respectively?", "options": ["5.6% और 2.8%", "4.5% और 4.3%", "2.1% और 3.6%", "5.7% और 3.3%"], "oe": ["5.6% and 2.8%", "4.5% and 4.3%", "2.1% and 3.6%", "5.7% and 3.3%"], "answer": 0, "exp": "तीसरी पंचवर्षीय योजना में जीडीपी का लक्ष्य 5.6% था, परंतु वास्तविक प्राप्ति केवल 2.8% ही हो सकी।", "ee": "Target was 5.6%; achieved only 2.8%."}, {"question": "तीसरी पंचवर्षीय योजना के विफल (सफल न हो पाने) होने का मुख्य कारण क्या था?", "qe": "What was the main reason for the Third Plan's failure?", "options": ["राजनीतिक अस्थिरता", "भारत-चीन युद्ध (1962) और भारत-पाक युद्ध (1965)", "वैश्विक मंदी", "उद्योगों का बंद होना"], "oe": ["Political instability", "India-China war (1962) and India-Pakistan war (1965)", "Global recession", "Closure of industries"], "answer": 1, "exp": "1962 के भारत-चीन युद्ध और 1965 के भारत-पाकिस्तान युद्ध के कारण देश के संसाधन युद्ध में लग गए, जिससे यह योजना विफल हो गई।", "ee": "The 1962 and 1965 wars diverted resources away from the Plan."}, {"question": "तीसरी पंचवर्षीय योजना के दौरान भारत और चीन के बीच युद्ध किस वर्ष हुआ था?", "qe": "In which year was the India-China war fought?", "options": ["1960", "1962", "1965", "1971"], "oe": ["1960", "1962", "1965", "1971"], "answer": 1, "exp": "भारत और चीन के बीच युद्ध वर्ष 1962 में हुआ था, जिसने तीसरी पंचवर्षीय योजना को गंभीर रूप से प्रभावित किया था।", "ee": "The 1962 war severely hit the Third Plan."}, {"question": "भारत-पाकिस्तान युद्ध (1965) किस पंचवर्षीय योजना के दौरान हुआ था?", "qe": "During which Plan was the 1965 India-Pakistan war fought?", "options": ["प्रथम योजना", "द्वितीय योजना", "तृतीय योजना", "चतुर्थ योजना"], "oe": ["First Plan", "Second Plan", "Third Plan", "Fourth Plan"], "answer": 2, "exp": "वर्ष 1965 में भारत और पाकिस्तान के बीच युद्ध तृतीय पंचवर्षीय योजना (1961-1966) के दौरान लड़ा गया था।", "ee": "It was fought during the Third Plan (1961-66)."}, {"question": "'जय जवान जय किसान' का नारा किसके द्वारा दिया गया था?", "qe": "Who gave the slogan 'Jai Jawan Jai Kisan'?", "options": ["जवाहरलाल नेहरू", "लाल बहादुर शास्त्री", "इंदिरा गांधी", "अटल बिहारी वाजपेयी"], "oe": ["Jawaharlal Nehru", "Lal Bahadur Shastri", "Indira Gandhi", "Atal Bihari Vajpayee"], "answer": 1, "exp": "भारत के तत्कालीन प्रधानमंत्री लाल बहादुर शास्त्री ने 1965 के भारत-पाक युद्ध के समय देश के जवानों और किसानों का मनोबल बढ़ाने के लिए 'जय जवान जय किसान' का नारा दिया था।", "ee": "PM Lal Bahadur Shastri gave it during the 1965 war."}, {"question": "लाल बहादुर शास्त्री जी ने 'जय जवान जय किसान' का नारा किस युद्ध के दौरान दिया था?", "qe": "During which war did Shastri give the 'Jai Jawan Jai Kisan' slogan?", "options": ["भारत-चीन युद्ध 1962", "भारत-पाक युद्ध 1965", "भारत-पाक युद्ध 1971", "कारगिल युद्ध 1999"], "oe": ["India-China War 1962", "India-Pakistan War 1965", "India-Pakistan War 1971", "Kargil War 1999"], "answer": 1, "exp": "1965 के भारत-पाकिस्तान युद्ध के दौरान प्रधानमंत्री लाल बहादुर शास्त्री ने यह नारा दिया था।", "ee": "It was given during the 1965 India-Pakistan war."}, {"question": "भारत में हरित क्रांति की शुरुआत किस वर्ष की गई थी?", "qe": "In which year did the Green Revolution begin in India?", "options": ["1951", "1961", "1965", "1974"], "oe": ["1951", "1961", "1965", "1974"], "answer": 2, "exp": "भारत में हरित क्रांति की शुरुआत मुख्य रूप से वर्ष 1965 के दौरान हुई थी।", "ee": "It began mainly around 1965."}, {"question": "हरित क्रांति के तहत अमेरिका से आयात की गई गेहूं की किस्म का क्या नाम था?", "qe": "What was the wheat variety imported from the USA under the Green Revolution?", "options": ["कल्याण सोना", "सोनालिका", "PL-480", "LERMA ROJO"], "oe": ["Kalyan Sona", "Sonalika", "PL-480", "LERMA ROJO"], "answer": 2, "exp": "भारत ने खाद्यान्न संकट से निपटने के लिए अमेरिका से 'PL-480' नामक उन्नत गेहूं की वैरायटी आयात की थी।", "ee": "India imported the high-yield wheat variety PL-480 from the USA."}, {"question": "प्रथम योजना अवकाश (Plan Holiday) की समय अवधि क्या थी?", "qe": "What was the period of the first Plan Holiday?", "options": ["1961-1966", "1966-1969", "1974-1978", "1978-1980"], "oe": ["1961-1966", "1966-1969", "1974-1978", "1978-1980"], "answer": 1, "exp": "1966 से 1969 तक (3 साल) कोई पंचवर्षीय योजना लागू नहीं की जा सकी, इसे 'योजना अवकाश' (Plan Holiday) कहा जाता है।", "ee": "No Five Year Plan ran from 1966 to 1969; this is the Plan Holiday."}, {"question": "प्रथम योजना अवकाश कुल कितने वर्षों तक चला था?", "qe": "For how many years did the first Plan Holiday last?", "options": ["1 वर्ष", "2 वर्ष", "3 वर्ष", "5 वर्ष"], "oe": ["1 year", "2 years", "3 years", "5 years"], "answer": 2, "exp": "वर्ष 1966 से 1969 तक कुल 3 वर्षों के लिए तीन वार्षिक योजनाएं बनाई गईं, जिसे प्रथम योजना अवकाश माना जाता है।", "ee": "Three annual plans were made for 1966-69."}, {"question": "चौथी पंचवर्षीय योजना की समय अवधि क्या थी?", "qe": "What was the duration of the Fourth Five Year Plan?", "options": ["1966-1969", "1969-1974", "1974-1978", "1980-1985"], "oe": ["1966-1969", "1969-1974", "1974-1978", "1980-1985"], "answer": 1, "exp": "चौथी पंचवर्षीय योजना की अवधि वर्ष 1969 से 1974 तक थी।", "ee": "The Fourth Plan ran from 1969 to 1974."}, {"question": "चौथी पंचवर्षीय योजना के दौरान देश की प्रधानमंत्री कौन थीं?", "qe": "Who was the Prime Minister during the Fourth Plan?", "options": ["लाल बहादुर शास्त्री", "इंदिरा गांधी", "मोरारजी देसाई", "राजीव गांधी"], "oe": ["Lal Bahadur Shastri", "Indira Gandhi", "Morarji Desai", "Rajiv Gandhi"], "answer": 1, "exp": "चौथी पंचवर्षीय योजना (1969-74) के दौरान भारत की प्रधानमंत्री इंदिरा गांधी थीं।", "ee": "Indira Gandhi was PM during 1969-74."}, {"question": "चौथी पंचवर्षीय योजना का मुख्य उद्देश्य क्या था?", "qe": "What was the main objective of the Fourth Plan?", "options": ["कृषि का विकास", "स्थिरता के साथ आर्थिक विकास", "गरीबी उन्मूलन", "खाद्यान्न उत्पादन में वृद्धि"], "oe": ["Agricultural development", "Economic growth with stability", "Poverty eradication", "Increase in foodgrain production"], "answer": 1, "exp": "चौथी पंचवर्षीय योजना का मुख्य उद्देश्य 'स्थिरता के साथ आर्थिक विकास' (Growth with Stability) प्राप्त करना था।", "ee": "The aim was 'Growth with Stability'."}, {"question": "चौथी पंचवर्षीय योजना किस फॉर्मूले पर आधारित थी?", "qe": "On which formula was the Fourth Plan based?", "options": ["हैरोड़ डोमर मॉडल", "महालनोबिस मॉडल", "गाडगिल फॉर्मूला", "डी.पी. धर मॉडल"], "oe": ["Harrod-Domar Model", "Mahalanobis Model", "Gadgil Formula", "D.P. Dhar Model"], "answer": 2, "exp": "चौथी पंचवर्षीय योजना गाडगिल फॉर्मूला (Gadgil Formula) पर आधारित थी।", "ee": "The Fourth Plan was based on the Gadgil Formula."}, {"question": "14 प्रमुख बैंकों का राष्ट्रीयकरण किस पंचवर्षीय योजना के दौरान हुआ था?", "qe": "In which Plan were 14 major banks nationalised?", "options": ["तीसरी योजना", "चौथी योजना", "पांचवीं योजना", "छठी योजना"], "oe": ["Third Plan", "Fourth Plan", "Fifth Plan", "Sixth Plan"], "answer": 1, "exp": "चौथी पंचवर्षीय योजना के दौरान वर्ष 1969 में इंदिरा गांधी सरकार द्वारा 14 बड़े व्यावसायिक बैंकों का राष्ट्रीयकरण किया गया था।", "ee": "14 banks were nationalised in 1969 during the Fourth Plan."}, {"question": "भारत का पहला परमाणु बम परीक्षण (1st Atom Bomb Test) किस पंचवर्षीय योजना के दौरान किया गया था?", "qe": "During which Plan was India's first atomic bomb test conducted?", "options": ["तीसरी योजना", "चौथी योजना", "पांचवीं योजना", "छठी योजना"], "oe": ["Third Plan", "Fourth Plan", "Fifth Plan", "Sixth Plan"], "answer": 1, "exp": "भारत का पहला सफल परमाणु परीक्षण (पोखरण-I) वर्ष 1974 में चौथी पंचवर्षीय योजना के अंत में किया गया था।", "ee": "Pokhran-I took place in 1974, at the end of the Fourth Plan."}, {"question": "परिवार नियोजन कार्यक्रम को किस योजना के तहत प्राथमिकताओं में रखा गया था?", "qe": "Under which Plan was the family planning programme given priority?", "options": ["प्रथम योजना", "द्वितीय योजना", "तृतीय योजना", "चौथी योजना"], "oe": ["First Plan", "Second Plan", "Third Plan", "Fourth Plan"], "answer": 3, "exp": "चौथी पंचवर्षीय योजना के उद्देश्यों के तहत परिवार नियोजन कार्यक्रम को विशेष प्राथमिकता और रूपरेखा दी गई थी।", "ee": "The Fourth Plan gave special priority to family planning."}, {"question": "वर्ष 1971 का भारत-पाकिस्तान युद्ध किस पंचवर्षीय योजना के दौरान हुआ था?", "qe": "During which Plan was the 1971 India-Pakistan war fought?", "options": ["तीसरी योजना", "चौथी योजना", "पांचवीं योजना", "योजना अवकाश"], "oe": ["Third Plan", "Fourth Plan", "Fifth Plan", "Plan Holiday"], "answer": 1, "exp": "वर्ष 1971 का भारत-पाकिस्तान युद्ध चौथी पंचवर्षीय योजना (1969-1974) के कार्यकाल के दौरान लड़ा गया था।", "ee": "It was fought during the Fourth Plan (1969-74)."}, {"question": "चौथी पंचवर्षीय योजना में लक्षित और वास्तविक जीडीपी दर क्या थी?", "qe": "What were the target and achieved GDP growth in the Fourth Plan respectively?", "options": ["5.7% और 3.3%", "4.4% और 4.8%", "5.6% और 6.8%", "5.2% और 5.7%"], "oe": ["5.7% and 3.3%", "4.4% and 4.8%", "5.6% and 6.8%", "5.2% and 5.7%"], "answer": 0, "exp": "चौथी पंचवर्षीय योजना में जीडीपी विकास का लक्ष्य 5.7% था, जबकि वास्तविक प्राप्ति केवल 3.3% ही हो पाई थी।", "ee": "Target was 5.7%; achieved only 3.3%."}, {"question": "पांचवीं पंचवर्षीय योजना की समय अवधि क्या थी?", "qe": "What was the duration of the Fifth Five Year Plan?", "options": ["1974-1979", "1974-1978", "1978-1983", "1980-1985"], "oe": ["1974-1979", "1974-1978", "1978-1983", "1980-1985"], "answer": 1, "exp": "पांचवीं पंचवर्षीय योजना की अवधि वर्ष 1974 से 1978 तक (केवल 4 वर्ष) थी, क्योंकि नई सरकार ने इसे एक वर्ष पहले ही समाप्त कर दिया था।", "ee": "It ran 1974-1978, only 4 years, as the new government ended it early."}, {"question": "भारत की कौन सी पंचवर्षीय योजना केवल 4 वर्षों तक ही चली थी?", "qe": "Which Five Year Plan lasted only 4 years?", "options": ["तीसरी योजना", "चौथी योजना", "पांचवीं योजना", "छठी योजना"], "oe": ["Third Plan", "Fourth Plan", "Fifth Plan", "Sixth Plan"], "answer": 2, "exp": "पांचवीं पंचवर्षीय योजना (1974-1978) केवल 4 साल ही चली, क्योंकि 1977 में आई मोरारजी देसाई की जनता पार्टी सरकार ने इसे 1978 में समाप्त कर दिया था।", "ee": "The Fifth Plan was ended in 1978 by the Morarji Desai government."}, {"question": "पांचवीं पंचवर्षीय योजना किस मॉडल पर आधारित थी?", "qe": "On which model was the Fifth Plan based?", "options": ["हैरोड़ डोमर मॉडल", "पी.सी. महालनोबिस मॉडल", "डी.पी. धर मॉडल", "गाडगिल फार्मूला"], "oe": ["Harrod-Domar Model", "P.C. Mahalanobis Model", "D.P. Dhar Model", "Gadgil Formula"], "answer": 2, "exp": "पांचवीं पंचवर्षीय योजना डी.पी. धर (D.P. Dhar) मॉडल पर आधारित थी।", "ee": "The Fifth Plan was based on the D.P. Dhar model."}, {"question": "पांचवीं पंचवर्षीय योजना का मुख्य उद्देश्य क्या था?", "qe": "What was the main objective of the Fifth Plan?", "options": ["औद्योगिक विकास", "कृषि का पुनरुद्धार", "गरीबी उन्मूलन के साथ आत्मनिर्भरता", "तीव्र एवं समावेशी विकास"], "oe": ["Industrial development", "Revival of agriculture", "Self-reliance with poverty eradication", "Rapid and inclusive growth"], "answer": 2, "exp": "पांचवीं पंचवर्षीय योजना का मुख्य उद्देश्य 'गरीबी उन्मूलन (गरीबी हटाओ) के साथ आत्मनिर्भरता' की प्राप्ति था।", "ee": "The aim was Garibi Hatao (poverty removal) with self-reliance."}, {"question": "न्यूनतम आवश्यकता कार्यक्रम (Minimum Needs Program) किस पंचवर्षीय योजना में शुरू हुआ?", "qe": "In which Plan was the Minimum Needs Programme started?", "options": ["चौथी योजना", "पांचवीं योजना", "छठी योजना", "सातवीं योजना"], "oe": ["Fourth Plan", "Fifth Plan", "Sixth Plan", "Seventh Plan"], "answer": 1, "exp": "न्यूनतम आवश्यकता कार्यक्रम (Minimum Needs Program) को पांचवीं पंचवर्षीय योजना के दौरान शुरू किया गया था।", "ee": "It was started in the Fifth Plan."}, {"question": "20 सूत्री कार्यक्रम (20 Point Program) की शुरुआत किस पंचवर्षीय योजना के दौरान की गई थी?", "qe": "During which Plan was the 20 Point Programme launched?", "options": ["चौथी योजना", "पांचवीं योजना", "छठी योजना", "सातवीं योजना"], "oe": ["Fourth Plan", "Fifth Plan", "Sixth Plan", "Seventh Plan"], "answer": 1, "exp": "गरीबी हटाओ के संकल्प के तहत इंदिरा गांधी सरकार द्वारा वर्ष 1975 में पांचवीं पंचवर्षीय योजना के दौरान 20 सूत्री कार्यक्रम शुरू किया गया था।", "ee": "It was launched in 1975 under the Fifth Plan."}, {"question": "भारत के प्रथम क्षेत्रीय ग्रामीण बैंक (First RRB) की स्थापना किस पंचवर्षीय योजना के दौरान हुई थी?", "qe": "During which Plan was India's first Regional Rural Bank (RRB) set up?", "options": ["चौथी योजना", "पांचवीं योजना", "छठी योजना", "सातवीं योजना"], "oe": ["Fourth Plan", "Fifth Plan", "Sixth Plan", "Seventh Plan"], "answer": 1, "exp": "भारत के पहले क्षेत्रीय ग्रामीण बैंक (RRB) की स्थापना पांचवीं पंचवर्षीय योजना के दौरान वर्ष 1975 में की गई थी।", "ee": "The first RRB was set up in 1975 during the Fifth Plan."}, {"question": "वर्ष 1975 में लगाया गया राष्ट्रीय आपातकाल (Emergency) किस योजना के दौरान लागू हुआ था?", "qe": "The 1975 national Emergency was imposed during which Plan?", "options": ["चौथी योजना", "पांचवीं योजना", "छठी योजना", "योजना अवकाश"], "oe": ["Fourth Plan", "Fifth Plan", "Sixth Plan", "Plan Holiday"], "answer": 1, "exp": "देश में 1975 में लगाया गया राष्ट्रीय आपातकाल (Emergency) पांचवीं पंचवर्षीय योजना (1974-1978) के कार्यकाल के दौरान लगाया गया था।", "ee": "It was imposed during the Fifth Plan (1974-78)."}, {"question": "पांचवीं पंचवर्षीय योजना के तहत जीडीपी लक्ष्य और प्राप्ति क्या थी?", "qe": "What were the GDP target and achievement in the Fifth Plan?", "options": ["4.4% और 4.8%", "5.7% और 3.3%", "5.2% और 5.7%", "5.0% और 6.0%"], "oe": ["4.4% and 4.8%", "5.7% and 3.3%", "5.2% and 5.7%", "5.0% and 6.0%"], "answer": 0, "exp": "पांचवीं पंचवर्षीय योजना में जीडीपी वृद्धि दर का लक्ष्य 4.4% था, जबकि वास्तविक प्राप्ति 4.8% रही, जिससे यह एक सफल योजना रही।", "ee": "Target was 4.4%; achieved 4.8%."}, {"question": "रोलिंग प्लान (अनवरत योजना) की समय अवधि क्या थी?", "qe": "What was the period of the Rolling Plan?", "options": ["1966-1969", "1974-1978", "1978-1980", "1990-1992"], "oe": ["1966-1969", "1974-1978", "1978-1980", "1990-1992"], "answer": 2, "exp": "जनता पार्टी सरकार द्वारा पांचवीं योजना को समय से पहले समाप्त कर वर्ष 1978-1980 की अवधि के लिए 'रोलिंग प्लान' लागू किया गया था।", "ee": "The Rolling Plan covered 1978-1980."}, {"question": "रोलिंग प्लान किस दल की सरकार द्वारा लागू किया गया था?", "qe": "The Rolling Plan was introduced by the government of which party?", "options": ["भारतीय राष्ट्रीय कांग्रेस", "जनता सरकार पार्टी", "भारतीय जनता पार्टी", "संयुक्त मोर्चा"], "oe": ["Indian National Congress", "Janata Party government", "Bharatiya Janata Party", "United Front"], "answer": 1, "exp": "मोरारजी देसाई के नेतृत्व वाली जनता सरकार पार्टी ने सत्ता में आने के बाद रोलिंग प्लान (अनवरत योजना) की शुरुआत की थी।", "ee": "The Janata Party government led by Morarji Desai introduced it."}, {"question": "रोलिंग प्लान के दौरान भारत के प्रधानमंत्री कौन थे?", "qe": "Who was the Prime Minister during the Rolling Plan?", "options": ["इंदिरा गांधी", "मोरारजी देसाई", "चौधरी चरण सिंह", "राजीव गांधी"], "oe": ["Indira Gandhi", "Morarji Desai", "Charan Singh", "Rajiv Gandhi"], "answer": 1, "exp": "रोलिंग प्लान (1978-80) के दौरान भारत के प्रधानमंत्री मोरारजी देसाई थे।", "ee": "Morarji Desai was PM during 1978-80."}, {"question": "रोलिंग प्लान में किस क्षेत्र पर विशेष ध्यान दिया गया था?", "qe": "Which area received special focus in the Rolling Plan?", "options": ["भारी उद्योग", "रोजगार", "विदेशी व्यापार", "परमाणु ऊर्जा"], "oe": ["Heavy industry", "Employment", "Foreign trade", "Nuclear energy"], "answer": 1, "exp": "रोलिंग प्लान (1978-80) में विशेष रूप से 'रोजगार' पर ध्यान केंद्रित किया गया था।", "ee": "The Rolling Plan focused on employment."}, {"question": "छठी पंचवर्षीय योजना की समय अवधि क्या थी?", "qe": "What was the duration of the Sixth Five Year Plan?", "options": ["1978-1983", "1980-1985", "1985-1990", "1992-1997"], "oe": ["1978-1983", "1980-1985", "1985-1990", "1992-1997"], "answer": 1, "exp": "कांग्रेस सरकार की वापसी के बाद रोलिंग प्लान को निरस्त कर वर्ष 1980-1985 की अवधि के लिए छठी पंचवर्षीय योजना शुरू की गई।", "ee": "After Congress returned, the Sixth Plan ran 1980-1985."}, {"question": "छठी पंचवर्षीय योजना का मुख्य उद्देश्य क्या था?", "qe": "What was the main objective of the Sixth Plan?", "options": ["कृषि का विकास", "गरीबी निवारण एवं रोजगार की प्राप्ति", "लाइसेंस राज का अंत", "उदारीकरण की शुरुआत"], "oe": ["Agricultural development", "Poverty alleviation and employment", "End of License Raj", "Start of liberalisation"], "answer": 1, "exp": "छठी पंचवर्षीय योजना का मुख्य उद्देश्य 'गरीबी निवारण (उन्मूलन) एवं रोजगार की प्राप्ति' तथा आर्थिक विकास था।", "ee": "The aim was poverty alleviation and employment generation."}, {"question": "नाबार्ड (NABARD) की स्थापना किस वर्ष की गई थी?", "qe": "In which year was NABARD established?", "options": ["1975", "1980", "1982", "1985"], "oe": ["1975", "1980", "1982", "1985"], "answer": 2, "exp": "छठी पंचवर्षीय योजना के दौरान वर्ष 1982 में देश में नाबार्ड (NABARD - राष्ट्रीय कृषि और ग्रामीण विकास बैंक) की स्थापना की गई थी।", "ee": "NABARD was set up in 1982 during the Sixth Plan."}, {"question": "छठी पंचवर्षीय योजना के दौरान लक्षित और प्राप्त जीडीपी विकास दर क्या थी?", "qe": "What were the target and achieved GDP growth in the Sixth Plan?", "options": ["5.2% और 5.7%", "5.0% और 6.0%", "5.6% और 6.8%", "6.5% और 5.4%"], "oe": ["5.2% and 5.7%", "5.0% and 6.0%", "5.6% and 6.8%", "6.5% and 5.4%"], "answer": 0, "exp": "छठी पंचवर्षीय योजना का जीडीपी लक्ष्य 5.2% था, जबकि वास्तविक प्राप्ति 5.7% (लक्ष्य से 0.5% अधिक) दर्ज की गई, जिससे यह योजना सफल रही।", "ee": "Target was 5.2%; achieved 5.7%."}, {"question": "सातवीं पंचवर्षीय योजना की समय अवधि क्या थी?", "qe": "What was the duration of the Seventh Five Year Plan?", "options": ["1980-1985", "1985-1990", "1990-1992", "1992-1997"], "oe": ["1980-1985", "1985-1990", "1990-1992", "1992-1997"], "answer": 1, "exp": "सातवीं पंचवर्षीय योजना की समय अवधि वर्ष 1985 से 1990 तक थी।", "ee": "The Seventh Plan ran from 1985 to 1990."}, {"question": "सातवीं पंचवर्षीय योजना के दौरान भारत के प्रधानमंत्री कौन थे?", "qe": "Who was the Prime Minister during the Seventh Plan?", "options": ["इंदिरा गांधी", "राजीव गांधी", "विश्वनाथ प्रताप सिंह", "पी.वी. नरसिम्हा राव"], "oe": ["Indira Gandhi", "Rajiv Gandhi", "V.P. Singh", "P.V. Narasimha Rao"], "answer": 1, "exp": "सातवीं पंचवर्षीय योजना (1985-1990) के दौरान देश के प्रधानमंत्री राजीव गांधी थे।", "ee": "Rajiv Gandhi was PM during 1985-90."}, {"question": "सातवीं पंचवर्षीय योजना का मुख्य उद्देश्य क्या था?", "qe": "What was the main objective of the Seventh Plan?", "options": ["लाइसेंस राज की समाप्ति", "खाद्यान्न उत्पादन और रोजगार के अवसरों में वृद्धि", "तीव्र औद्योगिक विकास", "समानता के साथ सामाजिक न्याय"], "oe": ["End of License Raj", "Increase in foodgrain production and employment opportunities", "Rapid industrial growth", "Social justice with equity"], "answer": 1, "exp": "सातवीं पंचवर्षीय योजना का मुख्य उद्देश्य खाद्यान्न के उत्पादन में वृद्धि तथा रोजगार के अवसरों में वृद्धि करना था।", "ee": "The aim was higher foodgrain output and more employment opportunities."}, {"question": "जवाहर रोजगार योजना किस पंचवर्षीय योजना के तहत शुरू की गई थी?", "qe": "Under which Plan was Jawahar Rozgar Yojana launched?", "options": ["छठी योजना", "सातवीं योजना", "आठवीं योजना", "नौवीं योजना"], "oe": ["Sixth Plan", "Seventh Plan", "Eighth Plan", "Ninth Plan"], "answer": 1, "exp": "रोजगार बढ़ाने के उद्देश्य से राजीव गांधी सरकार द्वारा सातवीं पंचवर्षीय योजना के दौरान 'जवाहर रोजगार योजना' शुरू की गई थी।", "ee": "It was launched in the Seventh Plan by the Rajiv Gandhi government."}, {"question": "सातवीं पंचवर्षीय योजना में लक्षित और प्राप्त जीडीपी विकास दर क्या थी?", "qe": "What were the target and achieved GDP growth in the Seventh Plan?", "options": ["5% और 6%", "5.6% और 6.8%", "6.5% और 5.4%", "8% और 7.6%"], "oe": ["5% and 6%", "5.6% and 6.8%", "6.5% and 5.4%", "8% and 7.6%"], "answer": 0, "exp": "सातवीं योजना का जीडीपी लक्ष्य 5% था, जबकि वास्तविक प्राप्ति 6% रही। इसे अपने समय की सर्वाधिक सफल योजनाओं में गिना जाता है।", "ee": "Target was 5%; achieved 6%, one of the best of its time."}, {"question": "भारत में वर्ष 1990-1992 की अवधि को किस रूप में जाना जाता है?", "qe": "What is the period 1990-1992 known as in India?", "options": ["रोलिंग प्लान", "योजना अवकाश", "वार्षिक योजना (Yearly Plan)", "चतुर्थ योजना"], "oe": ["Rolling Plan", "Plan Holiday", "Annual Plans", "Fourth Plan"], "answer": 2, "exp": "राजनीतिक अस्थिरता और भुगतान संतुलन के संकट के कारण वर्ष 1990-1992 के दौरान दो वार्षिक योजनाएं (Yearly Plans) चलाई गई थीं।", "ee": "Two annual plans ran due to political instability and the balance of payments crisis."}, {"question": "आर्थिक सुधारों के तहत एलपीजी (LPG) नीतियों की शुरुआत किस योजना/अवधि में हुई?", "qe": "During which Plan/period did the LPG economic reforms begin?", "options": ["सातवीं पंचवर्षीय योजना", "वार्षिक योजनाएं (1990-1992)", "आठवीं पंचवर्षीय योजना", "नौवीं पंचवर्षीय योजना"], "oe": ["Seventh Plan", "Annual Plans (1990-1992)", "Eighth Plan", "Ninth Plan"], "answer": 1, "exp": "वर्ष 1991 के आर्थिक सुधारों यानी एलपीजी (LPG - उदारीकरण, निजीकरण, वैश्वीकरण) की शुरुआत वार्षिक योजना (1990-92) के दौरान की गई थी।", "ee": "The 1991 LPG reforms began during the annual plans of 1990-92."}, {"question": "उदारीकरण, निजीकरण और वैश्वीकरण (LPG) सुधारों के समय भारत के वित्त मंत्री कौन थे?", "qe": "Who was India's Finance Minister during the LPG reforms?", "options": ["पी. चिदंबरम", "यशवंत सिन्हा", "मनमोहन सिंह", "प्रणब मुखर्जी"], "oe": ["P. Chidambaram", "Yashwant Sinha", "Manmohan Singh", "Pranab Mukherjee"], "answer": 2, "exp": "वर्ष 1991 के ऐतिहासिक आर्थिक सुधारों को लागू करने के समय डॉ. मनमोहन सिंह देश के वित्त मंत्री थे।", "ee": "Dr. Manmohan Singh was Finance Minister in 1991."}, {"question": "आठवीं पंचवर्षीय योजना की समय अवधि क्या थी?", "qe": "What was the duration of the Eighth Five Year Plan?", "options": ["1985-1990", "1990-1995", "1992-1997", "1997-2002"], "oe": ["1985-1990", "1990-1995", "1992-1997", "1997-2002"], "answer": 2, "exp": "आर्थिक सुधारों के लागू होने के बाद आठवीं पंचवर्षीय योजना 1 अप्रैल 1992 से 31 मार्च 1997 तक चलाई गई।", "ee": "It ran from 1 April 1992 to 31 March 1997."}, {"question": "आठवीं पंचवर्षीय योजना के दौरान भारत के प्रधानमंत्री कौन थे?", "qe": "Who was the Prime Minister during the Eighth Plan?", "options": ["राजीव गांधी", "पी.वी. नरसिम्हा राव", "अटल बिहारी वाजपेयी", "मनमोहन सिंह"], "oe": ["Rajiv Gandhi", "P.V. Narasimha Rao", "Atal Bihari Vajpayee", "Manmohan Singh"], "answer": 1, "exp": "आठवीं पंचवर्षीय योजना (1992-1997) के दौरान देश के प्रधानमंत्री पी.वी. नरसिम्हा राव थे।", "ee": "P.V. Narasimha Rao was PM during 1992-97."}, {"question": "लाइसेंस राज का खात्मा और 'नई सांकेतिक नीति' किस योजना का मुख्य उद्देश्य था?", "qe": "The end of License Raj and the 'new indicative planning' were the main aims of which Plan?", "options": ["सातवीं योजना", "आठवीं योजना", "नौवीं योजना", "दसवीं योजना"], "oe": ["Seventh Plan", "Eighth Plan", "Ninth Plan", "Tenth Plan"], "answer": 1, "exp": "आठवीं पंचवर्षीय योजना के दौरान देश में लाइसेंस राज को पूर्णतः समाप्त किया गया और नई सांकेतिक आर्थिक नीति लागू की गई।", "ee": "The Eighth Plan ended License Raj and began indicative planning."}, {"question": "किस योजना में जीडीपी लक्ष्य 5.6% के मुकाबले 6.8% की प्राप्ति हुई, जिससे इसे सर्वाधिक सफल माना गया?", "qe": "Which Plan achieved 6.8% against a 5.6% target and is considered the most successful?", "options": ["छठी पंचवर्षीय योजना", "सातवीं पंचवर्षीय योजना", "आठवीं पंचवर्षीय योजना", "नौवीं पंचवर्षीय योजना"], "oe": ["Sixth Plan", "Seventh Plan", "Eighth Plan", "Ninth Plan"], "answer": 2, "exp": "आठवीं पंचवर्षीय योजना में जीडीपी लक्ष्य 5.6% के मुकाबले 6.8% प्राप्त हुई, जो कि 1.2% की शुद्ध वृद्धि के साथ सर्वाधिक सफल योजना बनी।", "ee": "The Eighth Plan beat its target by 1.2%."}, {"question": "योजना आयोग को समाप्त कर नीति आयोग का गठन कब किया गया था?", "qe": "When was the Planning Commission replaced by NITI Aayog?", "options": ["1 जनवरी 2014", "1 जनवरी 2015", "15 अगस्त 2014", "26 जनवरी 2015"], "oe": ["1 January 2014", "1 January 2015", "15 August 2014", "26 January 2015"], "answer": 1, "exp": "केंद्र सरकार ने योजना आयोग को प्रतिस्थापित करके 1 जनवरी 2015 को नीति (NITI) आयोग का गठन किया।", "ee": "NITI Aayog was formed on 1 January 2015."}, {"question": "नौवीं पंचवर्षीय योजना की समय अवधि क्या थी?", "qe": "What was the duration of the Ninth Five Year Plan?", "options": ["1992-1997", "1997-2002", "2002-2007", "2007-2012"], "oe": ["1992-1997", "1997-2002", "2002-2007", "2007-2012"], "answer": 1, "exp": "नौवीं पंचवर्षीय योजना की अवधि वर्ष 1997 से 2002 तक थी।", "ee": "The Ninth Plan ran from 1997 to 2002."}, {"question": "नौवीं पंचवर्षीय योजना (1997-2002) के दौरान भारत के प्रधानमंत्री कौन थे?", "qe": "Who was the Prime Minister during the Ninth Plan (1997-2002)?", "options": ["पी.वी. नरसिम्हा राव", "इंद्र कुमार गुजराल", "अटल बिहारी वाजपेयी", "मनमोहन सिंह"], "oe": ["P.V. Narasimha Rao", "I.K. Gujral", "Atal Bihari Vajpayee", "Manmohan Singh"], "answer": 2, "exp": "नौवीं पंचवर्षीय योजना के दौरान भारत के प्रधानमंत्री अटल बिहारी वाजपेयी थे।", "ee": "Atal Bihari Vajpayee was PM during the Ninth Plan."}, {"question": "नौवीं पंचवर्षीय योजना का मुख्य उद्देश्य क्या था?", "qe": "What was the main objective of the Ninth Plan?", "options": ["समानता के साथ सामाजिक न्याय और विकास", "तीव्र औद्योगिक विकास", "कृषि का पुनरुद्धार", "गरीबी उन्मूलन"], "oe": ["Growth with social justice and equity", "Rapid industrial growth", "Revival of agriculture", "Poverty eradication"], "answer": 0, "exp": "नौवीं पंचवर्षीय योजना का मुख्य उद्देश्य 'सामाजिक न्याय और समानता के साथ विकास' सुनिश्चित करना था।", "ee": "The aim was growth with social justice and equity."}, {"question": "नौवीं पंचवर्षीय योजना के तहत लक्षित और प्राप्त जीडीपी विकास दर क्रमशः क्या थी?", "qe": "What were the target and achieved GDP growth in the Ninth Plan respectively?", "options": ["6.5% और 5.4%", "5.6% और 6.8%", "8.0% और 7.6%", "9.0% और 8.0%"], "oe": ["6.5% and 5.4%", "5.6% and 6.8%", "8.0% and 7.6%", "9.0% and 8.0%"], "answer": 0, "exp": "नौवीं योजना के दौरान जीडीपी का लक्ष्य 6.5% रखा गया था, जबकि वास्तविक प्राप्ति 5.4% रही थी।", "ee": "Target was 6.5%; achieved 5.4%."}, {"question": "दसवीं पंचवर्षीय योजना की समय अवधि क्या थी?", "qe": "What was the duration of the Tenth Five Year Plan?", "options": ["1997-2002", "2002-2007", "2007-2012", "2012-2017"], "oe": ["1997-2002", "2002-2007", "2007-2012", "2012-2017"], "answer": 1, "exp": "दसवीं पंचवर्षीय योजना की समय अवधि वर्ष 2002 से 2007 तक थी।", "ee": "The Tenth Plan ran from 2002 to 2007."}, {"question": "दसवीं पंचवर्षीय योजना के दौरान देश के प्रधानमंत्री कौन थे?", "qe": "Who was the Prime Minister during the Tenth Plan?", "options": ["अटल बिहारी वाजपेयी", "मनमोहन सिंह", "एच.डी. देवगौड़ा", "पी.वी. नरसिम्हा राव"], "oe": ["Atal Bihari Vajpayee", "Manmohan Singh", "H.D. Deve Gowda", "P.V. Narasimha Rao"], "answer": 1, "exp": "दसवीं पंचवर्षीय योजना के समय भारत के प्रधानमंत्री मनमोहन सिंह थे।", "ee": "Manmohan Singh was PM during the Tenth Plan."}, {"question": "सूक्ष्म सिंचाई परियोजना और राष्ट्रीय बागवानी मिशन (National Horticulture Mission) की शुरुआत किस पंचवर्षीय योजना के तहत हुई थी?", "qe": "Under which Plan were the Micro Irrigation Project and National Horticulture Mission started?", "options": ["नौवीं योजना", "दसवीं योजना", "ग्यारहवीं योजना", "बारहवीं योजना"], "oe": ["Ninth Plan", "Tenth Plan", "Eleventh Plan", "Twelfth Plan"], "answer": 1, "exp": "दसवीं पंचवर्षीय योजना के मुख्य उद्देश्यों और कार्यक्रमों के अंतर्गत सूक्ष्म सिंचाई परियोजना और राष्ट्रीय बागवानी मिशन की शुरुआत की गई थी।", "ee": "Both began under the Tenth Plan."}, {"question": "दसवीं पंचवर्षीय योजना के तहत लक्षित और प्राप्त जीडीपी विकास दर क्रमशः क्या थी?", "qe": "What were the target and achieved GDP growth in the Tenth Plan respectively?", "options": ["8.0% और 7.6%", "9.0% और 8.0%", "6.5% और 5.4%", "5.6% और 6.8%"], "oe": ["8.0% and 7.6%", "9.0% and 8.0%", "6.5% and 5.4%", "5.6% and 6.8%"], "answer": 0, "exp": "दसवीं योजना में जीडीपी विकास दर का लक्ष्य 8.0% रखा गया था और वास्तविक प्राप्ति 7.6% रही थी।", "ee": "Target was 8.0%; achieved 7.6%."}, {"question": "ग्यारहवीं पंचवर्षीय योजना की समय अवधि क्या थी?", "qe": "What was the duration of the Eleventh Five Year Plan?", "options": ["2002-2007", "2007-2012", "2012-2017", "1997-2002"], "oe": ["2002-2007", "2007-2012", "2012-2017", "1997-2002"], "answer": 1, "exp": "ग्यारहवीं पंचवर्षीय योजना की अवधि वर्ष 2007 से 2012 तक थी।", "ee": "The Eleventh Plan ran from 2007 to 2012."}, {"question": "ग्यारहवीं पंचवर्षीय योजना का मुख्य उद्देश्य क्या निर्धारित किया गया था?", "qe": "What was the main objective of the Eleventh Plan?", "options": ["तीव्रतम गति और समावेशी ढंग से विकास", "समानता के साथ आर्थिक विकास", "तीव्र और अधिक समावेशी विकास", "कृषि और ग्रामीण विकास"], "oe": ["Fastest and inclusive growth", "Economic growth with equity", "Rapid and more inclusive growth", "Agriculture and rural development"], "answer": 0, "exp": "ग्यारहवीं योजना का मुख्य उद्देश्य 'तीव्रतम गति और समावेशी ढंग से विकास' (Faster and more inclusive growth) था।", "ee": "The aim was faster and more inclusive growth."}, {"question": "ग्यारहवीं पंचवर्षीय योजना के तहत लक्षित और प्राप्त जीडीपी दर क्रमशः कितनी थी?", "qe": "What were the target and achieved GDP growth in the Eleventh Plan respectively?", "options": ["9% और 8%", "8% और 7.6%", "6.5% और 5.4%", "5% और 6%"], "oe": ["9% and 8%", "8% and 7.6%", "6.5% and 5.4%", "5% and 6%"], "answer": 0, "exp": "ग्यारहवीं योजना में जीडीपी का लक्ष्य 9% निर्धारित था, जबकि वास्तविक प्राप्ति 8% दर्ज की गई थी।", "ee": "Target was 9%; achieved 8%."}, {"question": "बारहवीं पंचवर्षीय योजना की समय अवधि क्या थी?", "qe": "What was the duration of the Twelfth Five Year Plan?", "options": ["2007-2012", "2012-2017", "2015-2020", "2010-2015"], "oe": ["2007-2012", "2012-2017", "2015-2020", "2010-2015"], "answer": 1, "exp": "बारहवीं पंचवर्षीय योजना का कार्यकाल वर्ष 2012 से 2017 तक निर्धारित किया गया था, जो भारत की अंतिम पंचवर्षीय योजना थी।", "ee": "The Twelfth Plan ran from 2012 to 2017."}, {"question": "बारहवीं पंचवर्षीय योजना का मुख्य उद्देश्य क्या था?", "qe": "What was the main objective of the Twelfth Plan?", "options": ["तीव्र और अधिक समावेशी विकास", "कृषि और ग्रामीण विकास", "समानता के साथ सामाजिक न्याय", "लाइसेंस राज की समाप्ति"], "oe": ["Faster and more inclusive growth", "Agriculture and rural development", "Social justice with equity", "End of License Raj"], "answer": 0, "exp": "बारहवीं पंचवर्षीय योजना का मुख्य उद्देश्य 'तीव्र और अधिक समावेशी विकास' (Faster and more inclusive development) था।", "ee": "The aim was faster, more inclusive and sustainable growth."}, {"question": "भारत में पहली पंचवर्षीय योजना के समय योजना आयोग के उपाध्यक्ष/सदस्य के संदर्भ में मुख्य बांधों का निर्माण किस नदी घाटी परियोजना के अंतर्गत हुआ?", "qe": "Under the First Plan, major dams were built on which river valley projects?", "options": ["सतलुज, महानदी और कृष्णा", "सतलुज, कावेरी और नर्मदा", "गंगा, यमुना और ब्रह्मपुत्र", "महानदी, गोदावरी और नर्मदा"], "oe": ["Sutlej, Mahanadi and Krishna", "Sutlej, Kaveri and Narmada", "Ganga, Yamuna and Brahmaputra", "Mahanadi, Godavari and Narmada"], "answer": 0, "exp": "प्रथम पंचवर्षीय योजना के तहत भाखड़ा नांगल (सतलुज), हीराकुंड (महानदी) और नागार्जुन सागर (कृष्णा) बांधों का निर्माण किया गया था।", "ee": "Bhakra Nangal (Sutlej), Hirakud (Mahanadi), Nagarjuna Sagar (Krishna)."}, {"question": "निम्नलिखित में से कौन सी पंचवर्षीय योजना गाडगिल फॉर्मूले पर आधारित नहीं थी?", "qe": "Which Five Year Plan was NOT based on the Gadgil formula?", "options": ["तीसरी पंचवर्षीय योजना", "चौथी पंचवर्षीय योजना", "प्रथम पंचवर्षीय योजना", "दोनों 'A' और 'B'"], "oe": ["Third Plan", "Fourth Plan", "First Plan", "Both 'A' and 'B'"], "answer": 2, "exp": "प्रथम पंचवर्षीय योजना हैरोड़ डोमर मॉडल पर आधारित थी, जबकि तीसरी और चौथी योजना गाडगिल फॉर्मूले पर आधारित थीं।", "ee": "The First Plan used Harrod-Domar; the Third and Fourth used Gadgil."}, {"question": "भारत में 'गरीबी उन्मूलन' (Poverty Alleviation) को पहली बार किस योजना में मुख्य उद्देश्य के रूप में शामिल किया गया था?", "qe": "In which Plan was 'poverty alleviation' first made a main objective?", "options": ["तीसरी योजना", "चौथी योजना", "पांचवीं योजना", "छठी योजना"], "oe": ["Third Plan", "Fourth Plan", "Fifth Plan", "Sixth Plan"], "answer": 2, "exp": "पांचवीं पंचवर्षीय योजना (1974-78) में गरीबी उन्मूलन और आत्मनिर्भरता को मुख्य उद्देश्य घोषित किया गया था।", "ee": "The Fifth Plan (1974-78) declared poverty eradication and self-reliance as main goals."}, {"question": "योजना आयोग के स्थान पर बने नीति आयोग (NITI Aayog) का पूर्ण नाम क्या है?", "qe": "What is the full form of NITI Aayog, which replaced the Planning Commission?", "options": ["National Institution for Transforming India", "National Institute of Technology India", "National Integration of Trade India", "New Institution for Training India"], "oe": ["National Institution for Transforming India", "National Institute of Technology India", "National Integration of Trade India", "New Institution for Training India"], "answer": 0, "exp": "NITI का पूर्ण रूप 'National Institution for Transforming India' (राष्ट्रीय भारत परिवर्तन संस्थान) है।", "ee": "NITI stands for National Institution for Transforming India."}, {"question": "सातवीं पंचवर्षीय योजना में 'जवाहर रोजगार योजना' की शुरुआत किस वर्ष की गई थी?", "qe": "In which year was Jawahar Rozgar Yojana started in the Seventh Plan?", "options": ["1985", "1987", "1989", "1991"], "oe": ["1985", "1987", "1989", "1991"], "answer": 2, "exp": "जवाहर रोजगार योजना की शुरुआत सातवीं पंचवर्षीय योजना के दौरान अप्रैल 1989 में की गई थी।", "ee": "It was started in April 1989."}, {"question": "भारत में नई आर्थिक नीति (LPG) के तहत 'निजीकरण' (Privatisation) की शुरुआत किस मुख्य अवधि के दौरान हुई?", "qe": "During which main period did 'privatisation' begin under the New Economic Policy (LPG)?", "options": ["1985-1990", "1990-1992", "1992-1997", "1997-2002"], "oe": ["1985-1990", "1990-1992", "1992-1997", "1997-2002"], "answer": 1, "exp": "वर्ष 1990-1992 की वार्षिक योजना अवधि के दौरान नई एलपीजी नीति के तहत आर्थिक सुधार और निजीकरण की नींव रखी गई थी।", "ee": "Reforms and privatisation began during the 1990-92 annual plans."}, {"question": "दसवीं पंचवर्षीय योजना (2002-2007) के दौरान शुरू किए गए 'राष्ट्रीय बागवानी मिशन' का मुख्य ध्यान किस पर था?", "qe": "What was the main focus of the National Horticulture Mission (Tenth Plan)?", "options": ["अनाज उत्पादन", "बागवानी फसलों एवं फलों का विकास", "सूक्ष्म सिंचाई प्रणाली", "दुग्ध उत्पादन"], "oe": ["Grain production", "Development of horticulture crops and fruits", "Micro-irrigation system", "Milk production"], "answer": 1, "exp": "राष्ट्रीय बागवानी मिशन का मुख्य फोकस फलों, सब्जियों और अन्य बागवानी फसलों के समग्र विकास को बढ़ावा देना था।", "ee": "It focused on fruits, vegetables and other horticulture crops."}, {"question": "भारत की अंतिम पंचवर्षीय योजना कौन सी थी?", "qe": "Which was India's last Five Year Plan?", "options": ["दसवीं पंचवर्षीय योजना", "ग्यारहवीं पंचवर्षीय योजना", "बारहवीं पंचवर्षीय योजना", "तेरहवीं पंचवर्षीय योजना"], "oe": ["Tenth Five Year Plan", "Eleventh Five Year Plan", "Twelfth Five Year Plan", "Thirteenth Five Year Plan"], "answer": 2, "exp": "बारहवीं पंचवर्षीय योजना (2012-2017) भारत की अंतिम पंचवर्षीय योजना थी, जिसके बाद पंचवर्षीय योजनाओं को समाप्त कर दिया गया।", "ee": "The Twelfth Plan (2012-17) was the last; planning was then replaced by NITI Aayog."}, {"question": "चौथी पंचवर्षीय योजना के तहत किए गए आर्थिक सुधारों में निम्नलिखित में से कौन सा शामिल था?", "qe": "Which of the following was part of the Fourth Plan's reforms?", "options": ["14 बैंकों का राष्ट्रीयकरण", "परिवार नियोजन कार्यक्रम का विस्तार", "प्रथम परमाणु परीक्षण", "उपरोक्त सभी"], "oe": ["Nationalisation of 14 banks", "Expansion of family planning", "First nuclear test", "All of the above"], "answer": 3, "exp": "ये तीनों ही महत्वपूर्ण घटनाएं (14 बैंकों का राष्ट्रीयकरण, परिवार नियोजन और पोखरण-I परमाणु परीक्षण) चौथी पंचवर्षीय योजना के दौरान हुईं।", "ee": "All three happened during the Fourth Plan."}, {"question": "पांचवीं पंचवर्षीय योजना (1974-78) में शुरू किए गए '20 सूत्री कार्यक्रम' का प्राथमिक लक्ष्य क्या था?", "qe": "What was the primary aim of the 20 Point Programme launched in the Fifth Plan?", "options": ["कृषि निर्यात बढ़ाना", "गरीबी उन्मूलन और जीवन स्तर में सुधार", "बैंकों का एकीकरण", "भारी उद्योगों की स्थापना"], "oe": ["Boost agricultural exports", "Poverty eradication and better living standards", "Consolidation of banks", "Setting up heavy industries"], "answer": 1, "exp": "20 सूत्री कार्यक्रम का प्राथमिक उद्देश्य समाज के पिछड़े और गरीब वर्गों के जीवन स्तर को सुधारना एवं गरीबी दूर करना था।", "ee": "It aimed to improve the living standards of poor and backward sections."}, {"question": "रोलिंग प्लान (1978-80) के दौरान देश की आर्थिक नीतियों में सर्वाधिक प्राथमिकता किस क्षेत्र को दी गई थी?", "qe": "Which sector got highest priority in the Rolling Plan (1978-80)?", "options": ["अंतरिक्ष अनुसंधान", "कुटीर उद्योग और ग्रामीण रोजगार", "विदेशी व्यापार", "ऊर्जा विकास"], "oe": ["Space research", "Cottage industries and rural employment", "Foreign trade", "Energy development"], "answer": 1, "exp": "जनता पार्टी सरकार की नीतियों के तहत ग्रामीण विकास, कृषि और रोजगार सृजन को अत्यधिक महत्व दिया गया था।", "ee": "The Janata government stressed rural development and employment."}, {"question": "नीति आयोग (NITI Aayog) के पदेन अध्यक्ष कौन होते हैं?", "qe": "Who is the ex-officio Chairperson of NITI Aayog?", "options": ["राष्ट्रपति", "प्रधानमंत्री", "वित्त मंत्री", "गृह मंत्री"], "oe": ["President", "Prime Minister", "Finance Minister", "Home Minister"], "answer": 1, "exp": "योजना आयोग की ही तरह देश के प्रधानमंत्री नीति आयोग के पदेन अध्यक्ष (Ex-officio Chairperson) होते हैं।", "ee": "Like the Planning Commission, the Prime Minister is the ex-officio chairperson."}];
+    let activeList = [...fullQuizRaw];
+    let currentIndex = 0;
+    let userAnswers = Array(activeList.length).fill(null);
+    let chosenMode = 'instant';
+    let isReviewMode = false;
+    let perQTime = 30;
+    let qTimerVal = 30;
+    let qTimerInt = null;
+
+    function toggleTimingRow(show) {
+      document.getElementById('standaloneTimingBox').style.display = show ? 'block' : 'none';
+    }
+
+    function showSets() {
+      const p = document.getElementById('setPicker');
+      p.style.display = 'block';
+      p.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    function startSet(n) { startStandaloneTest(n); }
+
+    function startStandaloneTest(setNo) {
+      setNo = setNo || 1;
+      const modeEl = document.querySelector('input[name="standaloneMode"]:checked');
+      chosenMode = modeEl ? modeEl.value : 'instant';
+      perQTime = parseInt(document.getElementById('standaloneTimerSelect')?.value || '30', 10);
+
+      document.getElementById('startScreen').style.display = 'none';
+      document.getElementById('quizScreen').style.display = 'block';
+
+      activeList = fullQuizRaw.slice((setNo - 1) * 25, setNo * 25);
+      currentIndex = 0;
+      isReviewMode = false;
+      userAnswers = Array(activeList.length).fill(null);
+      renderQuestion();
+    }
+
+    function startLiveTimer() {
+      clearInterval(qTimerInt);
+      const badge = document.getElementById('modeBadge');
+      if (chosenMode !== 'mock' || perQTime === 0 || isReviewMode) {
+        badge.innerText = isReviewMode ? '🔍 REVIEW MODE' : (chosenMode === 'instant' ? '🎯 INSTANT QUIZ' : '♾️ NO TIMER');
+        return;
+      }
+
+      qTimerVal = perQTime;
+      badge.innerText = '⏱️ ' + qTimerVal + 's';
+      qTimerInt = setInterval(() => {
+        qTimerVal--;
+        if (qTimerVal > 0) {
+          badge.innerText = '⏱️ ' + qTimerVal + 's';
+        } else {
+          clearInterval(qTimerInt);
+          badge.innerText = '⏱️ Time Up!';
+          setTimeout(() => handleNextClick(), 600);
+        }
+      }, 1000);
+    }
+
+    function renderQuestion() {
+      clearInterval(qTimerInt);
+      const q = activeList[currentIndex];
+      document.getElementById('qIndexLabel').innerText = "Q " + (currentIndex + 1) + "/" + activeList.length;
+      document.getElementById('qText').innerHTML = (currentIndex + 1) + ". " + q.question + (q.qe ? '<span class="en">' + q.qe + '</span>' : '');
+
+      const container = document.getElementById('optionsContainer');
+      container.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      const selected = userAnswers[currentIndex];
+      const hasAnswered = (selected !== null && selected !== undefined);
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        let cls = "opt-btn";
+
+        if (chosenMode === 'instant' || isReviewMode) {
+          if (hasAnswered || isReviewMode) {
+            if (idx === q.answer) cls += " correct";
+            else if (selected === idx) cls += " wrong";
+          }
+        } else {
+          if (selected === idx) cls += " selected";
+        }
+
+        btn.className = cls;
+        btn.innerHTML = '<span class="opt-tag">' + (letters[idx] || (idx+1)) + '</span> <span>' + opt + ((q.oe && q.oe[idx] && q.oe[idx] !== opt) ? '<span class="en">' + q.oe[idx] + '</span>' : '') + '</span>';
+        btn.onclick = () => {
+          if (isReviewMode) return;
+          if (chosenMode === 'instant') {
+            if (!hasAnswered) {
+              userAnswers[currentIndex] = idx;
+              renderQuestion();
+            }
+          } else {
+            userAnswers[currentIndex] = (userAnswers[currentIndex] === idx) ? null : idx;
+            renderQuestion();
+          }
+        };
+        container.appendChild(btn);
+      });
+
+      const expl = document.getElementById('explanationContainer');
+      if (((chosenMode === 'instant' && hasAnswered) || isReviewMode) && q.exp) {
+        expl.innerHTML = "<b>💡 व्याख्या (Explanation):</b><br>" + q.exp + (q.ee ? '<span class="en">' + q.ee + '</span>' : '');
+        expl.style.display = "block";
+      } else {
+        expl.style.display = "none";
+      }
+
+      document.getElementById('prevBtn').disabled = (currentIndex === 0);
+      const nextBtn = document.getElementById('nextBtn');
+      if (isReviewMode) {
+        nextBtn.innerHTML = (currentIndex === activeList.length - 1) ? 'स्कोरकार्ड ➔' : 'Next <i class="fa-solid fa-chevron-right"></i>';
+      } else {
+        nextBtn.innerHTML = (currentIndex === activeList.length - 1) ? 'सबमिट करें ✓' : 'Next <i class="fa-solid fa-chevron-right"></i>';
+      }
+
+      startLiveTimer();
+    }
+
+    function prevQuestion() {
+      clearInterval(qTimerInt);
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function handleNextClick() {
+      clearInterval(qTimerInt);
+      if (currentIndex < activeList.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        if (!isReviewMode) {
+          submitTest();
+        } else {
+          document.getElementById('quizScreen').style.display = 'none';
+          document.getElementById('scorecardScreen').style.display = 'block';
+        }
+      }
+    }
+
+    function submitTest() {
+      clearInterval(qTimerInt);
+      let correct = 0, wrong = 0, skip = 0;
+      activeList.forEach((q, i) => {
+        const ans = userAnswers[i];
+        if (ans === null || ans === undefined) skip++;
+        else if (ans === q.answer) correct++;
+        else wrong++;
+      });
+
+      const score = (correct * 2) - (wrong * 0.5);
+      const totalMarks = activeList.length * 2;
+      const mistakes = wrong + skip;
+
+      document.getElementById('quizScreen').style.display = 'none';
+      document.getElementById('scorecardScreen').style.display = 'block';
+
+      document.getElementById('resMarksText').innerText = score.toFixed(1) + " / " + totalMarks;
+      document.getElementById('resCandidateLine').innerText = "CANDIDATE: ASPIRANT • MARKS: " + score.toFixed(1);
+      document.getElementById('resCorrectCount').innerText = correct;
+      document.getElementById('resWrongCount').innerText = wrong;
+      document.getElementById('resSkipCount').innerText = skip;
+
+      const revokeBtn = document.getElementById('btnRevokeMistakes');
+      if (mistakes > 0) {
+        document.getElementById('mistakeBadge').innerText = mistakes;
+        revokeBtn.style.display = 'flex';
+      } else {
+        revokeBtn.style.display = 'none';
+      }
+    }
+
+    function reSolveMistakesOnly() {
+      clearInterval(qTimerInt);
+      let mistakes = [];
+      activeList.forEach((q, i) => {
+        if (userAnswers[i] === null || userAnswers[i] === undefined || userAnswers[i] !== q.answer) {
+          mistakes.push(q);
+        }
+      });
+
+      if (mistakes.length === 0) return alert('🎉 आपके सभी सवाल सही हैं!');
+
+      activeList = mistakes;
+      userAnswers = Array(activeList.length).fill(null);
+      currentIndex = 0;
+      isReviewMode = false;
+
+      document.getElementById('scorecardScreen').style.display = 'none';
+      document.getElementById('quizScreen').style.display = 'block';
+      renderQuestion();
+    }
+
+    function startReviewMode() {
+      clearInterval(qTimerInt);
+      isReviewMode = true;
+      currentIndex = 0;
+      document.getElementById('scorecardScreen').style.display = 'none';
+      document.getElementById('quizScreen').style.display = 'block';
+      renderQuestion();
+    }
+
+    function retakeFullTest() {
+      clearInterval(qTimerInt);
+      document.getElementById('scorecardScreen').style.display = 'none';
+      document.getElementById('startScreen').style.display = 'block';
+      document.getElementById('setPicker').style.display = 'block';
+    }
+  </script>
+</body>
+</html>

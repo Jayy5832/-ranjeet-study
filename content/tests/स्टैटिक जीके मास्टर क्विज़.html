@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPSSSC PET 2026 - सम्पूर्ण स्टैटिक जीके मॉक टेस्ट | Ranjeet created for Vishwajeet Singh</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Hind', sans-serif;
+            background: linear-gradient(135deg, #090e17 0%, #0f172a 50%, #0d1527 100%);
+            min-height: 100vh;
+        }
+        .heading-font {
+            font-family: 'Poppins', 'Hind', sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        @keyframes pulse-gentle {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.03); opacity: 0.85; }
+        }
+        .timer-warning {
+            animation: pulse-gentle 1s infinite;
+        }
+        .glow-box {
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.2);
+        }
+    </style>
+</head>
+<body class="text-slate-100 flex flex-col min-h-screen relative">
+
+    <!-- Welcome Dedication Modal: "Ranjeet created for Vishwajeet Singh" -->
+    <div id="welcomeModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md transition-opacity duration-300">
+        <div class="bg-gradient-to-b from-slate-800 to-slate-900 border-2 border-amber-500/50 rounded-3xl p-6 md:p-8 max-w-lg w-full text-center shadow-2xl glow-box relative overflow-hidden">
+            <!-- Decorative badge -->
+            <div class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-black px-4 py-1.5 rounded-full text-xs uppercase tracking-wider mb-4 shadow">
+                <span>🎯 UPSSSC PET 2026 स्पेशल</span>
+            </div>
+            
+            <div class="w-20 h-20 bg-amber-500/10 border-2 border-amber-400/40 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl shadow-inner">
+                📚
+            </div>
+
+            <h2 class="text-2xl md:text-3xl font-black text-white heading-font mb-2">
+                Ranjeet created for <br class="hidden sm:block">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-400 to-amber-300">Vishwajeet Singh 🤓</span>
+            </h2>
+
+            <p class="text-xs md:text-sm text-slate-300 mb-6 leading-relaxed">
+                यह मॉक टेस्ट आपके हस्तलिखित नोट्स (पड़ोसी देश, चैनल, मुद्रा व राजधानी, संसद, दिवस, 8 शास्त्रीय नृत्य एवं 11 शास्त्रीय भाषाएं) के आधार पर तैयार किया गया है।
+            </p>
+
+            <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-4 mb-6 text-left text-xs text-slate-300 space-y-2">
+                <div class="flex items-center gap-2">
+                    <span class="text-amber-400">⏱️</span> <strong>कुल समय:</strong> 40 मिनट (समग्र टाइमर)
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-emerald-400">📝</span> <strong>कुल प्रश्न:</strong> 75 प्रमाणिक प्रश्न
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-orange-400">🟧</span> <strong>कलर पैलेट:</strong> हरा (हल किए), नारंगी (स्किप किए), ग्रे (अनदेखे)
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-sky-400">📊</span> <strong>विश्लेषण:</strong> टेस्ट के अंत में समय व व्याख्या सहित विस्तृत रिपोर्ट
+                </div>
+            </div>
+
+            <button onclick="closeWelcomeModal()" class="w-full py-3.5 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-400 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black rounded-2xl text-sm md:text-base tracking-wide transition transform hover:scale-[1.02] shadow-xl active:scale-95">
+                मॉक टेस्ट शुरू करें 🚀
+            </button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-slate-900/95 backdrop-blur-md border-b border-slate-800 sticky top-0 z-40 py-3 px-3 md:px-5 shadow-2xl">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            
+            <!-- Branding, Title & Dedication -->
+            <div class="flex items-center gap-3">
+                <div class="bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-black px-3 py-1.5 rounded-xl text-xs md:text-sm tracking-wider shadow flex items-center gap-1.5">
+                    <span>STATIC GK PRO</span>
+                </div>
+                <div>
+                    <h1 class="text-sm md:text-lg font-bold text-white tracking-wide flex items-center gap-2">
+                        <span>सम्पूर्ण स्टैटिक जीके रिवीजन टेस्ट (75 प्रश्न)</span>
+                    </h1>
+                    <p class="text-[11px] md:text-xs text-amber-300 font-medium">
+                        ✨ <span class="text-white font-bold underline decoration-amber-400">Ranjeet created for Vishwajeet Singh 🤓</span> | UPSSSC PET
+                    </p>
+                </div>
+            </div>
+
+            <!-- Global Timer & Quick Stats -->
+            <div class="flex items-center gap-2.5">
+                <!-- 40-Minute Countdown Timer Box -->
+                <div id="timerCard" class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-xl flex items-center gap-2 shadow-inner">
+                    <span class="text-[11px] text-slate-400 uppercase font-semibold">समय शेष:</span>
+                    <span id="timerDisplay" class="font-mono font-bold text-emerald-400 text-base md:text-lg tracking-wider">40:00</span>
+                </div>
+
+                <!-- Attempted Counter -->
+                <div class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-xl hidden sm:flex items-center gap-2">
+                    <span class="text-[11px] text-slate-400">हल किए:</span>
+                    <span id="scoreDisplay" class="font-bold text-amber-400 text-xs md:text-sm">0 / 75</span>
+                </div>
+
+                <!-- Reset Button -->
+                <button onclick="resetQuiz()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-semibold px-3 py-2 rounded-xl transition border border-slate-700 active:scale-95" title="टेस्ट दोबारा शुरू करें">
+                    रीसेट 🔄
+                </button>
+            </div>
+        </div>
+
+        <!-- Progress Bars (Attempted Questions & Countdown Time) -->
+        <div class="max-w-7xl mx-auto mt-2.5 space-y-1">
+            <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                <div id="progressBar" class="bg-gradient-to-r from-amber-500 via-emerald-400 to-teal-400 h-1.5 rounded-full transition-all duration-300 w-0"></div>
+            </div>
+            <div class="w-full bg-slate-800/60 rounded-full h-1 overflow-hidden">
+                <div id="timerBar" class="bg-emerald-400 h-1 rounded-full transition-all duration-100 ease-linear w-full"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-3 md:p-6 grid grid-cols-1 lg:grid-cols-4 gap-6">
+
+        <!-- Left 3 Columns: Active Quiz Card & Analysis -->
+        <section class="lg:col-span-3 space-y-4">
+
+            <!-- Category Filter Tabs -->
+            <div class="flex flex-wrap gap-2 text-xs">
+                <button onclick="filterCategory('all')" class="cat-btn active bg-amber-500 text-slate-950 font-bold px-3 py-1.5 rounded-lg transition shadow">सभी प्रश्न (75)</button>
+                <button onclick="filterCategory('पड़ोसी देश व सीमाएं')" class="cat-btn bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg transition border border-slate-700">पड़ोसी देश व सीमाएं</button>
+                <button onclick="filterCategory('चैनल व जलडमरूमध्य')" class="cat-btn bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg transition border border-slate-700">चैनल व जलडमरूमध्य</button>
+                <button onclick="filterCategory('राजधानी व मुद्रा')" class="cat-btn bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg transition border border-slate-700">देश, राजधानी व मुद्रा</button>
+                <button onclick="filterCategory('संसद व विधानमंडल')" class="cat-btn bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg transition border border-slate-700">संसद व विधानमंडल</button>
+                <button onclick="filterCategory('महत्वपूर्ण दिवस')" class="cat-btn bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg transition border border-slate-700">महत्वपूर्ण दिवस</button>
+                <button onclick="filterCategory('कला एवं संस्कृति')" class="cat-btn bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg transition border border-slate-700">शास्त्रीय नृत्य व भाषाएं</button>
+            </div>
+
+            <!-- Quiz Card -->
+            <div id="quizCard" class="bg-slate-800/90 border border-slate-700/80 rounded-2xl p-5 md:p-7 shadow-2xl backdrop-blur-md relative min-h-[460px] flex flex-col justify-between">
+                <div>
+                    <!-- Meta info & Question Stopwatch -->
+                    <div class="flex items-center justify-between text-xs text-slate-400 mb-3 border-b border-slate-700/70 pb-2.5">
+                        <span id="qCategory" class="text-amber-400 font-semibold uppercase tracking-wider flex items-center gap-1.5">
+                            📌 पड़ोसी देश व सीमाएं
+                        </span>
+                        <div class="flex items-center gap-2">
+                            <!-- Question Stopwatch Indicator -->
+                            <span id="qLiveTimer" class="bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2.5 py-0.5 rounded-lg text-[11px] font-mono flex items-center gap-1 font-semibold" title="इस प्रश्न पर बीता समय">
+                                ⏱️ <span id="qTimeText">00:00</span>
+                            </span>
+                            <span id="qCounter" class="font-mono font-bold text-slate-200">प्रश्न 1 / 75</span>
+                        </div>
+                    </div>
+
+                    <!-- Question Headline -->
+                    <h2 id="qText" class="text-base md:text-lg lg:text-xl font-semibold text-white leading-relaxed mb-6">
+                        प्रश्न लोड हो रहा है...
+                    </h2>
+
+                    <!-- Options Container -->
+                    <div id="optionsList" class="space-y-3">
+                        <!-- Options loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Navigation Controls Bottom Bar -->
+                <div class="flex items-center justify-between mt-6 pt-4 border-t border-slate-700/70">
+                    <button id="prevBtn" onclick="prevQuestion()" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 disabled:opacity-30 disabled:cursor-not-allowed rounded-xl text-xs md:text-sm font-semibold transition active:scale-95">
+                        ← पिछला
+                    </button>
+                    <div class="text-xs text-slate-400 italic hidden sm:flex items-center gap-1">
+                        <span>कुल 40 मिनट | 75 प्रश्न</span>
+                    </div>
+                    <button id="nextBtn" onclick="nextQuestion()" class="px-5 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-xl text-xs md:text-sm transition shadow active:scale-95">
+                        अगला प्रश्न →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Result Summary Card (Shown on submit or timeout) -->
+            <div id="resultModal" class="hidden bg-slate-800/95 border border-slate-700 rounded-2xl p-6 md:p-8 text-center shadow-2xl">
+                <div class="w-20 h-20 bg-amber-500/20 text-amber-400 border border-amber-500/40 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl shadow-inner">
+                    🏆
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-1">मॉक टेस्ट समाप्त!</h3>
+                <p class="text-amber-400 text-xs md:text-sm font-semibold mb-2">Ranjeet created for Vishwajeet Singh 🤓</p>
+                <p class="text-slate-400 text-xs md:text-sm mb-6">संपूर्ण स्टैटिक जीके में आपका संपूर्ण प्रदर्शन रिपोर्ट कार्ड:</p>
+                
+                <!-- 4 Metrics Cards -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl mx-auto mb-6">
+                    <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-700">
+                        <div class="text-xs text-slate-400">कुल प्रश्न</div>
+                        <div id="finalTotal" class="text-xl font-bold text-white">75</div>
+                    </div>
+                    <div class="bg-slate-900/90 p-3 rounded-xl border border-emerald-500/30">
+                        <div class="text-xs text-emerald-400">सही उत्तर</div>
+                        <div id="finalCorrect" class="text-xl font-bold text-emerald-400">0</div>
+                    </div>
+                    <div class="bg-slate-900/90 p-3 rounded-xl border border-rose-500/30">
+                        <div class="text-xs text-rose-400">गलत उत्तर</div>
+                        <div id="finalWrong" class="text-xl font-bold text-rose-400">0</div>
+                    </div>
+                    <div class="bg-slate-900/90 p-3 rounded-xl border border-amber-500/30">
+                        <div class="text-xs text-amber-400">सटीकता (Accuracy)</div>
+                        <div id="finalAccuracy" class="text-xl font-bold text-amber-400">0%</div>
+                    </div>
+                </div>
+
+                <!-- Topic-wise Performance breakdown (Strong / Average / Weak) -->
+                <div class="max-w-3xl mx-auto mb-6 text-left">
+                    <h4 class="text-xs md:text-sm font-bold text-slate-200 uppercase tracking-wider mb-2.5 flex items-center justify-between border-b border-slate-700 pb-2">
+                        <span>🎯 विषयवार विश्लेषण (Topic-Wise Performance)</span>
+                        <span class="text-[11px] font-normal text-slate-400">मजबूत vs औसत क्षेत्र</span>
+                    </h4>
+                    <div id="topicPerformanceGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <!-- Dynamically filled with topic strength badges -->
+                    </div>
+                </div>
+
+                <!-- Result Actions -->
+                <div class="flex flex-col sm:flex-row justify-center gap-3">
+                    <button onclick="showAnalysis()" class="px-6 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-xl text-xs md:text-sm transition shadow-lg active:scale-95">
+                        विस्तृत विश्लेषण (Analysis with Facts) 📊
+                    </button>
+                    <button onclick="resetQuiz()" class="px-6 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-xl text-xs md:text-sm transition shadow-lg active:scale-95">
+                        पुनः अभ्यास करें 🔁
+                    </button>
+                </div>
+            </div>
+
+            <!-- Full Analysis Section (Shown on demand after submit) -->
+            <div id="analysisSection" class="hidden space-y-6">
+                <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-4 md:p-6 shadow-xl flex justify-between items-center sticky top-[76px] z-30 backdrop-blur-md">
+                    <div>
+                        <h3 class="text-base md:text-xl font-bold text-white flex items-center gap-2">
+                            <span>विस्तृत विश्लेषण (Analysis Mode)</span>
+                            <span class="text-xs text-amber-400 font-normal">Ranjeet for Vishwajeet 🤓</span>
+                        </h3>
+                        <p class="text-xs text-slate-400 mt-1 flex items-center gap-3">
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> सही</span>
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> गलत</span>
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-orange-500 inline-block"></span> स्किप (Skipped)</span>
+                        </p>
+                    </div>
+                    <button onclick="backToResultCard()" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white font-semibold rounded-xl text-xs transition">
+                        स्कोरकार्ड देखें 🏆
+                    </button>
+                </div>
+                <div id="analysisList" class="space-y-4">
+                    <!-- Cards populated with individual fact & time taken -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Side: Navigation Palette -->
+        <aside id="navAside" class="bg-slate-800/90 border border-slate-700/80 rounded-2xl p-4 shadow-xl backdrop-blur-md flex flex-col h-[560px] lg:h-[calc(100vh-140px)] sticky top-[80px]">
+            <div class="flex items-center justify-between mb-2">
+                <h3 class="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center gap-1">
+                    <span>प्रश्न ग्रिड (75)</span>
+                </h3>
+                <span class="text-xs font-semibold text-amber-400" id="answeredCount">0 हल किए</span>
+            </div>
+            
+            <!-- Indicators: Answered, Skipped, Not Visited -->
+            <div class="grid grid-cols-3 gap-1 text-[10px] md:text-[11px] text-slate-400 pb-2.5 border-b border-slate-700/70 mb-3 text-center">
+                <span class="flex items-center justify-center gap-1" title="हल किया गया">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block shrink-0"></span> हल
+                </span>
+                <span class="flex items-center justify-center gap-1" title="देखा गया परंतु बिना उत्तर आगे बढ़े">
+                    <span class="w-2.5 h-2.5 rounded-full bg-orange-500 inline-block shrink-0"></span> स्किप
+                </span>
+                <span class="flex items-center justify-center gap-1" title="अभी तक नहीं देखा">
+                    <span class="w-2.5 h-2.5 rounded-full bg-slate-700 inline-block shrink-0"></span> अनदेखे
+                </span>
+            </div>
+
+            <!-- 75 Buttons Matrix -->
+            <div id="numberGrid" class="grid grid-cols-5 gap-1.5 overflow-y-auto custom-scrollbar flex-1 pr-1">
+                <!-- 1 to 75 generated dynamically -->
+            </div>
+
+            <!-- Aside Footer Status -->
+            <div class="mt-3 pt-3 border-t border-slate-700/70 text-center">
+                <div class="text-[11px] text-slate-400">तैयारकर्ता एवं संकलन:</div>
+                <div class="text-xs font-bold text-amber-400">Ranjeet created for Vishwajeet Singh 🤓</div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-4 text-xs text-slate-400 border-t border-slate-800 mt-auto bg-slate-950/70">
+        <p>© UPSSSC PET स्टैटिक जीके संपूर्ण रिवीजन सीरीज़ | <span class="text-amber-400 font-semibold">Ranjeet created for Vishwajeet Singh 🤓</span></p>
+    </footer>
+
+    <!-- Web Audio API Synthesizer (No external dependencies) -->
+    <script>
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playBeep(freq, type, duration) {
+            try {
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.value = freq;
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {}
+        }
+        function soundCorrect() { playBeep(587.33, 'sine', 0.15); setTimeout(() => playBeep(880, 'sine', 0.25), 100); }
+        function soundWrong() { playBeep(200, 'sawtooth', 0.3); }
+        function soundTimeout() { playBeep(160, 'square', 0.5); }
+    </script>
+
+    <script>
+        const questionsData = [
+            // --- TOPIC 1: भारत के पड़ोसी देश और सीमाएं (Neighbouring Countries) ---
+            {
+                category: "पड़ोसी देश व सीमाएं",
+                q: "भारत कुल कितने पड़ोसी देशों के साथ अपनी सीमाएं साझा करता है?",
+                options: ["7 देश (केवल स्थलीय)", "8 देश", "9 देश (7 स्थलीय + 2 जलीय)", "10 देश"],
+                correct: 2,
+                exp: "नोट्स के अनुसार: भारत कुल 9 पड़ोसी देशों के साथ सीमाएं साझा करता है, जिनमें 7 स्थलीय तथा 2 जलीय (श्रीलंका और मालदीव) देश हैं।"
+            },
+            {
+                category: "पड़ोसी देश व सीमाएं",
+                q: "भारत की कुल स्थलीय सीमा की कुल लंबाई कितनी है?",
+                options: ["7,516.6 किमी", "15,106.7 किमी", "14,800.5 किमी", "16,200 किमी"],
+                correct: 1,
+                exp: "भारत की कुल स्थलीय सीमा की लंबाई 15,106.7 किमी है।"
+            },
+            {
+                category: "पड़ोसी देश व सीमाएं",
+                q: "भारत के साथ सबसे लंबी अंतरराष्ट्रीय स्थलीय सीमा साझा करने वाला देश कौन-सा है?",
+                options: ["चीन (3,488 किमी)", "पाकिस्तान (3,323 किमी)", "बांग्लादेश (4,096.7 किमी)", "नेपाल (1,751 किमी)"],
+                correct: 2,
+                exp: "बांग्लादेश भारत के साथ सबसे लंबी स्थलीय सीमा (4,096.7 किमी) साझा करता है।"
+            },
+            {
+                category: "पड़ोसी देश व सीमाएं",
+                q: "भारत और बांग्लादेश के बीच सीमा रेखा / गलियारे को किस नाम से जाना जाता है?",
+                options: ["डूरंड रेखा", "मैकमोहन रेखा", "रेडक्लिफ रेखा (तीन बीघा कॉरिडोर)", "नियंत्रण रेखा (LOC)"],
+                correct: 2,
+                exp: "भारत-बांग्लादेश सीमा को रेडक्लिफ रेखा (तीन बीघा कॉरिडोर) के रूप में जाना जाता है।"
+            },
+            {
+                category: "पड़ोसी देश व सीमाएं",
+                q: "बांग्लादेश की सीमा भारत के कुल कितने राज्यों से स्पर्श करती है?",
+                options: ["4 राज्य", "5 राज्य (पश्चिम बंगाल, असम, मेघालय, त्रिपुरा, मिजोरम)", "6 राज्य", "3 राज्य"],
+                correct: 1,
+                exp: "बांग्लादेश से 5 भारतीय राज्य लगते हैं: पश्चिम बंगाल, असम, मेघालय, त्रिपुरा तथा मिजोरम।"
+            },
+            {
+                category: "पड़ोसी देश व सीमाएं",
+                q: "भारत-बांग्लादेश सीमा की सुरक्षा का जिम्मा किस अर्धसैनिक बल के पास है?",
+                options: ["CRPF", "ITBP", "BSF (सीमा सुरक्षा बल)", "असम राइफल्स"],
+                correct: 2,
+                exp: "भारत-बांग्लादेश तथा भारत-पाकिस्तान सीमा की सुरक्षा का दायित्व सीमा सुरक्षा बल (BSF) के पास है।"
+            },
+            {
+                category: "पड़ोसी देश व सीमाएं",
+                q: "भारत और चीन के बीच की सीमा रेखा 'मैकमोहन रेखा' किस वर्ष निर्धारित की गई थी?",
+                options: ["1896 में", "1914 में (शिमला समझौता)", "1947 में", "1954 में"],
+                correct: 1,
+                exp: "मैकमोहन रेखा वर्ष 1914 में शिमला समझौते के तहत निर्धारित की गई थी।"
+            },
+            {
+                category: "पड़ोसी देश व सीमाएं",
+                q: "भारत-चीन सीमा की कुल लंबाई कितनी है?",
+                options: ["4,096.7 किमी", "3,488 किमी", "3,323 किमी", "1,751 किमी"],
+                correct: 1,
+                exp: "भारत और चीन के बीच सीमा की कुल लंबाई 3,488 किमी है।"
+            },
+            {
+                category: "पड़ोसी देश व सीमाएं",
+                q: "चीन की सीमा से भारत के कितने राज्य एवं केंद्र शासित प्रदेश जुड़े हैं?",
+                options: ["1 UT (लद्दाख) + 4 राज्य (HP, उत्तराखंड, सिक्किम, अरुणाचल)", "5 पूर्ण राज्य", "2 UT + 3 राज्य", "4 राज्य"],
+                correct: 0,
+                exp: "चीन सीमा से 1 UT (लद्दाख) तथा 4 राज्य (हिमाचल प्रदेश, उत्तराखंड, सिक्किम, अरुणाचल प्रदेश) संबद्ध हैं।"
+            },
+            {
+                category: "पड़ोसी देश व सीमाएं",
+                q: "भारत-चीन सीमा (LAC) की सुरक्षा मुख्य रूप से किस बल द्वारा की जाती है?",
+                options: ["BSF", "ITBP (भारत-तिब्बत सीमा पुलिस)", "SSB", "असम राइफल्स"],
+                correct: 1,
+                exp: "भारत-चीन सीमा की सुरक्षा भारत-तिब्बत सीमा पुलिस (ITBP) द्वारा की जाती है।"
+            },
+            {
+                category: "पड़ोसी देश व सीमाएं",
+                q: "भारत-पाकिस्तान सीमा की कुल लंबाई कितनी है तथा इस पर कौन-से राज्य/UT स्थित हैं?",
+                options: ["3,323 किमी (3 राज्य: गुजरात, राजस्थान, पंजाब + 2 UT: J&K, लद्दाख)", "3,488 किमी (4 राज्य)", "1,751 किमी (5 राज्य)", "4,096.7 किमी (3 राज्य)"],
+                correct: 0,
+                exp: "भारत-पाक सीमा की लंबाई 3,323 किमी है और इससे 3 राज्य (गुजरात, राजस्थान, पंजाब) तथा 2 UT (जम्मू-कश्मीर और लद्दाख) संबद्ध हैं।"
+            },
+            {
+                category: "पड़ोसी देश व सीमाएं",
+                q: "भारत और नेपाल के मध्य अंतरराष्ट्रीय सीमा का निर्धारण किस ऐतिहासिक संधि (1816) द्वारा हुआ था?",
+                options: ["लाहौर संधि", "सुगौली संधि (1816)", "शिमला संधि", "काठमांडू समझौता"],
+                correct: 1,
+                exp: "भारत-नेपाल सीमा 1816 की ऐतिहासिक 'सुगौली संधि' (Treaty of Sugauli) द्वारा तय हुई थी।"
+            },
+            {
+                category: "पड़ोसी देश व सीमाएं",
+                q: "भारत-नेपाल सीमा की कुल लंबाई कितनी है और इससे कितने भारतीय राज्य लगते हैं?",
+                options: ["1,751 किमी (5 राज्य: उत्तराखंड, UP, बिहार, पश्चिम बंगाल, सिक्किम)", "1,643 किमी (4 राज्य)", "699 किमी (4 राज्य)", "3,323 किमी (5 राज्य)"],
+                correct: 0,
+                exp: "भारत-नेपाल सीमा की लंबाई 1,751 किमी है तथा इससे 5 राज्य (उत्तराखंड, UP, बिहार, पश्चिम बंगाल और सिक्किम) लगते हैं।"
+            },
+            {
+                category: "पड़ोसी देश व सीमाएं",
+                q: "भारत-नेपाल तथा भारत-भूटान सीमा की सुरक्षा किस अर्धसैनिक बल द्वारा की जाती है?",
+                options: ["BSF", "ITBP", "SSB (सशस्त्र सीमा बल)", "असम राइफल्स"],
+                correct: 2,
+                exp: "भारत-नेपाल एवं भारत-भूटान सीमा की सुरक्षा 'सशस्त्र सीमा बल' (SSB) द्वारा की जाती है।"
+            },
+            {
+                category: "पड़ोसी देश व सीमाएं",
+                q: "भारत और म्यांमार के बीच प्राकृतिक सीमा का निर्माण कौन-सी पर्वत श्रेणी करती है?",
+                options: ["हिंदुकुश पर्वत", "अराकान योमा पर्वत श्रेणी", "काराकोरम श्रेणी", "पीर पंजाल श्रेणी"],
+                correct: 1,
+                exp: "भारत और म्यांमार के मध्य प्राकृतिक सीमा अराकान योमा (Arakan Yoma) पर्वत श्रेणी बनाती है।"
+            },
+            {
+                category: "पड़ोसी देश व सीमाएं",
+                q: "भारत-म्यांमार सीमा की कुल लंबाई 1,643 किमी है, इसकी सुरक्षा किस बल द्वारा की जाती है?",
+                options: ["असम राइफल्स", "BSF", "ITBP", "CISF"],
+                correct: 0,
+                exp: "भारत-म्यांमार सीमा की सुरक्षा भारत के सबसे पुराने अर्धसैनिक बल 'असम राइफल्स' द्वारा की जाती है।"
+            },
+            {
+                category: "पड़ोसी देश व सीमाएं",
+                q: "म्यांमार की सीमा भारत के किन 4 पूर्वोत्तर राज्यों को स्पर्श करती है?",
+                options: ["अरुणाचल प्रदेश, नागालैंड, मणिपुर, मिजोरम", "असम, मेघालय, त्रिपुरा, मिजोरम", "सिक्किम, असम, नागालैंड, मणिपुर", "अरुणाचल, असम, मेघालय, त्रिपुरा"],
+                correct: 0,
+                exp: "म्यांमार सीमा से 4 राज्य लगते हैं: अरुणाचल प्रदेश, नागालैंड, मणिपुर तथा मिजोरम।"
+            },
+            {
+                category: "पड़ोसी देश व सीमाएं",
+                q: "भारत-भूटान सीमा की लंबाई कितनी है तथा यह किन दो देशों के बीच 1949 की शांति संधि द्वारा संचालित है?",
+                options: ["699 किमी (सिक्किम, पश्चिम बंगाल, असम, अरुणाचल - 4 राज्य)", "1,060 किमी", "550 किमी", "1,751 किमी"],
+                correct: 0,
+                exp: "भारत-भूटान सीमा की लंबाई 699 किमी है (4 राज्य: सिक्किम, प. बंगाल, असम, अरुणाचल)। यह 1949 की शांति संधि पर आधारित है।"
+            },
+            {
+                category: "पड़ोसी देश व सीमाएं",
+                q: "भारत के साथ सबसे छोटी स्थलीय सीमा (106 किमी) किस देश की लगती है?",
+                options: ["भूटान", "म्यांमार", "अफगानिस्तान (लद्दाख - PoK क्षेत्र)", "नेपाल"],
+                correct: 2,
+                exp: "भारत के साथ सबसे छोटी स्थलीय सीमा अफगानिस्तान की है (मात्र 106 किमी, डूरंड रेखा 1896, लद्दाख PoK क्षेत्र)।"
+            },
+            {
+                category: "पड़ोसी देश व सीमाएं",
+                q: "भारत और अफगानिस्तान के मध्य डूरंड रेखा का निर्धारण किस वर्ष किया गया था?",
+                options: ["1896 में", "1914 में", "1947 में", "1816 में"],
+                correct: 0,
+                exp: "डूरंड रेखा का निर्धारण 1896 में सर मोर्टिमर डूरंड द्वारा किया गया था।"
+            },
+            {
+                category: "पड़ोसी देश व सीमाएं",
+                q: "श्रीलंका भारत से किस जलडमरूमध्य एवं खाड़ी द्वारा अलग होता है?",
+                options: ["मलक्का जलडमरूमध्य", "पाक जलडमरूमध्य (Palk Strait) एवं मन्नार की खाड़ी", "सुंडा जलडमरूमध्य", "बेरिंग जलडमरूमध्य"],
+                correct: 1,
+                exp: "श्रीलंका भारत से पाक जलडमरूमध्य (Palk Strait) एवं मन्नार की खाड़ी द्वारा पृथक होता है।"
+            },
+            {
+                category: "पड़ोसी देश व सीमाएं",
+                q: "मालदीव भारत के किस द्वीप से 8° चैनल द्वारा अलग होता है?",
+                options: ["कवरत्ती", "अंडमान द्वीप", "मिनिकॉय द्वीप", "कार निकोबार"],
+                correct: 2,
+                exp: "मालदीव भारत के मिनिकॉय द्वीप से 8° चैनल द्वारा अलग होता है।"
+            },
+
+            // --- STREAMING_CHUNK:Structuring channel and strait MCQs ---
+            // --- TOPIC 2: प्रमुख जलडमरूमध्य एवं चैनल (Important Channels) ---
+            {
+                category: "चैनल व जलडमरूमध्य",
+                q: "8° चैनल (8 Degree Channel) किन दो भौगोलिक क्षेत्रों के मध्य स्थित है?",
+                options: ["मालदीव एवं मिनिकॉय (भारत)", "मिनिकॉय एवं लक्षद्वीप (कवरत्ती)", "अंडमान एवं निकोबार", "दक्षिण अंडमान एवं लघु अंडमान"],
+                correct: 0,
+                exp: "8° चैनल मालदीव और मिनिकॉय (भारत) के बीच स्थित है।"
+            },
+            {
+                category: "चैनल व जलडमरूमध्य",
+                q: "9° चैनल (9 Degree Channel) किनके मध्य अवस्थित है?",
+                options: ["मालदीव एवं मिनिकॉय", "मिनिकॉय एवं लक्षद्वीप (कवरत्ती)", "लघु अंडमान एवं कार निकोबार", "ग्रेट निकोबार एवं सुमात्रा"],
+                correct: 1,
+                exp: "9° चैनल मिनिकॉय और मुख्य लक्षद्वीप (कवरत्ती) के मध्य स्थित है।"
+            },
+            {
+                category: "चैनल व जलडमरूमध्य",
+                q: "10° चैनल (10 Degree Channel) किसे आपस में पृथक करता है?",
+                options: ["मालदीव और मिनिकॉय को", "मिनिकॉय और लक्षद्वीप को", "अंडमान (लघु अंडमान) एवं निकोबार (कार निकोबार) को", "भारत और श्रीलंका को"],
+                correct: 2,
+                exp: "10° चैनल लघु अंडमान (Little Andaman) को कार निकोबार (Car Nicobar) से अलग करता है।"
+            },
+            {
+                category: "चैनल व जलडमरूमध्य",
+                q: "'डंकन पास' (Duncan Passage) किन दो द्वीपों के मध्य स्थित है?",
+                options: ["उत्तर अंडमान एवं मध्य अंडमान", "दक्षिण अंडमान एवं लघु अंडमान", "ग्रेट निकोबार एवं सुमात्रा", "कवरत्ती एवं मिनिकॉय"],
+                correct: 1,
+                exp: "डंकन पास (Duncan Passage) दक्षिण अंडमान और लघु अंडमान के मध्य स्थित है।"
+            },
+            {
+                category: "चैनल व जलडमरूमध्य",
+                q: "'ग्रेट चैनल' (Great Channel) किनके मध्य स्थित है?",
+                options: ["ग्रेट निकोबार (इंदिरा पॉइंट) एवं सुमात्रा (इंडोनेशिया)", "लघु अंडमान एवं निकोबार", "मालदीव एवं मिनिकॉय", "लक्षद्वीप एवं केरल"],
+                correct: 0,
+                exp: "ग्रेट चैनल भारत के ग्रेट निकोबार (इंदिरा पॉइंट) तथा इंडोनेशिया के सुमात्रा द्वीप के मध्य स्थित है।"
+            },
+
+            // --- STREAMING_CHUNK:Adding countries, capitals, and currencies questions ---
+            // --- TOPIC 3: देश, राजधानी एवं मुद्रा (Capitals & Currencies) ---
+            {
+                category: "राजधानी व मुद्रा",
+                q: "बांग्लादेश की राजधानी और आधिकारिक मुद्रा क्रमशः क्या हैं?",
+                options: ["काठमांडू - रुपया", "ढाका - टका", "थिम्फू - न्गुलट्रम", "नेपिडॉ - क्यात"],
+                correct: 1,
+                exp: "बांग्लादेश की राजधानी ढाका है तथा मुद्रा टका है।"
+            },
+            {
+                category: "राजधानी व मुद्रा",
+                q: "भूटान की आधिकारिक मुद्रा कौन-सी है?",
+                options: ["टका", "क्यात", "न्गुलट्रम (Ngultrum)", "युआन"],
+                correct: 2,
+                exp: "भूटान की राजधानी थिम्फू है और इसकी मुद्रा न्गुलट्रम (Ngultrum) है।"
+            },
+            {
+                category: "राजधानी व मुद्रा",
+                q: "म्यांमार की राजधानी एवं मुद्रा का सही युग्म कौन-सा है?",
+                options: ["यांगून - डॉलर", "नेपिडॉ - क्यात (Kyat)", "बैंकॉक - बाहत", "थिम्फू - टका"],
+                correct: 1,
+                exp: "म्यांमार की राजधानी नेपिडॉ (Naypyidaw) है और मुद्रा क्यात (Kyat) है।"
+            },
+            {
+                category: "राजधानी व मुद्रा",
+                q: "चीन की राजधानी 'बीजिंग' है, इसकी आधिकारिक मुद्रा क्या कहलाती है?",
+                options: ["येन", "रेनमिनबी / युआन (Renminbi / Yuan)", "रिंगिट", "वॉन"],
+                correct: 1,
+                exp: "चीन की मुद्रा रेनमिनबी (Renminbi) या युआन (Yuan) है।"
+            },
+            {
+                category: "राजधानी व मुद्रा",
+                q: "जापान की राजधानी टोक्यो है, जापान की आधिकारिक मुद्रा क्या है?",
+                options: ["युआन", "येन (Yen)", "रुपया", "डॉलर"],
+                correct: 1,
+                exp: "जापान की मुद्रा 'येन' (Yen) है।"
+            },
+            {
+                category: "राजधानी व मुद्रा",
+                q: "अफगानिस्तान की राजधानी काबुल है, इसकी मुद्रा क्या है?",
+                options: ["दिनार", "दिरहम", "अफगानी (Afghani)", "रियाल"],
+                correct: 2,
+                exp: "अफगानिस्तान की मुद्रा 'अफगानी' (Afghani) है।"
+            },
+            {
+                category: "राजधानी व मुद्रा",
+                q: "इज़राइल की राजधानी येरुशलम है, इसकी राष्ट्रीय मुद्रा क्या है?",
+                options: ["न्यू शेकेल (New Shekel)", "यूरो", "रियाल", "पाउंड"],
+                correct: 0,
+                exp: "इज़राइल की आधिकारिक मुद्रा 'न्यू शेकेल' (New Shekel) है।"
+            },
+            {
+                category: "राजधानी व मुद्रा",
+                q: "रूस की राजधानी मॉस्को है, रूस की मुद्रा क्या है?",
+                options: ["यूरो", "रूबल (Ruble)", "दिनार", "क्राउन"],
+                correct: 1,
+                exp: "रूस की मुद्रा रूबल (Ruble) है।"
+            },
+            {
+                category: "राजधानी व मुद्रा",
+                q: "फ्रांस और जर्मनी की राजधानियां क्रमशः पेरिस और बर्लिन हैं, इन दोनों देशों की मुद्रा क्या है?",
+                options: ["पाउंड स्टर्लिंग", "यूरो (Euro)", "फ्रैंक", "मार्क"],
+                correct: 1,
+                exp: "फ्रांस और जर्मनी दोनों यूरोज़ोन के सदस्य हैं और इनकी मुद्रा 'यूरो' (Euro) है।"
+            },
+            {
+                category: "राजधानी व मुद्रा",
+                q: "यूनाइटेड किंगडम (UK) की राजधानी लंदन है, इसकी राष्ट्रीय मुद्रा क्या है?",
+                options: ["यूरो", "पाउंड स्टर्लिंग (Pound Sterling)", "डॉलर", "फ्रैंक"],
+                correct: 1,
+                exp: "UK की आधिकारिक मुद्रा 'पाउंड स्टर्लिंग' (Pound Sterling) है।"
+            },
+            {
+                category: "राजधानी व मुद्रा",
+                q: "संयुक्त राज्य अमेरिका (USA) की राजधानी वाशिंगटन DC है, इसकी मुद्रा क्या है?",
+                options: ["US डॉलर (USD)", "पाउंड", "यूरो", "येन"],
+                correct: 0,
+                exp: "USA की मुद्रा 'US डॉलर' है।"
+            },
+            {
+                category: "राजधानी व मुद्रा",
+                q: "कनाडा की राजधानी क्या है तथा इसकी मुद्रा क्या है?",
+                options: ["टोरंटो - यूरो", "ओटावा - कनाडाई डॉलर (Canadian Dollar)", "मॉन्ट्रियल - पाउंड", "वैंकूवर - डॉलर"],
+                correct: 1,
+                exp: "कनाडा की राजधानी ओटावा (Ottawa) है और मुद्रा कनाडाई डॉलर है।"
+            },
+            {
+                category: "राजधानी व मुद्रा",
+                q: "ब्राजील की राजधानी ब्रासीलिया है, इसकी आधिकारिक मुद्रा क्या है?",
+                options: ["पेसो", "रियाल (Real)", "बोलिवर", "क्रूज़ेरो"],
+                correct: 1,
+                exp: "ब्राजील की आधिकारिक मुद्रा 'रियाल' (Real) है।"
+            },
+            {
+                category: "राजधानी व मुद्रा",
+                q: "ऑस्ट्रेलिया की राजधानी कौन-सी है तथा इसकी मुद्रा क्या है?",
+                options: ["सिडनी - पाउंड", "कैनबरा - ऑस्ट्रेलियन डॉलर (AUD)", "मेलबर्न - यूरो", "पर्थ - डॉलर"],
+                correct: 1,
+                exp: "ऑस्ट्रेलिया की राजधानी कैनबरा (Canberra) है और मुद्रा ऑस्ट्रेलियन डॉलर है।"
+            },
+
+            // --- STREAMING_CHUNK:Formulating parliament and state legislature questions ---
+            // --- TOPIC 4: भारतीय संसद व राज्य विधानमंडल (Indian Polity Quick Revision) ---
+            {
+                category: "संसद व विधानमंडल",
+                q: "भारतीय संविधान के अनुच्छेद 79 के अनुसार 'संसद' का गठन किन अंगों से मिलकर होता है?",
+                options: ["केवल लोकसभा और राज्यसभा", "राष्ट्रपति + राज्यसभा (Art 80) + लोकसभा (Art 81)", "प्रधानमंत्री, राष्ट्रपति और लोकसभा", "सर्वोच्च न्यायालय और दोनों सदन"],
+                correct: 1,
+                exp: "अनुच्छेद 79 के अनुसार संसद के तीन अंग हैं: राष्ट्रपति, राज्यसभा (अनुच्छेद 80) और लोकसभा (अनुच्छेद 81)।"
+            },
+            {
+                category: "संसद व विधानमंडल",
+                q: "संसद के उच्च सदन 'राज्यसभा' का उल्लेख संविधान के किस अनुच्छेद में है?",
+                options: ["अनुच्छेद 79", "अनुच्छेद 80", "अनुच्छेद 81", "अनुच्छेद 82"],
+                correct: 1,
+                exp: "अनुच्छेद 80 में राज्यसभा की संरचना का उल्लेख है।"
+            },
+            {
+                category: "संसद व विधानमंडल",
+                q: "राज्यसभा में अधिकतम सदस्यों की संख्या कितनी निर्धारित है?",
+                options: ["245 सदस्य", "250 सदस्य (238 निर्वाचित + 12 मनोनीत)", "543 सदस्य", "552 सदस्य"],
+                correct: 1,
+                exp: "राज्यसभा में अधिकतम 250 सदस्य हो सकते हैं (238 राज्यों व UTs से निर्वाचित तथा 12 राष्ट्रपति द्वारा मनोनीत)।"
+            },
+            {
+                category: "संसद व विधानमंडल",
+                q: "राष्ट्रपति द्वारा राज्यसभा में कितने सदस्यों को मनोनीत किया जाता है?",
+                options: ["2 सदस्य", "10 सदस्य", "12 सदस्य (साहित्य, विज्ञान, कला व समाज सेवा)", "14 सदस्य"],
+                correct: 2,
+                exp: "राष्ट्रपति साहित्य, विज्ञान, कला और समाज सेवा के क्षेत्र से 12 सदस्यों को मनोनीत करते हैं।"
+            },
+            {
+                category: "संसद व विधानमंडल",
+                q: "राज्यसभा की सदस्यता के लिए न्यूनतम निर्धारित आयु कितनी है?",
+                options: ["21 वर्ष", "25 वर्ष", "30 वर्ष", "35 वर्ष"],
+                correct: 2,
+                exp: "राज्यसभा सदस्य बनने हेतु न्यूनतम आयु 30 वर्ष तथा लोकसभा हेतु 25 वर्ष है।"
+            },
+            {
+                category: "संसद व विधानमंडल",
+                q: "राज्यसभा के सदस्यों का कार्यकाल कितना होता है और इसके सेवानिवृत्ति का क्या नियम है?",
+                options: ["5 वर्ष (सभी एक साथ भंग)", "6 वर्ष (1/3 सदस्य हर 2 वर्ष में सेवानिवृत्त)", "6 वर्ष (आधे सदस्य प्रति वर्ष सेवानिवृत्त)", "अनिश्चित"],
+                correct: 1,
+                exp: "राज्यसभा एक स्थायी सदन है जो कभी भंग नहीं होता। इसके सदस्यों का कार्यकाल 6 वर्ष होता है तथा 1/3 सदस्य प्रत्येक 2 वर्ष बाद सेवानिवृत्त हो जाते हैं।"
+            },
+            {
+                category: "संसद व विधानमंडल",
+                q: "लोकसभा (संसद का निम्न सदन) का उल्लेख संविधान के किस अनुच्छेद में है?",
+                options: ["अनुच्छेद 79", "अनुच्छेद 80", "अनुच्छेद 81", "अनुच्छेद 84"],
+                correct: 2,
+                exp: "अनुच्छेद 81 में लोकसभा की संरचना का उल्लेख किया गया है।"
+            },
+            {
+                category: "संसद व विधानमंडल",
+                q: "वर्तमान में लोकसभा में कुल कितने निर्वाचित सदस्य हैं?",
+                options: ["525 सदस्य", "543 सदस्य", "545 सदस्य", "550 सदस्य"],
+                correct: 1,
+                exp: "वर्तमान में लोकसभा की सदस्य संख्या 543 है (104वें संविधान संशोधन से 2 एंग्लो-इंडियन मनोनयन समाप्त कर दिया गया)।"
+            },
+            {
+                category: "संसद व विधानमंडल",
+                q: "लोकसभा का सदस्य बनने के लिए न्यूनतम आयु सीमा तथा सामान्य कार्यकाल क्रमशः कितना है?",
+                options: ["25 वर्ष और 5 वर्ष (भंग योग्य)", "30 वर्ष और 6 वर्ष", "21 वर्ष और 5 वर्ष", "35 वर्ष और 5 वर्ष"],
+                correct: 0,
+                exp: "लोकसभा हेतु न्यूनतम आयु 25 वर्ष है तथा सामान्य कार्यकाल 5 वर्ष होता है (यह राष्ट्रपति द्वारा समय पूर्व भी भंग की जा सकती है)।"
+            },
+            {
+                category: "संसद व विधानमंडल",
+                q: "भारत के कुल कितने राज्यों में द्विसदनीय विधानमंडल (विधान परिषद) कार्यरत है?",
+                options: ["4 राज्यों में", "5 राज्यों में", "6 राज्यों में (UP, बिहार, महाराष्ट्र, कर्नाटक, आंध्र प्रदेश, तेलंगाना)", "8 राज्यों में"],
+                correct: 2,
+                exp: "वर्तमान में केवल 6 राज्यों में विधान परिषद है: उत्तर प्रदेश, बिहार, महाराष्ट्र, कर्नाटक, आंध्र प्रदेश तथा तेलंगाना।"
+            },
+
+            // --- STREAMING_CHUNK:Compiling important national and international days ---
+            // --- TOPIC 5: महत्वपूर्ण राष्ट्रीय व अंतर्राष्ट्रीय दिवस (Important Days) ---
+            {
+                category: "महत्वपूर्ण दिवस",
+                q: "प्रतिवर्ष 'प्रवासी भारतीय दिवस' किस तिथि को मनाया जाता है?",
+                options: ["9 जनवरी", "12 जनवरी", "25 जनवरी", "26 जनवरी"],
+                correct: 0,
+                exp: "9 जनवरी 1915 को महात्मा गांधी दक्षिण अफ्रीका से भारत लौटे थे, अतः 9 जनवरी को प्रवासी भारतीय दिवस मनाया जाता है।"
+            },
+            {
+                category: "महत्वपूर्ण दिवस",
+                q: "स्वामी विवेकानंद की जयंती के उपलक्ष्य में 'राष्ट्रीय युवा दिवस' किस तिथि को मनाया जाता है?",
+                options: ["9 जनवरी", "12 जनवरी", "15 जनवरी", "24 जनवरी"],
+                correct: 1,
+                exp: "12 जनवरी को स्वामी विवेकानंद की जयंती पर प्रतिवर्ष 'राष्ट्रीय युवा दिवस' मनाया जाता है।"
+            },
+            {
+                category: "महत्वपूर्ण दिवस",
+                q: "'राष्ट्रीय मतदाता दिवस' तथा 'राष्ट्रीय पर्यटन दिवस' किस तिथि को मनाए जाते हैं?",
+                options: ["24 जनवरी", "25 जनवरी", "26 जनवरी", "30 जनवरी"],
+                correct: 1,
+                exp: "25 जनवरी को भारत निर्वाचन आयोग (ECI) की स्थापना के उपलक्ष्य में राष्ट्रीय मतदाता दिवस एवं राष्ट्रीय पर्यटन दिवस मनाया जाता है।"
+            },
+            {
+                category: "महत्वपूर्ण दिवस",
+                q: "रामसर सम्मेलन की स्मृति में 'विश्व आर्द्रभूमि दिवस' (World Wetlands Day) कब मनाया जाता है?",
+                options: ["2 फरवरी", "28 फरवरी", "8 मार्च", "22 मार्च"],
+                correct: 0,
+                exp: "2 फरवरी 1971 को ईरान के रामसर शहर में आर्द्रभूमि संरक्षण सम्मेलन हुआ था, इसलिए प्रतिवर्ष 2 फरवरी को विश्व आर्द्रभूमि दिवस मनाया जाता है।"
+            },
+            {
+                category: "महत्वपूर्ण दिवस",
+                q: "सर सी.वी. रमन द्वारा 'रमन प्रभाव' (Raman Effect) की खोज की स्मृति में 'राष्ट्रीय विज्ञान दिवस' कब मनाया जाता है?",
+                options: ["2 फरवरी", "28 फरवरी", "15 मार्च", "7 अप्रैल"],
+                correct: 1,
+                exp: "28 फरवरी को राष्ट्रीय विज्ञान दिवस मनाया जाता है (सर सी.वी. रमन ने 28 फरवरी 1928 को रमन प्रभाव की खोज की थी)।"
+            },
+            {
+                category: "महत्वपूर्ण दिवस",
+                q: "'अंतर्राष्ट्रीय महिला दिवस' (International Women's Day) प्रतिवर्ष किस तिथि को आयोजित होता है?",
+                options: ["8 मार्च", "22 मार्च", "7 अप्रैल", "22 अप्रैल"],
+                correct: 0,
+                exp: "प्रतिवर्ष 8 मार्च को अंतर्राष्ट्रीय महिला दिवस मनाया जाता है।"
+            },
+            {
+                category: "महत्वपूर्ण दिवस",
+                q: "'विश्व जल दिवस' (World Water Day) किस तिथि को मनाया जाता है?",
+                options: ["8 मार्च", "22 मार्च", "22 अप्रैल", "22 मई"],
+                correct: 1,
+                exp: "22 मार्च को विश्व जल दिवस मनाया जाता है।"
+            },
+            {
+                category: "महत्वपूर्ण दिवस",
+                q: "विश्व स्वास्थ्य संगठन (WHO) की स्थापना दिवस के उपलक्ष्य में 'विश्व स्वास्थ्य दिवस' कब मनाया जाता है?",
+                options: ["7 अप्रैल (1948 WHO स्थापना)", "22 अप्रैल", "24 अप्रैल", "5 जून"],
+                correct: 0,
+                exp: "7 अप्रैल 1948 को WHO की स्थापना हुई थी, अतः प्रतिवर्ष 7 अप्रैल को विश्व स्वास्थ्य दिवस मनाया जाता है।"
+            },
+            {
+                category: "महत्वपूर्ण दिवस",
+                q: "'विश्व पृथ्वी दिवस' (Earth Day) प्रतिवर्ष किस तिथि को मनाया जाता है?",
+                options: ["22 मार्च", "7 अप्रैल", "22 अप्रैल", "5 जून"],
+                correct: 2,
+                exp: "22 अप्रैल को विश्व पृथ्वी दिवस (Earth Day) मनाया जाता है।"
+            },
+            {
+                category: "महत्वपूर्ण दिवस",
+                q: "73वें संविधान संशोधन के 24 अप्रैल 1993 को लागू होने की स्मृति में 'राष्ट्रीय पंचायती राज दिवस' कब मनाते हैं?",
+                options: ["22 अप्रैल", "24 अप्रैल", "22 मई", "5 जून"],
+                correct: 1,
+                exp: "24 अप्रैल को राष्ट्रीय पंचायती राज दिवस मनाया जाता है।"
+            },
+            {
+                category: "महत्वपूर्ण दिवस",
+                q: "'अंतर्राष्ट्रीय जैव विविधता दिवस' (International Biodiversity Day) कब मनाया जाता है?",
+                options: ["22 मार्च", "22 अप्रैल", "22 मई", "5 जून"],
+                correct: 2,
+                exp: "22 मई को अंतर्राष्ट्रीय जैव विविधता दिवस मनाया जाता है (22 मार्च: जल, 22 अप्रैल: पृथ्वी, 22 मई: जैव विविधता)।"
+            },
+            {
+                category: "महत्वपूर्ण दिवस",
+                q: "संयुक्त राष्ट्र पर्यावरण कार्यक्रम (UNEP) के तहत 'विश्व पर्यावरण दिवस' कब मनाया जाता है?",
+                options: ["22 मई", "5 जून", "16 सितंबर", "24 अक्टूबर"],
+                correct: 1,
+                exp: "5 जून 1972 को स्टॉकहोम सम्मेलन में UNEP की नींव पड़ी थी, अतः 5 जून को विश्व पर्यावरण दिवस मनाया जाता है।"
+            },
+            {
+                category: "महत्वपूर्ण दिवस",
+                q: "मॉन्ट्रियल प्रोटोकॉल (1987) की स्मृति में 'विश्व ओजोन दिवस' कब मनाया जाता है?",
+                options: ["5 जून", "16 सितंबर", "24 अक्टूबर", "1 दिसंबर"],
+                correct: 1,
+                exp: "16 सितंबर को विश्व ओजोन दिवस मनाया जाता है।"
+            },
+            {
+                category: "महत्वपूर्ण दिवस",
+                q: "संयुक्त राष्ट्र की स्थापना 24 अक्टूबर 1945 को हुई थी, 'संयुक्त राष्ट्र दिवस' (UN Day) किस दिन मनाया जाता है?",
+                options: ["16 सितंबर", "24 अक्टूबर", "10 दिसंबर", "26 जनवरी"],
+                correct: 1,
+                exp: "24 अक्टूबर को प्रतिवर्ष संयुक्त राष्ट्र दिवस (UN Day) मनाया जाता है।"
+            },
+
+            // --- STREAMING_CHUNK:Adding classical dances and classical languages questions ---
+            // --- TOPIC 6: शास्त्रीय नृत्य एवं भाषाएं (Classical Dances & Languages) ---
+            {
+                category: "कला एवं संस्कृति",
+                q: "संगीत नाटक अकादमी के अनुसार भारत में कुल कितने आधिकारिक शास्त्रीय नृत्य (Classical Dances) हैं?",
+                options: ["6", "7", "8 शास्त्रीय नृत्य", "11"],
+                correct: 2,
+                exp: "संगीत नाटक अकादमी के अनुसार भारत में कुल 8 शास्त्रीय नृत्य हैं।"
+            },
+            {
+                category: "कला एवं संस्कृति",
+                q: "'भरतनाट्यम' किस राज्य का प्रमुख शास्त्रीय नृत्य है तथा इसकी प्रसिद्ध नृत्यांगनाएं कौन हैं?",
+                options: ["तमिलनाडु (रुक्मिणी देवी अरुंडेल, यामिनी कृष्णमूर्ति)", "केरल", "आंध्र प्रदेश", "ओडिशा"],
+                correct: 0,
+                exp: "भरतनाट्यम तमिलनाडु का प्राचीन शास्त्रीय नृत्य है; रुक्मिणी देवी अरुंडेल व यामिनी कृष्णमूर्ति इसकी प्रमुख कलाकार हैं।"
+            },
+            {
+                category: "कला एवं संस्कृति",
+                q: "उत्तर प्रदेश का एकमात्र प्रमुख शास्त्रीय नृत्य कौन-सा है, जिसके प्रसिद्ध प्रतिपादक पं. बिरजू महाराज व लच्छू महाराज रहे हैं?",
+                options: ["कथकली", "कथक", "कुचिपुड़ी", "सत्रिया"],
+                correct: 1,
+                exp: "कथक उत्तर प्रदेश का शास्त्रीय नृत्य है; पंडित बिरजू महाराज और लच्छू महाराज लखनऊ घराने के शीर्ष कथक कलाकार थे।"
+            },
+            {
+                category: "कला एवं संस्कृति",
+                q: "केरल का वह शास्त्रीय नृत्य कौन-सा है जिसमें कलाकार विशिष्ट मुखौटा (Mask) और भारी मेकअप धारण करते हैं?",
+                options: ["मोहिनीअट्टम", "कथकली (मुखौटा नृत्य)", "कुचिपुड़ी", "भरतनाट्यम"],
+                correct: 1,
+                exp: "कथकली केरल का शास्त्रीय नृत्य-नाट्य है जो अपने विशिष्ट मुखौटों और आंखों के अभिनय हेतु प्रसिद्ध है।"
+            },
+            {
+                category: "कला एवं संस्कृति",
+                q: "'मोहिनीअट्टम' मूल रूप से किस राज्य का प्रसिद्ध एकल शास्त्रीय नृत्य है?",
+                options: ["केरल", "तमिलनाडु", "कर्नाटक", "आंध्र प्रदेश"],
+                correct: 0,
+                exp: "मोहिनीअट्टम केरल का लास्य भाव प्रधान शास्त्रीय नृत्य है (भगवान विष्णु के मोहिनी रूप से प्रेरित)।"
+            },
+            {
+                category: "कला एवं संस्कृति",
+                q: "'कुचिपुड़ी' शास्त्रीय नृत्य का संबंध किस भारतीय राज्य से है?",
+                options: ["ओडिशा", "आंध्र प्रदेश (कुचेलापुरम गांव)", "तमिलनाडु", "केरल"],
+                correct: 1,
+                exp: "कुचिपुड़ी आंध्र प्रदेश के कुचेलापुरम गांव से उपजा शास्त्रीय नृत्य है।"
+            },
+            {
+                category: "कला एवं संस्कृति",
+                q: "'ओडिसी' शास्त्रीय नृत्य किस राज्य से संबंधित है तथा इसके पुनरुद्धारक के रूप में किन्हें जाना जाता है?",
+                options: ["ओडिशा (केलूचरण महापात्र)", "असम (शंकरदेव)", "मणिपुर (झावेरी बहनें)", "केरल"],
+                correct: 0,
+                exp: "ओडिसी ओडिशा का शास्त्रीय नृत्य है और गुरु केलूचरण महापात्र इसके सबसे प्रख्यात गुरु रहे हैं।"
+            },
+            {
+                category: "कला एवं संस्कृति",
+                q: "'मणिपुरी' नृत्य किस राज्य का शास्त्रीय नृत्य है तथा 'झावेरी बहनें' (नयना, सुवर्णा, रंजना, दर्शना) किस नृत्य से जुड़ी हैं?",
+                options: ["सत्रिया", "कथक", "मणिपुरी शास्त्रीय नृत्य", "ओडिसी"],
+                correct: 2,
+                exp: "मणिपुरी मणिपुर का शास्त्रीय नृत्य है; प्रसिद्ध 'झावेरी बहनें' मणिपुरी नृत्य की प्रमुख प्रतिपादक हैं।"
+            },
+            {
+                category: "कला एवं संस्कृति",
+                q: "असम का शास्त्रीय नृत्य 'सत्रिया' (Sattriya) है, इसके संस्थापक 15वीं सदी के कौन-से महान वैष्णव संत थे?",
+                options: ["चैतन्य महाप्रभु", "श्रीमंत शंकरदेव", "रामानुजाचार्य", "माधवदेव"],
+                correct: 1,
+                exp: "सत्रिया असम का शास्त्रीय नृत्य है जिसके संस्थापक महान भक्ति संत श्रीमंत शंकरदेव (अंकीय नाट परम्परा) थे।"
+            },
+            {
+                category: "कला एवं संस्कृति",
+                q: "वर्तमान में भारत में आधिकारिक रूप से मान्यता प्राप्त शास्त्रीय भाषाओं (Classical Languages) की कुल संख्या कितनी हो गई है?",
+                options: ["6 भाषाएं", "8 भाषाएं", "11 शास्त्रीय भाषाएं", "22 भाषाएं"],
+                correct: 2,
+                exp: "नोट्स के अनुसार: पूर्व में 6 भाषाएं थीं, परंतु 2024 में 5 नई भाषाएं जुड़ने से कुल 11 शास्त्रीय भाषाएं हो गई हैं।"
+            },
+            {
+                category: "कला एवं संस्कृति",
+                q: "भारत सरकार द्वारा शास्त्रीय भाषा (Classical Language) का दर्जा प्राप्त करने वाली प्रथम भाषा कौन-सी थी और किस वर्ष?",
+                options: ["संस्कृत (2005)", "तमिल (2004 में प्रथम)", "तेलुगु (2008)", "कन्नड़ (2008)"],
+                correct: 1,
+                exp: "2004 में तमिल को भारत की पहली शास्त्रीय भाषा घोषित किया गया था।"
+            },
+            {
+                category: "कला एवं संस्कृति",
+                q: "संस्कृत को किस वर्ष शास्त्रीय भाषा का दर्जा प्रदान किया गया था?",
+                options: ["2004 में", "2005 में", "2008 में", "2013 में"],
+                correct: 1,
+                exp: "संस्कृत को वर्ष 2005 में शास्त्रीय भाषा का दर्जा दिया गया था।"
+            },
+            {
+                category: "कला एवं संस्कृति",
+                q: "तेलुगु और कन्नड़ भाषाओं को किस वर्ष शास्त्रीय भाषा का दर्जा मिला था?",
+                options: ["2005 में", "2008 में", "2013 में", "2014 में"],
+                correct: 1,
+                exp: "तेलुगु और कन्नड़ दोनों को वर्ष 2008 में शास्त्रीय भाषा का दर्जा मिला था।"
+            },
+            {
+                category: "कला एवं संस्कृति",
+                q: "मलयालम और ओडिया को क्रमशः किन वर्षों में शास्त्रीय भाषा घोषित किया गया था?",
+                options: ["मलयालम (2013) तथा ओडिया (2014)", "मलयालम (2008) तथा ओडिया (2013)", "मलयालम (2014) तथा ओडिया (2016)", "मलयालम (2011) तथा ओडिया (2015)"],
+                correct: 0,
+                exp: "मलयालम को 2013 में तथा ओडिया को 2014 में शास्त्रीय भाषा का दर्जा मिला।"
+            },
+            {
+                category: "कला एवं संस्कृति",
+                q: "अक्टूबर 2024 में केंद्र सरकार द्वारा एक साथ किन 5 नवीन भाषाओं को शास्त्रीय भाषा का दर्जा प्रदान किया गया?",
+                options: ["मराठी, पाली, प्राकृत, असमिया, बंगाली", "हिंदी, भोजपुरी, राजस्थानी, मैथिली, डोगरी", "सिंधी, कोंकणी, नेपाली, संथाली, बोडो", "पंजाबी, कश्मीरी, उर्दू, गुजराती, तुलु"],
+                correct: 0,
+                exp: "नोट्स के अनुसार: 2024 में 5 नई शास्त्रीय भाषाएं जोड़ी गईं: मराठी, पाली, प्राकृत, असमिया तथा बंगाली।"
+            }
+        ];
+
+        // Quiz State
+        let filteredIndices = questionsData.map((_, i) => i);
+        let currentFilterIndex = 0;
+        let userAnswers = {}; // realIdx: selectedOptionIdx
+        let visitedQuestions = new Set(); // Tracks visited questions for orange skip state
+        let questionTimes = {}; // realIdx: seconds spent on this question
+        let timerInterval = null;
+        let qTimerInterval = null;
+        const MOCK_TIME_LIMIT = 2400; // 40 minutes = 2400 seconds
+        let timeLeft = MOCK_TIME_LIMIT;
+
+        // DOM Element Selectors
+        const welcomeModal = document.getElementById('welcomeModal');
+        const timerDisplay = document.getElementById('timerDisplay');
+        const timerBar = document.getElementById('timerBar');
+        const timerCard = document.getElementById('timerCard');
+        const qCounter = document.getElementById('qCounter');
+        const qCategory = document.getElementById('qCategory');
+        const qText = document.getElementById('qText');
+        const qTimeText = document.getElementById('qTimeText');
+        const optionsList = document.getElementById('optionsList');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const progressBar = document.getElementById('progressBar');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const numberGrid = document.getElementById('numberGrid');
+        const answeredCount = document.getElementById('answeredCount');
+        const quizCard = document.getElementById('quizCard');
+        const resultModal = document.getElementById('resultModal');
+        const analysisSection = document.getElementById('analysisSection');
+        const analysisList = document.getElementById('analysisList');
+        const navAside = document.getElementById('navAside');
+        const topicPerformanceGrid = document.getElementById('topicPerformanceGrid');
+
+        // Modal Action
+        function closeWelcomeModal() {
+            if (welcomeModal) {
+                welcomeModal.classList.add('opacity-0', 'pointer-events-none');
+                setTimeout(() => welcomeModal.classList.add('hidden'), 300);
+            }
+            startMockTimer();
+            loadQuestion();
+        }
+
+        function startMockTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateMockTimerUI();
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    handleTimeExpiry();
+                }
+            }, 1000);
+        }
+
+        function updateMockTimerUI() {
+            const minutes = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+            const seconds = (timeLeft % 60).toString().padStart(2, '0');
+            timerDisplay.textContent = `${minutes}:${seconds}`;
+
+            const pct = (timeLeft / MOCK_TIME_LIMIT) * 100;
+            timerBar.style.width = `${pct}%`;
+
+            // Last 5 minutes warning
+            if (timeLeft <= 300) {
+                timerDisplay.classList.remove('text-emerald-400');
+                timerDisplay.classList.add('text-rose-500');
+                timerBar.classList.remove('bg-emerald-400');
+                timerBar.classList.add('bg-rose-500');
+                timerCard.classList.add('timer-warning', 'border-rose-500/70');
+            } else {
+                timerDisplay.classList.remove('text-rose-500');
+                timerDisplay.classList.add('text-emerald-400');
+                timerBar.classList.remove('bg-rose-500');
+                timerBar.classList.add('bg-emerald-400');
+                timerCard.classList.remove('timer-warning', 'border-rose-500/70');
+            }
+        }
+
+        function handleTimeExpiry() {
+            soundTimeout();
+            showResults();
+        }
+
+        // Live Question Stopwatch Tracker
+        function startQuestionTimer() {
+            clearInterval(qTimerInterval);
+            if (filteredIndices.length === 0) return;
+            const realIdx = filteredIndices[currentFilterIndex];
+            if (!questionTimes[realIdx]) {
+                questionTimes[realIdx] = 0;
+            }
+
+            updateQuestionTimerDisplay(questionTimes[realIdx]);
+
+            qTimerInterval = setInterval(() => {
+                questionTimes[realIdx]++;
+                updateQuestionTimerDisplay(questionTimes[realIdx]);
+            }, 1000);
+        }
+
+        function updateQuestionTimerDisplay(sec) {
+            const m = Math.floor(sec / 60).toString().padStart(2, '0');
+            const s = (sec % 60).toString().padStart(2, '0');
+            if (qTimeText) qTimeText.textContent = `${m}:${s}`;
+        }
+
+        function formatDuration(sec) {
+            if (!sec || sec < 1) return "0s";
+            const m = Math.floor(sec / 60);
+            const s = sec % 60;
+            if (m === 0) return `${s} सेकंड`;
+            return `${m} मिनट ${s} सेकंड`;
+        }
+
+        function renderNumberGrid() {
+            numberGrid.innerHTML = '';
+            filteredIndices.forEach((realIdx, displayIdx) => {
+                const btn = document.createElement('button');
+                btn.className = `h-8 rounded-lg text-xs font-semibold flex items-center justify-center transition border ${getPaletteBtnClass(realIdx, displayIdx)}`;
+                btn.textContent = displayIdx + 1;
+                btn.onclick = () => jumpToQuestion(displayIdx);
+                numberGrid.appendChild(btn);
+            });
+        }
+
+        // Palette Class logic:
+        // Green = Answered
+        // Orange = Visited & Skipped (Opened question, didn't answer)
+        // Slate = Not yet visited
+        function getPaletteBtnClass(realIdx, displayIdx) {
+            const isCurrent = displayIdx === currentFilterIndex;
+            const ring = isCurrent ? 'ring-2 ring-amber-400 border-amber-400 scale-105 z-10 font-bold' : 'border-slate-700/70';
+
+            if (userAnswers[realIdx] !== undefined) {
+                return `bg-emerald-600 text-white hover:bg-emerald-500 ${ring}`;
+            } else if (visitedQuestions.has(realIdx)) {
+                return `bg-orange-500 text-white hover:bg-orange-400 ${ring}`;
+            } else {
+                return `bg-slate-700/80 text-slate-300 hover:bg-slate-600 ${ring}`;
+            }
+        }
+
+        function loadQuestion() {
+            if (filteredIndices.length === 0) return;
+
+            const realIdx = filteredIndices[currentFilterIndex];
+            visitedQuestions.add(realIdx);
+            startQuestionTimer();
+
+            const q = questionsData[realIdx];
+
+            qCounter.textContent = `प्रश्न ${currentFilterIndex + 1} / ${filteredIndices.length}`;
+            qCategory.innerHTML = `📌 ${q.category}`;
+            qText.textContent = q.q;
+
+            prevBtn.disabled = currentFilterIndex === 0;
+            if (currentFilterIndex === filteredIndices.length - 1) {
+                nextBtn.textContent = "सबमिट करें (Submit)";
+                nextBtn.classList.replace('bg-amber-500', 'bg-emerald-500');
+                nextBtn.classList.replace('hover:bg-amber-400', 'hover:bg-emerald-400');
+            } else {
+                nextBtn.textContent = "अगला प्रश्न →";
+                nextBtn.classList.replace('bg-emerald-500', 'bg-amber-500');
+                nextBtn.classList.replace('hover:bg-emerald-400', 'hover:bg-amber-400');
+            }
+
+            optionsList.innerHTML = '';
+
+            q.options.forEach((opt, optIdx) => {
+                const optBtn = document.createElement('button');
+                let baseClass = "w-full text-left p-3.5 rounded-xl border text-xs md:text-sm font-medium transition flex items-center gap-3 ";
+
+                if (userAnswers[realIdx] === optIdx) {
+                    // Selected state
+                    baseClass += "bg-amber-500/20 border-amber-500 text-amber-300 font-bold scale-[1.01]";
+                } else {
+                    // Unselected state
+                    baseClass += "bg-slate-900/60 hover:bg-slate-700/60 hover:border-amber-400/50 border-slate-700 text-slate-200 active:scale-[0.99]";
+                }
+
+                optBtn.onclick = () => selectOption(realIdx, optIdx);
+                optBtn.className = baseClass;
+                const letter = String.fromCharCode(65 + optIdx);
+                const indicatorClass = (userAnswers[realIdx] === optIdx) ? "bg-amber-500 text-slate-900 border-amber-500" : "bg-slate-800 border-slate-600 text-slate-300";
+
+                optBtn.innerHTML = `
+                    <span class="w-6 h-6 rounded-full border text-xs flex items-center justify-center font-bold shrink-0 transition-colors ${indicatorClass}">
+                        ${letter}
+                    </span>
+                    <span class="pt-0.5 leading-snug">${opt}</span>
+                `;
+                optionsList.appendChild(optBtn);
+            });
+
+            renderNumberGrid();
+            updateStats();
+        }
+
+        function selectOption(realIdx, optIdx) {
+            userAnswers[realIdx] = optIdx;
+            playBeep(420, 'sine', 0.05);
+            loadQuestion();
+        }
+
+        function nextQuestion() {
+            if (currentFilterIndex < filteredIndices.length - 1) {
+                currentFilterIndex++;
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentFilterIndex > 0) {
+                currentFilterIndex--;
+                loadQuestion();
+            }
+        }
+
+        function jumpToQuestion(displayIdx) {
+            currentFilterIndex = displayIdx;
+            loadQuestion();
+        }
+
+        function updateStats() {
+            const answeredTotal = Object.keys(userAnswers).length;
+            scoreDisplay.textContent = `${answeredTotal} / ${filteredIndices.length}`;
+            answeredCount.textContent = `${answeredTotal} हल किए`;
+
+            const percentage = (answeredTotal / questionsData.length) * 100;
+            progressBar.style.width = `${percentage}%`;
+        }
+
+        function filterCategory(cat) {
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.className = 'cat-btn bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg transition border border-slate-700';
+            });
+            event.target.className = 'cat-btn active bg-amber-500 text-slate-950 font-bold px-3 py-1.5 rounded-lg transition shadow';
+
+            if (cat === 'all') {
+                filteredIndices = questionsData.map((_, i) => i);
+            } else {
+                filteredIndices = [];
+                questionsData.forEach((q, i) => {
+                    if (q.category === cat) filteredIndices.push(i);
+                });
+            }
+
+            currentFilterIndex = 0;
+            quizCard.classList.remove('hidden');
+            resultModal.classList.add('hidden');
+            analysisSection.classList.add('hidden');
+            navAside.classList.remove('hidden');
+            loadQuestion();
+        }
+
+        function resetQuiz() {
+            clearInterval(timerInterval);
+            clearInterval(qTimerInterval);
+            userAnswers = {};
+            visitedQuestions.clear();
+            questionTimes = {};
+            filteredIndices = questionsData.map((_, i) => i);
+            currentFilterIndex = 0;
+            timeLeft = MOCK_TIME_LIMIT;
+
+            quizCard.classList.remove('hidden');
+            navAside.classList.remove('hidden');
+            resultModal.classList.add('hidden');
+            analysisSection.classList.add('hidden');
+
+            // Reset category buttons
+            document.querySelectorAll('.cat-btn').forEach((btn, idx) => {
+                if (idx === 0) {
+                    btn.className = 'cat-btn active bg-amber-500 text-slate-950 font-bold px-3 py-1.5 rounded-lg transition shadow';
+                } else {
+                    btn.className = 'cat-btn bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg transition border border-slate-700';
+                }
+            });
+
+            startMockTimer();
+            loadQuestion();
+        }
+
+        function showResults() {
+            clearInterval(timerInterval);
+            clearInterval(qTimerInterval);
+            quizCard.classList.add('hidden');
+            analysisSection.classList.add('hidden');
+            navAside.classList.add('hidden');
+            resultModal.classList.remove('hidden');
+
+            let correctCount = 0;
+            let wrongCount = 0;
+            const total = filteredIndices.length;
+
+            filteredIndices.forEach(idx => {
+                if (userAnswers[idx] !== undefined) {
+                    if (userAnswers[idx] === questionsData[idx].correct) {
+                        correctCount++;
+                    } else {
+                        wrongCount++;
+                    }
+                }
+            });
+
+            document.getElementById('finalTotal').textContent = total;
+            document.getElementById('finalCorrect').textContent = correctCount;
+            document.getElementById('finalWrong').textContent = wrongCount;
+            const accuracy = (correctCount + wrongCount) > 0 ? Math.round((correctCount / (correctCount + wrongCount)) * 100) : 0;
+            document.getElementById('finalAccuracy').textContent = `${accuracy}%`;
+
+            renderTopicPerformance();
+
+            if (accuracy >= 60) soundCorrect();
+            else soundWrong();
+        }
+
+        function renderTopicPerformance() {
+            if (!topicPerformanceGrid) return;
+            topicPerformanceGrid.innerHTML = '';
+
+            const topicStats = {};
+            filteredIndices.forEach(idx => {
+                const cat = questionsData[idx].category;
+                if (!topicStats[cat]) {
+                    topicStats[cat] = { total: 0, correct: 0, timeSpent: 0 };
+                }
+                topicStats[cat].total++;
+                if (userAnswers[idx] === questionsData[idx].correct) {
+                    topicStats[cat].correct++;
+                }
+                topicStats[cat].timeSpent += (questionTimes[idx] || 0);
+            });
+
+            Object.entries(topicStats).forEach(([cat, data]) => {
+                const pct = data.total > 0 ? Math.round((data.correct / data.total) * 100) : 0;
+                let statusBadge = '';
+                let borderTheme = '';
+
+                if (pct >= 75) {
+                    statusBadge = `<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">💪 मजबूत (Strong)</span>`;
+                    borderTheme = 'border-emerald-500/30 bg-emerald-950/20';
+                } else if (pct >= 40) {
+                    statusBadge = `<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500/20 text-amber-400 border border-amber-500/40">⚡ औसत (Average)</span>`;
+                    borderTheme = 'border-amber-500/30 bg-amber-950/20';
+                } else {
+                    statusBadge = `<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-500/20 text-rose-400 border border-rose-500/40">⚠️ ध्यान दें (Needs Focus)</span>`;
+                    borderTheme = 'border-rose-500/30 bg-rose-950/20';
+                }
+
+                const card = document.createElement('div');
+                card.className = `p-3.5 rounded-xl border ${borderTheme} flex flex-col justify-between`;
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="font-semibold text-white text-xs md:text-sm truncate">📌 ${cat}</span>
+                        ${statusBadge}
+                    </div>
+                    <div class="flex items-center justify-between text-xs text-slate-300">
+                        <span>स्कोर: <strong class="text-white">${data.correct}/${data.total}</strong> (${pct}%)</span>
+                        <span class="text-slate-400 font-mono text-[11px]">⏱️ ${formatDuration(data.timeSpent)}</span>
+                    </div>
+                `;
+                topicPerformanceGrid.appendChild(card);
+            });
+        }
+
+        function showAnalysis() {
+            resultModal.classList.add('hidden');
+            analysisSection.classList.remove('hidden');
+            renderAnalysisList();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function backToResultCard() {
+            analysisSection.classList.add('hidden');
+            resultModal.classList.remove('hidden');
+        }
+
+        function renderAnalysisList() {
+            analysisList.innerHTML = '';
+            filteredIndices.forEach((realIdx, displayIdx) => {
+                const q = questionsData[realIdx];
+                const userAns = userAnswers[realIdx];
+                const isCorrect = userAns === q.correct;
+                const isUnanswered = userAns === undefined;
+                const timeTaken = formatDuration(questionTimes[realIdx] || 0);
+
+                let cardHtml = `
+                    <div class="bg-slate-800/80 border ${isCorrect ? 'border-emerald-500/50' : (isUnanswered ? 'border-orange-500/50' : 'border-rose-500/50')} rounded-2xl p-4 md:p-6 shadow-lg">
+                        <div class="flex justify-between items-start gap-3 mb-4">
+                            <div class="flex gap-3 items-start">
+                                <div class="shrink-0 w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm ${isCorrect ? 'bg-emerald-500/20 text-emerald-400' : (isUnanswered ? 'bg-orange-500/20 text-orange-400' : 'bg-rose-500/20 text-rose-400')}">
+                                    Q${displayIdx + 1}
+                                </div>
+                                <div>
+                                    <span class="text-[11px] text-amber-400 font-semibold block mb-0.5">📌 ${q.category}</span>
+                                    <h4 class="text-white text-sm md:text-base font-semibold leading-relaxed">${q.q}</h4>
+                                </div>
+                            </div>
+                            <span class="shrink-0 font-mono text-[11px] bg-slate-900 px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 flex items-center gap-1">
+                                ⏱️ ${timeTaken}
+                            </span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-4 pl-11">
+                `;
+
+                q.options.forEach((opt, optIdx) => {
+                    let optClass = "p-2.5 rounded-lg border text-xs md:text-sm flex items-start gap-2 ";
+                    let icon = `<span class="w-4 h-4 mt-0.5 flex items-center justify-center rounded-full bg-slate-600 text-[10px] shrink-0 border border-slate-500"></span>`;
+
+                    if (optIdx === q.correct) {
+                        optClass += "bg-emerald-900/40 border-emerald-500 text-emerald-200 font-semibold";
+                        icon = `✅`;
+                    } else if (optIdx === userAns) {
+                        optClass += "bg-rose-900/40 border-rose-500 text-rose-200 font-semibold";
+                        icon = `❌`;
+                    } else {
+                        optClass += "bg-slate-900/50 border-slate-700/50 text-slate-400";
+                    }
+
+                    cardHtml += `<div class="${optClass}"><span class="shrink-0 pt-0.5">${icon}</span> <span>${opt}</span></div>`;
+                });
+
+                cardHtml += `
+                        </div>
+                        <div class="ml-11 p-3.5 rounded-xl bg-slate-900/90 border border-amber-500/30 text-xs md:text-sm">
+                            <p class="font-bold text-amber-400 mb-1 flex items-center gap-1.5">
+                                💡 <span>महत्वपूर्ण तथ्य एवं व्याख्या (Fact & Explanation):</span>
+                            </p>
+                            <p class="text-slate-300 leading-relaxed">${q.exp}</p>
+                        </div>
+                    </div>
+                `;
+                analysisList.innerHTML += cardHtml;
+            });
+        }
+
+        // On window load
+        window.onload = function () {
+            // Welcome modal is already open by default
+            loadQuestion();
+        };
+    </script>
+</body>
+</html>

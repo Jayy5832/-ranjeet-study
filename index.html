@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909"><meta name="description" content="Ranjeet Study - Learn, Practice, Progress">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><title>Ranjeet Study</title>
+<style>
+:root{--bg:#080808;--panel:#151515;--gold:#d7ad45;--gold2:#f3d27a;--muted:#aaa;--line:#34302a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#30230b 0,#090909 42%);color:#f6f1e5;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0b0b0bf2;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:14px;object-fit:cover;border:1px solid #a9842d}h1{font-size:19px;margin:0;color:var(--gold2)}.sub{font-size:11px;color:var(--muted)}
+main{max-width:1000px;margin:auto;padding:18px 14px 90px}.hero{padding:20px;border:1px solid #6d5522;border-radius:20px;background:linear-gradient(130deg,#211909,#111 65%);margin:8px 0 18px}.hero h2{margin:0 0 7px;font-size:24px}.gold{color:var(--gold2)}.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.pill{background:#17130b;border:1px solid #5b4720;border-radius:999px;padding:7px 11px;color:#e7d6a5;font-size:12px}
+.tabs{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}.tab{border:1px solid var(--line);background:#141414;color:#ddd;padding:10px 16px;border-radius:12px;font-weight:650}.tab.active{background:var(--gold);color:#15110a;border-color:var(--gold)}
+input,select{width:100%;background:#141414;border:1px solid #49402d;border-radius:12px;padding:13px;color:#fff;font-size:15px;margin:5px 0 12px}.section-title{font-size:18px;margin:20px 0 10px;color:var(--gold2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:11px}.item{background:linear-gradient(145deg,#1b1b1b,#101010);border:1px solid #333;border-radius:15px;padding:14px;min-height:90px;display:flex;flex-direction:column;justify-content:space-between}.item strong{font-size:14px;line-height:1.4}.meta{font-size:11px;color:var(--muted);margin-top:7px}.open{margin-top:12px;border:1px solid #98752e;background:#211a0c;color:#f3d27a;border-radius:9px;padding:8px 10px;text-align:center;font-weight:650}
+.viewer{position:fixed;inset:0;background:#080808;z-index:20;display:none;flex-direction:column}.viewer.show{display:flex}.viewbar{padding:10px;display:flex;gap:10px;align-items:center;background:#151515;border-bottom:1px solid var(--line)}.viewbar span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}.close{background:#3a2b0d;color:#ffdc82;border:1px solid #866522;padding:9px 13px;border-radius:9px}.viewer iframe{border:0;flex:1;width:100%;background:#fff}
+footer{text-align:center;color:#777;font-size:11px;padding:24px}.empty{color:#aaa;padding:20px;text-align:center}
+@media(min-width:700px){main{padding-top:24px}.hero{padding:28px}.hero h2{font-size:30px}}
+</style></head><body>
+<header><img class="logo" src="icon.png"><div><h1>Ranjeet Study</h1><div class="sub">LEARN • PRACTICE • SUCCEED</div></div></header>
+<main><section class="hero"><h2>आपकी पढ़ाई, <span class="gold">आपकी रफ़्तार</span></h2><div>Courses और chapterwise practice एक ही जगह।</div><div class="stats"><span class="pill" id="batchCount">281 Batches</span><span class="pill" id="testCount">38 Test Books</span><span class="pill">Black + Gold Edition</span></div></section>
+<div class="tabs"><button class="tab active" data-tab="batches">My Batches</button><button class="tab" data-tab="tests">Test Section</button></div>
+<input id="search" placeholder="Batch, subject या test खोजें…">
+<div id="filterWrap"></div><div class="section-title" id="heading">सभी Batches</div><div class="grid" id="items"></div>
+<footer>© Ranjeet Study · आपके डिवाइस पर चलने वाला Study App</footer></main>
+<div class="viewer" id="viewer"><div class="viewbar"><span id="viewTitle"></span><button class="close" id="close">बंद करें ✕</button></div><iframe id="frame" allow="fullscreen; autoplay; clipboard-read; clipboard-write"></iframe></div>
+<script>
+let catalog={batches:[],tests:[]},tab="batches",subject="All";
+const $=s=>document.querySelector(s);
+fetch("content/catalog.json").then(r=>r.json()).then(c=>{catalog=c;$("#batchCount").textContent=c.batches.length+" Batches";$("#testCount").textContent=c.tests.length+" Test Books";render()}).catch(()=>$("#items").innerHTML='<div class="empty">Catalog लोड नहीं हुआ। App को सर्वर या लोकल वेब सर्वर से खोलें।</div>');
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;subject="All";document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));render()});
+$("#search").oninput=render;
+function render(){let list=catalog[tab]||[],q=$("#search").value.toLowerCase();$("#heading").textContent=tab==="batches"?"सभी Batches":"Test Library";
+let wrap=$("#filterWrap");wrap.innerHTML="";if(tab==="tests"){let sel=document.createElement("select");let opts=["All",...new Set(list.map(x=>x.subject))].sort((a,b)=>a==="All"?-1:a.localeCompare(b));opts.forEach(v=>{let o=document.createElement("option");o.value=v;o.textContent=v==="All"?"सभी Subjects":v;sel.append(o)});sel.value=subject;sel.onchange=()=>{subject=sel.value;render()};wrap.append(sel)}
+list=list.filter(x=>(subject==="All"||x.subject===subject)&&x.title.toLowerCase().includes(q));let root=$("#items");root.innerHTML="";if(!list.length){root.innerHTML='<div class="empty">कोई सामग्री नहीं मिली।</div>';return}
+list.forEach(x=>{let el=document.createElement("article");el.className="item";let title=document.createElement("strong");title.textContent=x.title;let meta=document.createElement("div");meta.className="meta";meta.textContent=tab==="tests"?x.subject:"Recorded Batch / HTML Content";let btn=document.createElement("button");btn.className="open";btn.textContent="Open";btn.onclick=()=>openContent(x);el.append(title,meta,btn);root.append(el)})}
+async function openContent(x){$("#viewTitle").textContent=x.title;$("#viewer").classList.add("show");document.body.style.overflow="hidden";const frame=$("#frame");frame.src="about:blank";if(x.file.endsWith(".html.gz")){try{const res=await fetch(x.file);if(!res.ok)throw new Error("File load failed");const stream=res.body.pipeThrough(new DecompressionStream("gzip"));const html=await new Response(stream).text();frame.srcdoc=html}catch(e){frame.srcdoc="<p style='font:16px sans-serif;padding:20px'>यह बड़ी फाइल नहीं खुल सकी। कृपया इंटरनेट कनेक्शन जाँचें और फिर कोशिश करें।</p>"}}else{frame.src=x.file}}
+function closeView(){$("#frame").src="about:blank";$("#viewer").classList.remove("show");document.body.style.overflow=""}
+$("#close").onclick=closeView;
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script></body></html>

@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0c10">
+<meta name="description" content="Ranjeet Study - Smart Learning Dashboard">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png">
+<title>Ranjeet Study — Smart Learning Dashboard</title>
+<style>
+:root{
+  --bg:#0a0b0e;
+  --surface:#12141a;
+  --surface2:#181b23;
+  --surface3:#1f232d;
+  --gold:#f59e0b;
+  --gold-soft:#fbbf24;
+  --gold-bg:rgba(245,158,11,.12);
+  --line:rgba(255,255,255,.08);
+  --line-gold:rgba(245,158,11,.32);
+  --text:#f4f4f6;
+  --muted:#8e95a3;
+  --green:#10b981;
+  --red:#ef4444;
+  --radius:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;
+  background:radial-gradient(circle at 12% 0%,rgba(245,158,11,.10),transparent 38%),var(--bg);
+  color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  min-height:100vh;
+}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+
+/* App Shell */
+.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}
+
+/* Sidebar */
+.sidebar{
+  background:var(--surface);
+  border-right:1px solid var(--line);
+  padding:20px 14px;
+  position:sticky;top:0;height:100vh;
+  display:flex;flex-direction:column;gap:6px;
+  overflow-y:auto;
+}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 18px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.logo{width:40px;height:40px;border-radius:12px;object-fit:cover;border:1.5px solid var(--gold);background:#1b1509}
+.brand b{display:block;font-size:16px;letter-spacing:.2px}
+.brand small{font-size:9px;letter-spacing:1.8px;color:var(--gold-soft);font-weight:800}
+
+.nav-label{font-size:10px;letter-spacing:1.8px;color:#666d7a;font-weight:800;padding:12px 10px 4px;text-transform:uppercase}
+.nav-btn{
+  width:100%;display:flex;align-items:center;gap:10px;
+  padding:11px 12px;border:1px solid transparent;border-radius:12px;
+  background:transparent;color:#b4bac6;font-size:13px;font-weight:600;
+  text-align:left;transition:.18s;
+}
+.nav-btn:hover{background:rgba(255,255,255,.04);color:#fff}
+.nav-btn.active{background:var(--gold-bg);border-color:var(--line-gold);color:var(--gold-soft);font-weight:700}
+.nav-btn i{font-style:normal;width:20px;text-align:center;font-size:15px}
+
+.streak-box{
+  margin-top:auto;padding:14px;border-radius:14px;
+  background:linear-gradient(145deg,rgba(245,158,11,.15),rgba(18,20,26,.9));
+  border:1px solid var(--line-gold);
+}
+.streak-box b{display:block;font-size:13px;color:var(--gold-soft)}
+.streak-box p{margin:4px 0 0;font-size:11px;color:var(--muted);line-height:1.45}
+
+/* Main Area */
+.main-wrap{min-width:0;display:flex;flex-direction:column}
+.topbar{
+  height:68px;position:sticky;top:0;z-index:15;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:0 24px;background:rgba(10,11,14,.84);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.top-left h1{margin:0;font-size:18px;font-weight:700}
+.top-left p{margin:2px 0 0;font-size:11.5px;color:var(--muted)}
+.top-right{display:flex;align-items:center;gap:10px}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 12px;border-radius:99px;font-size:12px;font-weight:700;
+  background:var(--surface2);border:1px solid var(--line);color:var(--gold-soft);
+}
+.avatar{
+  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,#fbbf24,#b45309);color:#140e04;font-weight:900;
+}
+
+.content{padding:22px 24px 100px;max-width:1280px;width:100%;margin:0 auto}
+.view{display:none;animation:fade .2s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* Cards & Bento Grid */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.card{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:18px;
+}
+.stat-card{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stat-card small{display:block;color:var(--muted);font-size:11.5px;margin-bottom:4px}
+.stat-card strong{font-size:24px;font-weight:800;color:#fff}
+.stat-ico{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:var(--gold-bg);border:1px solid var(--line-gold);color:var(--gold-soft);font-size:18px;
+}
+
+.grid-2{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-bottom:18px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px}
+.sec-head h2{margin:0;font-size:16px}
+.sec-head span{font-size:11.5px;color:var(--muted)}
+
+/* Weekly Bar Chart */
+.chart{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;height:150px;padding-top:14px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bar-track{width:100%;max-width:34px;height:110px;background:var(--surface2);border-radius:8px;display:flex;align-items:flex-end;overflow:hidden;border:1px solid var(--line)}
+.bar-fill{width:100%;background:linear-gradient(180deg,var(--gold-soft),#b45309);border-radius:6px 6px 0 0;transition:height .4s ease}
+.bar-col small{font-size:10.5px;color:var(--muted)}
+
+/* Ring Progress */
+.ring-wrap{display:flex;align-items:center;gap:18px;padding:8px 0}
+.ring{
+  width:110px;height:110px;border-radius:50%;
+  background:conic-gradient(var(--gold) calc(var(--p,0)*1%), var(--surface3) 0);
+  display:grid;place-items:center;flex-shrink:0;
+}
+.ring-in{
+  width:84px;height:84px;border-radius:50%;background:var(--surface);
+  display:grid;place-items:center;font-weight:800;font-size:20px;color:var(--gold-soft);
+}
+
+/* Buttons & Inputs */
+.btn{
+  padding:10px 16px;border-radius:11px;border:1px solid var(--line);
+  background:var(--surface2);color:#fff;font-size:13px;font-weight:700;transition:.18s;
+}
+.btn:hover{border-color:var(--line-gold)}
+.btn-gold{background:linear-gradient(135deg,#fbbf24,#d97706);border:0;color:#160f04}
+.btn-gold:hover{filter:brightness(1.07)}
+.btn-sm{padding:7px 12px;font-size:12px;border-radius:9px}
+.btn-danger{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.35);color:#fca5a5}
+
+input,select{
+  width:100%;background:var(--surface2);border:1px solid var(--line);
+  border-radius:11px;padding:11px 13px;color:#fff;font-size:13.5px;outline:none;
+}
+input:focus,select:focus{border-color:var(--gold)}
+
+/* Library Items */
+.search-bar{display:grid;grid-template-columns:1fr 210px;gap:10px;margin-bottom:16px}
+.item{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:16px;display:flex;flex-direction:column;justify-content:space-between;min-height:150px;
+  transition:.2s;
+}
+.item:hover{transform:translateY(-3px);border-color:var(--line-gold)}
+.item-top{display:flex;justify-content:space-between;align-items:center}
+.tag{font-size:10px;font-weight:800;padding:4px 9px;border-radius:99px;background:var(--gold-bg);color:var(--gold-soft);border:1px solid var(--line-gold)}
+.item strong{display:block;margin-top:12px;font-size:14px;line-height:1.4}
+.meta{font-size:11.5px;color:var(--muted);margin-top:4px}
+.empty{grid-column:1/-1;padding:30px;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line-gold);border-radius:16px}
+
+/* Tool Specific Styles */
+.timer-display{font-size:clamp(48px,9vw,72px);font-weight:900;letter-spacing:2px;text-align:center;color:var(--gold-soft);margin:14px 0}
+.mode-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+.form-row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:12px}
+.field label{display:block;font-size:11.5px;color:var(--muted);margin-bottom:5px;font-weight:600}
+.result-box{
+  margin-top:14px;padding:16px;border-radius:14px;
+  background:var(--surface2);border:1px solid var(--line-gold);
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;
+}
+.result-box small{display:block;font-size:11px;color:var(--muted)}
+.result-box strong{font-size:20px;color:var(--gold-soft)}
+
+.list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.list-item{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 13px;border-radius:12px;background:var(--surface2);border:1px solid var(--line);
+}
+.list-item.done{opacity:.6;text-decoration:line-through}
+.list-left{display:flex;align-items:center;gap:10px;min-width:0}
+.list-left input[type="checkbox"]{width:17px;height:17px;accent-color:var(--gold);margin:0}
+
+/* Fullscreen Viewer */
+.viewer{position:fixed;inset:0;z-index:40;background:#08090c;display:none;flex-direction:column}
+.viewer.show{display:flex}
+.viewbar{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+.viewbar span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;font-weight:700;color:var(--gold-soft)}
+.viewer iframe{border:0;flex:1;width:100%;background:#fff}
+
+/* Mobile Bottom Nav */
+.mobile-nav{display:none}
+
+@media(max-width:960px){
+  .app{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .grid-2{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mobile-nav{
+    display:flex;position:fixed;bottom:0;left:0;right:0;z-index:25;
+    background:rgba(15,17,23,.94);backdrop-filter:blur(16px);
+    border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom));
+    justify-content:space-around;
+  }
+  .mobile-nav button{
+    border:0;background:none;color:var(--muted);font-size:10px;font-weight:700;
+    display:flex;flex-direction:column;align-items:center;gap:3px;
+  }
+  .mobile-nav button span{font-size:17px}
+  .mobile-nav button.active{color:var(--gold-soft)}
+}
+@media(max-width:560px){
+  .topbar{padding:0 14px}
+  .content{padding:14px 14px 96px}
+  .search-bar,.form-row,.result-box,.grid-3{grid-template-columns:1fr}
+  .pill.hide-sm{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- Desktop Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <img class="logo" src="icon.png" alt="Logo" onerror="this.style.display='none'">
+      <div>
+        <b>Ranjeet Study</b>
+        <small>SMART LEARNING</small>
+      </div>
+    </div>
+
+    <div class="nav-label">Main</div>
+    <button class="nav-btn active" data-view="dashboard"><i>⌂</i> Dashboard</button>
+    <button class="nav-btn" data-view="batches"><i>▣</i> My Batches</button>
+    <button class="nav-btn" data-view="tests"><i>✓</i> Test Library</button>
+
+    <div class="nav-label">Study Tools</div>
+    <button class="nav-btn" data-view="focus"><i>⏱</i> Focus & Break</button>
+    <button class="nav-btn" data-view="targets"><i>🎯</i> Study Target</button>
+    <button class="nav-btn" data-view="calculator"><i>🧮</i> Exam Calculator</button>
+    <button class="nav-btn" data-view="speed"><i>⚡</i> Speed & Accuracy</button>
+    <button class="nav-btn" data-view="revision"><i>📅</i> Revision Planner</button>
+    <button class="nav-btn" data-view="progress"><i>📊</i> Study Progress</button>
+
+    <div class="streak-box">
+      <b>🔥 <span id="sideStreak">1</span> Day Streak</b>
+      <p>रोज़ थोड़ा पढ़ें, रैंक अपने-आप बनेगी।</p>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-wrap">
+    <header class="topbar">
+      <div class="top-left">
+        <h1 id="pageTitle">Dashboard</h1>
+        <p id="pageSub">आज सीखें कुछ नया, कल से बेहतर बनें</p>
+      </div>
+      <div class="top-right">
+        <div class="pill">🔥 <span id="topStreak">1</span>d Streak</div>
+        <div class="pill hide-sm">⏱ <span id="topFocus">0</span>m Today</div>
+        <div class="avatar">R</div>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- 1. DASHBOARD VIEW -->
+      <section class="view active" id="view-dashboard">
+        <div class="bento">
+          <div class="card stat-card">
+            <div><small>Available Batches</small><strong id="batchCount">—</strong></div>
+            <div class="stat-ico">▣</div>
+          </div>
+          <div class="card stat-card">
+            <div><small>Test Books</small><strong id="testCount">—</strong></div>
+            <div class="stat-ico">✓</div>
+          </div>
+          <div class="card stat-card">
+            <div><small>Today's Focus</small><strong><span id="dashFocus">0</span>m</strong></div>
+            <div class="stat-ico">⏱</div>
+          </div>
+          <div class="card stat-card">
+            <div><small>Targets Done</small><strong id="dashTargets">0/0</strong></div>
+            <div class="stat-ico">🎯</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="sec-head">
+              <h2>Weekly Focus Analytics</h2>
+              <span>Last 7 Days (Minutes)</span>
+            </div>
+            <div class="chart" id="dashChart"></div>
+          </div>
+
+          <div class="card">
+            <div class="sec-head">
+              <h2>Syllabus & Goal Progress</h2>
+              <button class="btn btn-sm" onclick="goView('targets')">Manage →</button>
+            </div>
+            <div class="ring-wrap">
+              <div class="ring" id="dashRing" style="--p:0"><div class="ring-in" id="dashPct">0%</div></div>
+              <div>
+                <b style="font-size:15px">Daily Study Goals</b>
+                <p style="font-size:12px;color:var(--muted);margin:6px 0 12px">अपने डेली और सिलेबस टारगेट पूरे करें और प्रोग्रेस ट्रैक करें।</p>
+                <button class="btn btn-gold btn-sm" onclick="goView('focus')">✦ Start Focus Session</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="sec-head">
+            <h2>Quick Study Tools</h2>
+            <span>One-click access</span>
+          </div>
+          <div class="grid-3">
+            <button class="btn" onclick="goView('batches')">▣ My Batches खोलें</button>
+            <button class="btn" onclick="goView('tests')">✓ Test Library खोलें</button>
+            <button class="btn" onclick="goView('focus')">⏱ Focus & Break Timer</button>
+            <button class="btn" onclick="goView('calculator')">🧮 Marks & Negative Calc</button>
+            <button class="btn" onclick="goView('speed')">⚡ Speed & Accuracy</button>
+            <button class="btn" onclick="goView('revision')">📅 Revision Planner</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. BATCHES & TESTS LIBRARY VIEW -->
+      <section class="view" id="view-library">
+        <div class="search-bar">
+          <input id="search" placeholder="Batch, subject या test खोजें…" autocomplete="off">
+          <div id="filterWrap"></div>
+        </div>
+        <div class="sec-head">
+          <h2 id="libHeading">सभी Batches</h2>
+          <span id="resultCount">लोड हो रहा है…</span>
+        </div>
+        <div class="grid-3" id="items">
+          <div class="empty">Library लोड हो रही है…</div>
+        </div>
+      </section>
+
+      <!-- 3. FOCUS & BREAK TIMER -->
+      <section class="view" id="view-focus">
+        <div class="card" style="max-width:560px;margin:0 auto;text-align:center">
+          <div class="sec-head" style="justify-content:center">
+            <h2>⏱ Focus & Break Timer</h2>
+          </div>
+          <div class="mode-tabs">
+            <button class="btn btn-sm btn-gold" onclick="setTimerMode(25,'Focus')">Focus 25m</button>
+            <button class="btn btn-sm" onclick="setTimerMode(50,'Deep Focus')">Deep 50m</button>
+            <button class="btn btn-sm" onclick="setTimerMode(5,'Short Break')">Break 5m</button>
+            <button class="btn btn-sm" onclick="setTimerMode(15,'Long Break')">Break 15m</button>
+          </div>
+          <div id="timerLabel" style="font-size:12px;color:var(--muted);margin-top:8px">Mode: Focus</div>
+          <div class="timer-display" id="timerDisplay">25:00</div>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+            <button class="btn btn-gold" id="timerToggle" onclick="toggleTimer()">▶ Start</button>
+            <button class="btn" onclick="resetTimer()">↺ Reset</button>
+            <button class="btn" onclick="logQuickFocus(15)">+15m Log</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. STUDY TARGET (DAILY & SYLLABUS GOAL) -->
+      <section class="view" id="view-targets">
+        <div class="card">
+          <div class="sec-head">
+            <h2>🎯 Daily & Syllabus Goals</h2>
+            <span id="targetSummary">0 completed</span>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <input id="targetInput" placeholder="नया टारगेट लिखें (उदा: Physics Chapter 2 Revision)..." style="flex:1;min-width:200px">
+            <select id="targetType" style="width:150px">
+              <option value="Daily">Daily Goal</option>
+              <option value="Syllabus">Syllabus Goal</option>
+            </select>
+            <button class="btn btn-gold" onclick="addTarget()">+ Add Goal</button>
+          </div>
+          <div class="list" id="targetList"></div>
+        </div>
+      </section>
+
+      <!-- 5. EXAM CALCULATOR (MARKS & NEGATIVE MARKING) -->
+      <section class="view" id="view-calculator">
+        <div class="card" style="max-width:640px;margin:0 auto">
+          <div class="sec-head">
+            <h2>🧮 Exam Marks & Negative Marking Calculator</h2>
+          </div>
+          <div class="form-row">
+            <div class="field"><label>Total Questions</label><input type="number" id="cTotal" value="100" oninput="calcMarks()"></div>
+            <div class="field"><label>Correct Answers (सही)</label><input type="number" id="cRight" value="72" oninput="calcMarks()"></div>
+            <div class="field"><label>Wrong Answers (गलत)</label><input type="number" id="cWrong" value="12" oninput="calcMarks()"></div>
+            <div class="field"><label>Marks per Correct (+)</label><input type="number" step="0.5" id="cPos" value="2" oninput="calcMarks()"></div>
+            <div class="field"><label>Negative Marking (-)</label><input type="number" step="0.25" id="cNeg" value="0.5" oninput="calcMarks()"></div>
+          </div>
+          <div class="result-box">
+            <div><small>Final Score</small><strong id="rScore">138 / 200</strong></div>
+            <div><small>Negative Deducted</small><strong id="rNeg" style="color:var(--red)">-6</strong></div>
+            <div><small>Percentage</small><strong id="rPct" style="color:var(--green)">69%</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. SPEED & ACCURACY -->
+      <section class="view" id="view-speed">
+        <div class="card" style="max-width:640px;margin:0 auto">
+          <div class="sec-head">
+            <h2>⚡ Speed & Accuracy Analyzer</h2>
+          </div>
+          <div class="form-row">
+            <div class="field"><label>Questions Attempted</label><input type="number" id="sAtt" value="80" oninput="calcSpeed()"></div>
+            <div class="field"><label>Correct Answers</label><input type="number" id="sCor" value="68" oninput="calcSpeed()"></div>
+            <div class="field"><label>Time Taken (Minutes)</label><input type="number" id="sTime" value="60" oninput="calcSpeed()"></div>
+          </div>
+          <div class="result-box">
+            <div><small>Accuracy</small><strong id="sAcc" style="color:var(--green)">85%</strong></div>
+            <div><small>Speed (Q / Min)</small><strong id="sRate">1.33</strong></div>
+            <div><small>Avg Time / Q</small><strong id="sAvg">45s</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. REVISION PLANNER -->
+      <section class

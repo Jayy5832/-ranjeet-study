@@ -8,7 +8,7 @@
 <meta name="description" content="Ranjeet Study - Pro Learning Space & Study Suite">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.png">
-<title>Ranjeet Study — Pro Study Suite v4</title>
+<title>Ranjeet Study — Pro Study Suite v6</title>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <style>
@@ -321,6 +321,42 @@ footer{text-align:center;padding:24px 8px 6px;color:#737984;font-size:10.5px}
 .fc-txt{font-size:18px;line-height:1.55;font-weight:700;white-space:pre-line;margin:16px 0}
 .fc-hint{font-size:11px;color:var(--muted);margin-top:8px}
 
+
+/* v5: Daily Quote & Interactive Calendar */
+.quote-card{
+  padding:15px 18px;border-radius:16px;margin-bottom:16px;
+  background:linear-gradient(135deg,rgba(217,173,76,.14),rgba(19,22,29,.95));
+  border:1px solid var(--line2);border-left:4px solid var(--gold);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.quote-txt{font-size:14px;line-height:1.55;color:#fff7e0;font-weight:700;margin:4px 0 2px}
+.quote-auth{font-size:11px;color:var(--gold2);font-weight:700}
+
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.cal-dow{font-size:10px;color:var(--muted);font-weight:800;padding:4px 0;text-transform:uppercase}
+.cal-day{
+  padding:8px 2px;border-radius:9px;font-size:12px;font-weight:700;
+  background:#181c26;border:1px solid rgba(255,255,255,.05);color:#d8dce6;position:relative;
+}
+.cal-day.empty-d{background:transparent;border-color:transparent}
+.cal-day.today{background:linear-gradient(135deg,#f6dd95,#c49030);color:#1a1306;font-weight:900;border-color:#ffefc2}
+.cal-day.studied{border-color:rgba(34,197,94,.55);background:rgba(34,197,94,.16);color:#86efac}
+.cal-day.today.studied{background:linear-gradient(135deg,#f6dd95,#c49030);color:#1a1306}
+.cal-day.exam-d{border-color:#ef4444;background:rgba(239,68,68,.22);color:#fca5a5}
+.cal-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:10.5px;color:var(--muted);margin-top:10px}
+
+
+/* v6: Live Digital Clock */
+.clock-pill{
+  font-variant-numeric:tabular-nums;
+  letter-spacing:.4px;
+  background:rgba(217,173,76,.16);
+  border:1px solid var(--line2);
+  color:var(--gold2);
+}
+.hero-dt-wrap{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+
 </style>
 </head>
 <body>
@@ -331,6 +367,8 @@ footer{text-align:center;padding:24px 8px 6px;color:#737984;font-size:10.5px}
     <div><b>Ranjeet Study</b><small>PRO STUDY SUITE</small></div>
   </div>
   <div class="top-right">
+    <div class="pill hsm" title="Today's Date">📅 <span id="topDate">—</span></div>
+    <div class="pill clock-pill" title="Live Time">🕒 <span id="topClock">--:--:--</span></div>
     <div class="pill" title="XP Points">⚡ <span id="topXP">0</span> XP</div>
     <div class="pill">🔥 <span id="topStreak">1</span>d</div>
     <div class="pill hsm">⏱ <span id="topFocus">0</span>m</div>
@@ -377,7 +415,13 @@ footer{text-align:center;padding:24px 8px 6px;color:#737984;font-size:10.5px}
     <!-- 1. PERSONAL DASHBOARD -->
     <section class="view active" id="v-dashboard">
       <section class="hero">
-        <div class="eyebrow">✦ PERSONAL LEARNING DASHBOARD</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <div class="eyebrow">✦ PERSONAL LEARNING DASHBOARD</div>
+          <div class="hero-dt-wrap">
+            <div class="pill" style="font-size:11px">📅 <span id="heroDate">—</span></div>
+            <div class="pill clock-pill" style="font-size:11px">🕒 <span id="heroClock">--:--:--</span></div>
+          </div>
+        </div>
         <h1>आज सीखें कुछ नया,<br><span>कल से बेहतर बनें।</span></h1>
         <p>Batches, Practice Tests, Wrong Question Bank, Bookmarks, Weak Chapters और Quiz Maker — सब कुछ एक ही जगह।</p>
         <div class="actions">
@@ -386,6 +430,16 @@ footer{text-align:center;padding:24px 8px 6px;color:#737984;font-size:10.5px}
           <button class="btn darkbtn" onclick="goView('wrong')">🔁 Wrong Revision (<span id="heroWrong">0</span>)</button>
         </div>
       </section>
+
+      <!-- Daily Motivational Quote -->
+      <div class="quote-card" id="dailyQuoteCard">
+        <div style="flex:1;min-width:210px">
+          <div class="kicker">✦ आज का विचार (DAILY QUOTE)</div>
+          <div class="quote-txt" id="dailyQuoteTxt">लोड हो रहा है...</div>
+          <div class="quote-auth" id="dailyQuoteAuth"></div>
+        </div>
+        <button class="btn darkbtn btn-sm" onclick="nextQuote()">↻ नया विचार</button>
+      </div>
 
       <!-- Continue Learning Banner -->
       <div id="continueSlot"></div>
@@ -415,6 +469,24 @@ footer{text-align:center;padding:24px 8px 6px;color:#737984;font-size:10.5px}
               <button class="btn goldbtn btn-sm" onclick="goView('focus')">⏱ Start Focus</button>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- Interactive Study Calendar -->
+      <div class="card">
+        <div class="head" style="margin-bottom:8px">
+          <div><div class="kicker">STUDY CALENDAR</div><h2 id="calMonthTitle">📅 Calendar</h2></div>
+          <div style="display:flex;gap:6px">
+            <button class="btn darkbtn btn-sm" onclick="shiftCal(-1)">◀</button>
+            <button class="btn darkbtn btn-sm" onclick="shiftCal(0)">Today</button>
+            <button class="btn darkbtn btn-sm" onclick="shiftCal(1)">▶</button>
+          </div>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-legend">
+          <span><i class="pal-dot" style="background:var(--gold2)"></i>आज (Today)</span>
+          <span><i class="pal-dot" style="background:var(--ok)"></i>पढ़ाई की (Studied)</span>
+          <span><i class="pal-dot" style="background:var(--no)"></i>Target Exam</span>
         </div>
       </div>
 
@@ -723,7 +795,7 @@ footer{text-align:center;padding:24px 8px 6px;color:#737984;font-size:10.5px}
       </div>
     </section>
 
-    <footer>© Ranjeet Study · Pro Study Suite v4</footer>
+    <footer>© Ranjeet Study · Pro Study Suite v6</footer>
   </main>
 </div>
 
@@ -1830,6 +1902,91 @@ function togChk(id) {
 }
 function delChk(id) { st.examChecklist = st.examChecklist.filter(a => a.id !== id); save(); }
 
+
+
+/* ---------- LIVE DIGITAL CLOCK (GHADI) ---------- */
+function updateLiveClock() {
+  const now = new Date();
+  const timeStr = now.toLocaleTimeString("en-IN", {
+    hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true
+  }).toUpperCase();
+  const shortDate = now.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+  const fullDate = now.toLocaleDateString("en-IN", { weekday: "short", day: "2-digit", month: "short", year: "numeric" });
+  if ($("#topClock")) $("#topClock").textContent = timeStr;
+  if ($("#heroClock")) $("#heroClock").textContent = timeStr;
+  if ($("#topDate")) $("#topDate").textContent = shortDate;
+  if ($("#heroDate")) $("#heroDate").textContent = fullDate;
+}
+
+/* ---------- DAILY QUOTE & INTERACTIVE CALENDAR ---------- */
+const DAILY_QUOTES = [
+  { q: "सफलता एक दिन में नहीं मिलती, लेकिन एक दिन ज़रूर मिलती है।", a: "— रोज़ थोड़ा-थोड़ा आगे बढ़ें" },
+  { q: "जब तक तोड़ेंगे नहीं, तब तक छोड़ेंगे नहीं।", a: "— दशरथ मांझी" },
+  { q: "मेहनत इतनी खामोशी से करो कि सफलता शोर मचा दे।", a: "— Focus Mode" },
+  { q: "सपने वो नहीं जो नींद में आएँ, सपने वो हैं जो नींद न आने दें।", a: "— डॉ. ए.पी.जे. अब्दुल कलाम" },
+  { q: "आज का कठिन परिश्रम कल के उज्ज्वल भविष्य की नींव है।", a: "— Ranjeet Study" },
+  { q: "हार तब नहीं होती जब आप गिरते हैं, हार तब होती है जब आप उठने से मना कर देते हैं।", a: "— Never Give Up" },
+  { q: "समय और शिक्षा का सही उपयोग ही व्यक्ति को सफल बनाता है।", a: "— आचार्य चाणक्य" },
+  { q: "हर सुबह एक नया अवसर है अपने कल से बेहतर बनने का।", a: "— Daily Discipline" },
+  { q: "जो पानी से नहाएगा वो सिर्फ लिबास बदलेगा, जो पसीने से नहाएगा वो इतिहास बदलेगा।", a: "— Exam Warrior" },
+  { q: "छोटे-छोटे रोज़ के कदम ही बड़े लक्ष्य तक पहुँचाते हैं।", a: "— Consistency is Key" },
+  { q: "असफलता केवल यह सिद्ध करती है कि सफलता का प्रयास पूरे मन से नहीं किया गया।", a: "— स्वामी विवेकानंद" },
+  { q: "उठो, जागो और तब तक मत रुको जब तक लक्ष्य प्राप्त न हो जाए।", a: "— स्वामी विवेकानंद" },
+  { q: "किताबें और मेहनत कभी धोखा नहीं देतीं।", a: "— True Companion" },
+  { q: "जितना बड़ा संघर्ष होगा, जीत उतनी ही शानदार होगी।", a: "— Keep Going" },
+  { q: "बहाने बनाने वाले नहीं, मेहनत करने वाले ही इतिहास रचते हैं।", a: "— No Excuses" },
+  { q: "रोज़ का 1% सुधार साल भर में आपको 37 गुना बेहतर बना देता है।", a: "— Atomic Habits" },
+  { q: "गलतियाँ इस बात का सबूत हैं कि आप कोशिश कर रहे हैं।", a: "— Learn from Mistakes" },
+  { q: "खुद पर विश्वास रखो, तुम जितना सोचते हो उससे कहीं ज़्यादा काबिल हो।", a: "— Self Belief" },
+  { q: "आलस्य को आज छोड़ोगे, तभी कल अपनी पसंद की ज़िंदगी जी पाओगे।", a: "— Discipline" },
+  { q: "कड़ी मेहनत का कोई शॉर्टकट नहीं होता।", a: "— Hard Work Pays" },
+  { q: "मंज़िलें उन्हीं को मिलती हैं जिनके सपनों में जान होती है।", a: "— Stay Motivated" }
+];
+let quoteOffset = 0;
+function getDayOfYear() {
+  const now = new Date();
+  const start = new Date(now.getFullYear(), 0, 0);
+  return Math.floor((now - start) / 86400000);
+}
+function renderQuote() {
+  const idx = (getDayOfYear() + quoteOffset) % DAILY_QUOTES.length;
+  const item = DAILY_QUOTES[idx];
+  if ($("#dailyQuoteTxt")) $("#dailyQuoteTxt").textContent = "“" + item.q + "”";
+  if ($("#dailyQuoteAuth")) $("#dailyQuoteAuth").textContent = item.a;
+}
+function nextQuote() { quoteOffset++; renderQuote(); }
+
+let calViewDate = new Date();
+function shiftCal(dir) {
+  if (dir === 0) calViewDate = new Date();
+  else calViewDate = new Date(calViewDate.getFullYear(), calViewDate.getMonth() + dir, 1);
+  renderCalendar();
+}
+function renderCalendar() {
+  const grid = $("#calGrid"); if (!grid) return;
+  const y = calViewDate.getFullYear(), m = calViewDate.getMonth();
+  const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  if ($("#calMonthTitle")) $("#calMonthTitle").textContent = `📅 ${monthNames[m]} ${y}`;
+
+  const firstDay = new Date(y, m, 1).getDay();
+  const totalDays = new Date(y, m + 1, 0).getDate();
+  const todayStr = tk();
+  const examDate = (st.examGoal && st.examGoal.date) || "";
+  const testDates = new Set((st.testHistory || []).map(h => h.date));
+
+  let cells = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(d => `<div class="cal-dow">${d}</div>`);
+  for (let i = 0; i < firstDay; i++) cells.push('<div class="cal-day empty-d"></div>');
+  for (let d = 1; d <= totalDays; d++) {
+    const ds = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    let cls = "cal-day";
+    if (ds === todayStr) cls += " today";
+    if ((st.foc && st.foc[ds] > 0) || testDates.has(ds)) cls += " studied";
+    if (examDate && ds === examDate) cls += " exam-d";
+    cells.push(`<div class="${cls}" title="${ds}">${d}</div>`);
+  }
+  grid.innerHTML = cells.join("");
+}
+
 /* ---------- BACKUP / RESTORE ---------- */
 function exportBackup() {
   const blob = new Blob([JSON.stringify(st, null, 2)], { type: "application/json" });
@@ -1859,6 +2016,13 @@ function ui() {
   const totalBm = st.bmQs.length + st.bmMedia.length;
 
   const lv = getLevelInfo(st.xp || 0);
+  const nowD = new Date();
+  const shortDate = nowD.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+  const fullDate = nowD.toLocaleDateString("en-IN", { weekday: "short", day: "2-digit", month: "short", year: "numeric" });
+  if ($("#topDate")) $("#topDate").textContent = shortDate;
+  if ($("#heroDate")) $("#heroDate").textContent = fullDate;
+  renderQuote();
+  renderCalendar();
   $("#topXP").textContent = $("#sideXP").textContent = st.xp || 0;
   $("#sideLevel").textContent = lv.name;
   $("#sideXpFill").style.width = lv.pct + "%";
@@ -2044,6 +2208,8 @@ function ui() {
 }
 
 doCalc(); doSpd(); ui();
+updateLiveClock();
+setInterval(updateLiveClock, 1000);
 
 /* Unregister old Service Worker so updates always load cleanly */
 if ("serviceWorker" in navigator) {

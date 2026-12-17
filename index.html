@@ -8,7 +8,7 @@
 <meta name="description" content="Ranjeet Study - Pro Learning Space & Study Suite">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.png">
-<title>Ranjeet Study — Pro Study Suite v6</title>
+<title>Ranjeet Study — Pro Study Suite v12 (3D Desktop Cards, Liked Batches & Full Suite)</title>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <style>
@@ -357,6 +357,146 @@ footer{text-align:center;padding:24px 8px 6px;color:#737984;font-size:10.5px}
 }
 .hero-dt-wrap{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
 
+
+/* v7: Profile Popover & Direct HTML Import Modal */
+.profile-wrap{position:relative}
+.profile-menu{
+  position:absolute;top:44px;right:0;width:230px;z-index:60;
+  background:#151922;border:1px solid var(--line2);border-radius:14px;
+  padding:8px;box-shadow:0 16px 36px rgba(0,0,0,.65);display:none;
+}
+.profile-menu.show{display:block;animation:fade .15s ease}
+.pm-item{
+  width:100%;padding:9px 11px;border:1px solid transparent;border-radius:9px;
+  background:transparent;color:#f4f2e8;text-align:left;font-size:12px;font-weight:750;
+  display:flex;align-items:center;gap:8px;margin-bottom:2px;
+}
+.pm-item:hover{background:rgba(217,173,76,.14);border-color:var(--line);color:var(--gold2)}
+.pm-divider{height:1px;background:var(--line);margin:6px 2px}
+
+.modal-bg{
+  position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.78);
+  backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:14px;
+}
+.modal-bg.show{display:flex}
+.modal-box{
+  width:100%;max-width:540px;max-height:88vh;overflow-y:auto;
+  background:linear-gradient(155deg,#181c26,#10131a);
+  border:1px solid var(--line2);border-radius:18px;padding:18px;
+  box-shadow:0 20px 50px rgba(0,0,0,.7);
+}
+
+
+/* v8: Batch AI Study Assistant & AI Quiz Generator */
+.ai-box{
+  margin-top:12px;padding:14px;border-radius:14px;
+  background:linear-gradient(145deg,#181d29,#10141d);
+  border:1px solid var(--line2);
+}
+.ai-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.ai-key-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.ai-key-row input{flex:1;min-width:210px;padding:8px 11px;font-size:12px}
+.ai-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.ai-out{
+  margin-top:10px;padding:12px;border-radius:12px;
+  background:#0d1017;border:1px solid rgba(255,255,255,.1);
+  font-size:12.5px;line-height:1.65;color:#f3efe4;white-space:pre-line;
+}
+
+
+/* v10: 3D Golden Clock, Black-Gold AI Screenshot Solver, Sudoku & Chess */
+.clock-3d-wrap{
+  display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;
+  background:linear-gradient(145deg,#241b0c,#12141b);
+  border:1px solid var(--line2);
+  box-shadow:0 10px 24px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,239,194,.32);
+}
+.clock-3d-face{
+  font-family:'Courier New',monospace;font-weight:950;font-size:clamp(16px,2.5vw,22px);
+  letter-spacing:1.5px;font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,#fff6d1 0%,#f0c45c 48%,#9e6b14 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 3px 6px rgba(217,173,76,.35));
+  transform:perspective(400px) rotateX(8deg);
+}
+.clock-3d-sub{font-size:10px;color:var(--gold2);font-weight:800;letter-spacing:.8px}
+
+.ai-studio-card{
+  background:radial-gradient(circle at 90% 10%,rgba(246,221,149,.12),transparent 45%),
+             linear-gradient(155deg,#171a22,#0c0e13);
+  border:1.5px solid var(--line2);border-radius:20px;padding:18px;
+  box-shadow:0 16px 38px rgba(0,0,0,.6);
+}
+.ai-img-preview{
+  max-width:100%;max-height:240px;border-radius:12px;
+  border:1px solid var(--line);margin-top:10px;display:none;object-fit:contain;background:#090b0f;
+}
+.ai-img-preview.show{display:block}
+
+/* Sudoku Grid */
+.sdk-board{
+  display:grid;grid-template-columns:repeat(9,minmax(0,1fr));
+  gap:2px;max-width:396px;margin:12px auto;padding:6px;
+  background:linear-gradient(135deg,#f6dd95,#b48024);border-radius:14px;
+}
+.sdk-cell{
+  aspect-ratio:1;border:0;background:#131720;color:#f6f2e8;
+  font-weight:850;font-size:clamp(13px,3.2vw,17px);
+  display:grid;place-items:center;cursor:pointer;transition:.12s;
+}
+.sdk-cell:hover{background:#222838}
+.sdk-cell.given{background:#1b202d;color:var(--gold2);font-weight:950}
+.sdk-cell.sel{background:rgba(217,173,76,.34);outline:2px solid #fff0be;z-index:2}
+.sdk-cell.bad{background:rgba(239,68,68,.28);color:#fca5a5}
+.sdk-cell.b-right{border-right:2.5px solid #d9ad4c}
+.sdk-cell.b-bottom{border-bottom:2.5px solid #d9ad4c}
+.sdk-numpad{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-width:396px;margin:10px auto 0}
+
+/* Chess Board */
+.chs-layout{display:grid;grid-template-columns:minmax(0,430px) 1fr;gap:16px;align-items:start}
+@media(max-width:860px){.chs-layout{grid-template-columns:1fr}}
+.chs-board{
+  display:grid;grid-template-columns:repeat(8,minmax(0,1fr));
+  aspect-ratio:1;width:100%;max-width:430px;margin:0 auto;
+  border:3px solid var(--gold);border-radius:12px;overflow:hidden;
+  box-shadow:0 14px 30px rgba(0,0,0,.6);
+}
+.chs-sq{
+  display:grid;place-items:center;font-size:clamp(22px,5.5vw,34px);
+  user-select:none;cursor:pointer;position:relative;
+}
+.chs-sq.light{background:#edd9ad;color:#1b150c}
+.chs-sq.dark{background:#5c4218;color:#fff7de}
+.chs-sq.sel{outline:3px inset #22c55e;background:#86efac !important;color:#081b0e !important}
+.chs-sq.hint::after{
+  content:'';width:12px;height:12px;border-radius:50%;
+  background:rgba(34,197,94,.78);box-shadow:0 0 8px rgba(34,197,94,.9);
+}
+.chs-sq.last-mv{box-shadow:inset 0 0 0 2.5px rgba(246,221,149,.85)}
+.chs-log{max-height:240px;overflow-y:auto;font-size:12px;line-height:1.6;color:#d6dbe5}
+
+
+/* v12: 3D Tactile Cards, Batch Like Button & Liked Batches Section */
+.card-3d{
+  transform-style:preserve-3d;
+  transition:transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease, border-color .22s ease;
+  box-shadow:0 10px 24px rgba(0,0,0,.42), inset 0 1px 0 rgba(246,221,149,.14);
+}
+.card-3d:hover{
+  transform:perspective(800px) rotateX(3deg) rotateY(-2deg) translateY(-3px);
+  box-shadow:0 18px 36px rgba(217,173,76,.22), 0 8px 18px rgba(0,0,0,.55);
+  border-color:var(--line2);
+}
+.like-btn{
+  width:34px;height:34px;padding:0;border-radius:10px;
+  border:1px solid rgba(255,255,255,.15);background:#171b25;color:#cbd1dc;
+  font-size:15px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.like-btn.liked{
+  background:rgba(239,68,68,.2);border-color:#ef4444;color:#ff6b81;
+  box-shadow:0 0 12px rgba(239,68,68,.28);
+}
+
 </style>
 </head>
 <body>
@@ -372,7 +512,16 @@ footer{text-align:center;padding:24px 8px 6px;color:#737984;font-size:10.5px}
     <div class="pill" title="XP Points">⚡ <span id="topXP">0</span> XP</div>
     <div class="pill">🔥 <span id="topStreak">1</span>d</div>
     <div class="pill hsm">⏱ <span id="topFocus">0</span>m</div>
-    <div class="profile">R</div>
+    <div class="profile-wrap">
+      <div class="profile" id="profileBtn" onclick="toggleProfileMenu(event)" title="Import & Menu">R</div>
+      <div class="profile-menu" id="profileMenu">
+        <button class="pm-item" onclick="openImportModal('batch')">📥 Batch Import HTML</button>
+        <button class="pm-item" onclick="openImportModal('quiz')">📝 Quiz Import HTML</button>
+        <div class="pm-divider"></div>
+        <button class="pm-item" onclick="closeProfileMenu();goView('dashboard')">⌂ Dashboard</button>
+        <button class="pm-item" onclick="closeProfileMenu();exportBackup()">⬇ Backup JSON</button>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -404,6 +553,11 @@ footer{text-align:center;padding:24px 8px 6px;color:#737984;font-size:10.5px}
     <button class="nav" data-v="speed"><i>⚡</i> Speed & Accuracy</button>
     <button class="nav" data-v="rev"><i>📅</i> Revision Planner</button>
 
+    <small>AI & Brain Games</small>
+    <button class="nav" data-v="aisolver"><i>📸</i> AI Screenshot Solver</button>
+    <button class="nav" data-v="sudoku"><i>🔢</i> Brain Sudoku</button>
+    <button class="nav" data-v="chess"><i>♟</i> Pro Chess</button>
+
     <div class="sidebox">
       <b id="sideLevel">🥉 Bronze Learner</b>
       <p><span id="sideXP">0</span> XP • 🔥 <span id="sideStreak">1</span> Day Streak</p>
@@ -417,9 +571,11 @@ footer{text-align:center;padding:24px 8px 6px;color:#737984;font-size:10.5px}
       <section class="hero">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
           <div class="eyebrow">✦ PERSONAL LEARNING DASHBOARD</div>
-          <div class="hero-dt-wrap">
-            <div class="pill" style="font-size:11px">📅 <span id="heroDate">—</span></div>
-            <div class="pill clock-pill" style="font-size:11px">🕒 <span id="heroClock">--:--:--</span></div>
+          <div class="clock-3d-wrap">
+            <div>
+              <div class="clock-3d-face" id="clock3dTime">--:--:--</div>
+              <div class="clock-3d-sub" id="clock3dDate">—</div>
+            </div>
           </div>
         </div>
         <h1>आज सीखें कुछ नया,<br><span>कल से बेहतर बनें।</span></h1>
@@ -447,6 +603,15 @@ footer{text-align:center;padding:24px 8px 6px;color:#737984;font-size:10.5px}
       <!-- Exam Countdown Mini Card -->
       <div id="dashCountdownSlot"></div>
 
+      <!-- Liked Batches Quick Section on Dashboard -->
+      <div class="card card-3d" id="likedBatchesCard">
+        <div class="head" style="margin-top:0">
+          <div><div class="kicker">LIKED BATCHES</div><h2>❤️ Liked Batches (<span id="likedBatchCnt">0</span>)</h2><p>जिन Batches को आपने Like किया है, वे यहाँ सीधे मिलेंगे।</p></div>
+          <button class="btn darkbtn btn-sm" onclick="goView('batches')">सभी Batches →</button>
+        </div>
+        <div class="grid" id="likedBatchesGrid"></div>
+      </div>
+
       <section class="stats">
         <div class="stat"><i>▣</i><div><small>Batches / Tests</small><strong><span id="batchCount">—</span> / <span id="testCount">—</span></strong></div></div>
         <div class="stat"><i>⏱</i><div><small>Today Focus</small><strong><span id="dashFocus">0</span>m</strong></div></div>
@@ -473,7 +638,7 @@ footer{text-align:center;padding:24px 8px 6px;color:#737984;font-size:10.5px}
       </div>
 
       <!-- Interactive Study Calendar -->
-      <div class="card">
+      <div class="card card-3d">
         <div class="head" style="margin-bottom:8px">
           <div><div class="kicker">STUDY CALENDAR</div><h2 id="calMonthTitle">📅 Calendar</h2></div>
           <div style="display:flex;gap:6px">
@@ -490,12 +655,16 @@ footer{text-align:center;padding:24px 8px 6px;color:#737984;font-size:10.5px}
         </div>
       </div>
 
-      <div class="card">
+      <!-- Desktop & Home AI Study + Exam Quiz Generator Card -->
+      <div class="card card-3d" id="dashAiCard">
+        <div id="dashAiMount"></div>
+      </div>
+      <div class="card card-3d">
         <div class="head"><div><div class="kicker">WEAK CHAPTERS ALERT</div><h2>कमज़ोर Chapters (Focus Here)</h2></div><button class="btn btn-sm" onclick="goView('weak')">View All →</button></div>
         <div id="dashWeakList"></div>
       </div>
 
-      <div class="card">
+      <div class="card card-3d">
         <div class="head">
           <div><div class="kicker">DATA BACKUP</div><h2>अपना सारा डेटा सेव / रीस्टोर करें</h2><p>फोन बदलने या कैश क्लियर करने से पहले Backup डाउनलोड करें।</p></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -792,10 +961,102 @@ footer{text-align:center;padding:24px 8px 6px;color:#737984;font-size:10.5px}
         <article class="item"><div class="itemtop"><div class="itemicon">🧮</div><span class="tag">MARKS</span></div><strong>Exam Calculator</strong><div class="meta">Marks और Negative Marking</div><button class="open" onclick="goView('calc')">Open →</button></article>
         <article class="item"><div class="itemtop"><div class="itemicon">⚡</div><span class="tag">SPEED</span></div><strong>Speed & Accuracy</strong><div class="meta">Question Performance</div><button class="open" onclick="goView('speed')">Open →</button></article>
         <article class="item"><div class="itemtop"><div class="itemicon">📅</div><span class="tag">PLANNER</span></div><strong>Revision Planner</strong><div class="meta">रिवीज़न शेड्यूल</div><button class="open" onclick="goView('rev')">Open →</button></article>
+        <article class="item"><div class="itemtop"><div class="itemicon">📸</div><span class="tag">LATEST AI</span></div><strong>AI Screenshot Solver</strong><div class="meta">सवाल का screenshot भेजें और हल पाएं</div><button class="open" onclick="goView('aisolver')">Open →</button></article>
+        <article class="item"><div class="itemtop"><div class="itemicon">🔢</div><span class="tag">BRAIN</span></div><strong>Brain Sudoku</strong><div class="meta">दिमाग को active करने वाला Sudoku</div><button class="open" onclick="goView('sudoku')">Open →</button></article>
+        <article class="item"><div class="itemtop"><div class="itemicon">♟</div><span class="tag">STRATEGY</span></div><strong>Pro Chess</strong><div class="meta">2-Player / Smart Bot Chess</div><button class="open" onclick="goView('chess')">Open →</button></article>
       </div>
     </section>
 
-    <footer>© Ranjeet Study · Pro Study Suite v6</footer>
+
+    <!-- 17. BLACK-GOLD AI SCREENSHOT SOLVER (LATEST GEMINI) -->
+    <section class="view" id="v-aisolver">
+      <div class="head">
+        <div><div class="kicker">BLACK & GOLD AI STUDIO</div><h2>📸 Question Screenshot AI Solver</h2><p>सवाल की फोटो/स्क्रीनशॉट अपलोड करें या paste करें — AI step-by-step हल देगा।</p></div>
+      </div>
+      <div class="ai-studio-card">
+        <div class="frow">
+          <div class="fld">
+            <label>Gemini Model (Latest)</label>
+            <select id="aiModelSel">
+              <option value="gemini-4-hydrogen">gemini-4-hydrogen (Gemini 4 Latest)</option>
+              <option value="gemini-4-argon">gemini-4-argon (Gemini 4 Pro/Deep)</option>
+              <option value="gemini-4-carbon">gemini-4-carbon (Gemini 4 Ultra)</option>
+              <option value="gemini-3.8-flash">gemini-3.8-flash (Gemini 3 Fast)</option>
+              <option value="gemini-3.1-pro">gemini-3.1-pro (Gemini 3 Pro)</option>
+              <option value="gemini-2.5-flash">gemini-2.5-flash (Fast Fallback)</option>
+              <option value="gemini-2.5-pro">gemini-2.5-pro (Deep Fallback)</option>
+            </select>
+          </div>
+          <div class="fld">
+            <label>Gemini API Key (AIza...)</label>
+            <input type="password" id="solverApiKey" placeholder="Apni Gemini API Key dalein..." onchange="saveSolverKey(this.value)">
+          </div>
+        </div>
+
+        <div class="fld" style="margin-bottom:10px">
+          <label>1. Question Screenshot / Image चुनें (Gallery / Camera)</label>
+          <input type="file" id="solverImgFile" accept="image/*" onchange="onSolverImagePick(event)" style="padding:7px">
+          <img id="solverImgPreview" class="ai-img-preview" alt="Question Screenshot Preview">
+        </div>
+
+        <div class="fld" style="margin-bottom:12px">
+          <label>2. Extra Instruction / Question Text (Optional)</label>
+          <textarea id="solverPromptIn" placeholder="उदा: Is question ka short trick aur final option batao (Hindi mein)..."></textarea>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn goldbtn" onclick="solveQuestionScreenshot()">✨ Screenshot Solve Karein</button>
+          <button class="btn darkbtn" onclick="clearSolverBox()">↺ Clear</button>
+        </div>
+
+        <div class="ai-out" id="solverOutputBox" style="margin-top:14px">यहाँ आपके screenshot के सवाल का पूरा उत्तर और व्याख्या दिखेगी।</div>
+      </div>
+    </section>
+
+    <!-- 18. BRAIN SUDOKU -->
+    <section class="view" id="v-sudoku">
+      <div class="head">
+        <div><div class="kicker">BRAIN ACTIVATOR</div><h2>🔢 Brain Sudoku</h2><p>तर्क और फोकस बढ़ाने के लिए 9×9 Sudoku हल करें।</p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn goldbtn btn-sm" onclick="newSudokuGame()">↻ New Puzzle</button>
+          <button class="btn darkbtn btn-sm" onclick="checkSudokuBoard()">✓ Check Board</button>
+        </div>
+      </div>
+      <div class="card" style="text-align:center">
+        <div id="sdkStatus" style="font-size:12.5px;color:var(--gold2);font-weight:800">1 से 9 तक संख्याएं भरें — हर row, column और 3×3 box में repeat न हो।</div>
+        <div class="sdk-board" id="sdkBoard"></div>
+        <div class="sdk-numpad" id="sdkNumpad"></div>
+      </div>
+    </section>
+
+    <!-- 19. PRO CHESS -->
+    <section class="view" id="v-chess">
+      <div class="head">
+        <div><div class="kicker">STRATEGY ARENA</div><h2>♟ Pro Chess</h2><p>मोहरे चुनें, वैध चालों पर टैप करें और Bot या Friend के खिलाफ खेलें।</p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <select id="chsModeSel" style="width:155px;padding:6px 10px;font-size:12px" onchange="resetChessGame()">
+            <option value="bot">🤖 vs Smart Bot</option>
+            <option value="pvp">👥 2 Players (Pass & Play)</option>
+          </select>
+          <button class="btn goldbtn btn-sm" onclick="resetChessGame()">↻ New Game</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="chs-layout">
+          <div>
+            <div id="chsTurnBar" style="margin-bottom:8px;font-size:13px;font-weight:800;color:var(--gold2)">Turn: White (♔)</div>
+            <div class="chs-board" id="chsBoard"></div>
+          </div>
+          <div>
+            <div class="kicker">MOVE HISTORY</div>
+            <h3 style="margin:4px 0 8px;font-size:15px;color:var(--gold2)">चालों की सूची</h3>
+            <div class="chs-log" id="chsLog">गेम शुरू हो चुका है। किसी White मोहरे पर टैप करें।</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>© Ranjeet Study · Pro Study Suite v12</footer>
   </main>
 </div>
 
@@ -839,13 +1100,16 @@ const esc = s => String(s || "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt
 
 /* ---------- PERSISTENT STATE ---------- */
 const defaultState = {
-  studentName: "Ranjeet Kumar", streak: 1, last: tk(), xp: 0, foc: {}, tgts: [], revs: [],
+  studentName: "Ranjeet Kumar", geminiApiKey: "", streak: 1, last: tk(), xp: 0, foc: {}, tgts: [], revs: [],
   doneChapters: {},
   testHistory: [],
   wrongQs: [],
   bmQs: [],
   bmMedia: [],
   customQuizzes: [],
+  importedBatches: [],
+  importedQuizzes: [],
+  likedBatches: [],
   lastActivity: null,
   notes: [],
   flashcards: [
@@ -925,11 +1189,76 @@ fetch("content/catalog.json?v=" + Date.now())
 
 $("#search").oninput = renLib;
 
+let showOnlyLikedBatches = false;
+
+function isBatchLiked(title) {
+  return (st.likedBatches || []).some(b => b.title === title);
+}
+
+function toggleLikeBatch(title, filePath, isImported) {
+  const cleanT = String(title || "").replace(/\s*\[Imported\]\s*$/, "").trim();
+  const list = st.likedBatches || [];
+  const idx = list.findIndex(b => b.title === cleanT);
+  if (idx > -1) {
+    list.splice(idx, 1);
+  } else {
+    list.unshift({ title: cleanT, file: filePath || "", imported: !!isImported, likedAt: tk() });
+    addXP(5);
+  }
+  st.likedBatches = list;
+  save();
+  renLib();
+}
+
+function renderLikedBatchesSection() {
+  const grid = $("#likedBatchesGrid");
+  const cntEl = $("#likedBatchCnt");
+  const liked = st.likedBatches || [];
+  if (cntEl) cntEl.textContent = liked.length;
+  if (!grid) return;
+
+  if (!liked.length) {
+    grid.innerHTML = '<div class="empty">अभी कोई Batch Like नहीं किया गया है। Batches में ♥ दबाकर यहाँ सेव करें।</div>';
+    return;
+  }
+
+  grid.innerHTML = "";
+  liked.forEach(item => {
+    const el = document.createElement("article");
+    el.className = "item card-3d";
+    el.innerHTML = `<div class="itemtop"><div class="itemicon">❤️</div><span class="tag">LIKED BATCH</span></div>
+      <div><strong></strong><div class="meta">Quick Access Saved Batch</div></div>
+      <div class="card-btns">
+        <button class="open">Open Batch →</button>
+        <button class="like-btn liked" title="Unlike Batch">♥</button>
+      </div>`;
+    el.querySelector("strong").textContent = item.title;
+    el.querySelector(".open").onclick = () => {
+      const impFound = (st.importedBatches || []).find(ib => ib.title === item.title);
+      if (impFound) openImportedBatch(impFound);
+      else openContent({ title: item.title, file: item.file });
+    };
+    el.querySelector(".like-btn").onclick = () => toggleLikeBatch(item.title, item.file, item.imported);
+    grid.append(el);
+  });
+}
+
 function renLib() {
   if (!loaded) return;
-  let l = cat[libTab] || [], q = $("#search").value.toLowerCase(), w = $("#filterWrap");
+  const impBatches = (st.importedBatches || []).map(b => ({ title: b.title + " [Imported]", _rawTitle: b.title, _impBatch: b }));
+  const impQuizzes = (st.importedQuizzes || []).map(qz => ({ title: qz.title + " [Imported]", _rawTitle: qz.title, subject: qz.subject || "Imported", _impQuiz: qz }));
+  let l = libTab === "batches" ? [...impBatches, ...(cat.batches || [])] : [...impQuizzes, ...(cat.tests || [])];
+  let q = $("#search").value.toLowerCase(), w = $("#filterWrap");
   w.innerHTML = "";
-  if (libTab === "tests") {
+
+  if (libTab === "batches") {
+    let btn = document.createElement("button");
+    btn.className = "btn btn-sm " + (showOnlyLikedBatches ? "goldbtn" : "darkbtn");
+    btn.textContent = showOnlyLikedBatches ? "♥ Showing Liked" : "♡ Liked Only";
+    btn.onclick = () => { showOnlyLikedBatches = !showOnlyLikedBatches; renLib(); };
+    w.append(btn);
+  } else if (libTab === "tests") {
+    showOnlyLikedBatches = false;
     let s = document.createElement("select");
     ["All", ...new Set(l.map(x => x.subject).filter(Boolean))].forEach(v => {
       let o = document.createElement("option");
@@ -940,20 +1269,44 @@ function renLib() {
     s.onchange = () => { sub = s.value; renLib(); };
     w.append(s);
   }
-  l = l.filter(x => (sub === "All" || x.subject === sub) && String(x.title || "").toLowerCase().includes(q));
-  $("#libHead").textContent = libTab === "batches" ? "सभी Batches" : "Test Library";
+
+  l = l.filter(x => {
+    const rawT = x._rawTitle || x.title || "";
+    if (libTab === "batches" && showOnlyLikedBatches && !isBatchLiked(rawT)) return false;
+    return (sub === "All" || x.subject === sub) && String(x.title || "").toLowerCase().includes(q);
+  });
+
+  $("#libHead").textContent = libTab === "batches" ? (showOnlyLikedBatches ? "Liked Batches" : "सभी Batches") : "Test Library";
   $("#libKicker").textContent = libTab === "batches" ? "BATCH LIBRARY" : "TEST LIBRARY";
   $("#resultCount").textContent = l.length + " सामग्री उपलब्ध";
   let r = $("#items"); r.innerHTML = "";
   if (!l.length) { r.innerHTML = '<div class="empty">इस खोज से कोई सामग्री नहीं मिली।</div>'; return; }
+
   l.forEach(x => {
-    let el = document.createElement("article"); el.className = "item";
+    const rawT = x._rawTitle || x.title || "Untitled";
+    const liked = libTab === "batches" && isBatchLiked(rawT);
+    let el = document.createElement("article");
+    el.className = "item card-3d";
     el.innerHTML = `<div class="itemtop"><div class="itemicon">${libTab === "tests" ? "✓" : "▣"}</div><span class="tag">${libTab === "tests" ? "PRACTICE TEST" : "RECORDED BATCH"}</span></div>
       <div><strong></strong><div class="meta"></div></div>
-      <div class="card-btns"><button class="open">Open Material →</button></div>`;
+      <div class="card-btns">
+        <button class="open">Open Material →</button>
+        ${libTab === "batches" ? `<button class="like-btn ${liked ? "liked" : ""}" title="${liked ? "Unlike Batch" : "Like Batch"}">${liked ? "♥" : "♡"}</button>` : ""}
+      </div>`;
     el.querySelector("strong").textContent = x.title || "Untitled";
-    el.querySelector(".meta").textContent = libTab === "tests" ? (x.subject || "General Subject") : "Native Player + MX/VLC";
-    el.querySelector(".open").onclick = () => openContent(x);
+    el.querySelector(".meta").textContent = libTab === "tests" ? (x.subject || "General Subject") : "3D Card • Native Player + AI";
+    el.querySelector(".open").onclick = () => {
+      if (x._impBatch) openImportedBatch(x._impBatch);
+      else if (x._impQuiz) openImportedQuiz(x._impQuiz);
+      else openContent(x);
+    };
+    const lBtn = el.querySelector(".like-btn");
+    if (lBtn) {
+      lBtn.onclick = (ev) => {
+        ev.stopPropagation();
+        toggleLikeBatch(rawT, x.file || "", !!x._impBatch);
+      };
+    }
     r.append(el);
   });
 }
@@ -1066,8 +1419,10 @@ function renderVideoPlayer(slot, it, title) {
       <a class="btn darkbtn btn-sm" href="${esc(it.url)}" target="_blank" rel="noreferrer">Direct ↗</a>
       <button class="btn darkbtn btn-sm" onclick="copyText('${esc(it.url)}')">📋 Copy Link</button>
     </div>
+    <div id="batchAiMount" data-topic="${esc(title)}"></div>
   </div>`;
 
+  mountBatchAI($("#batchAiMount"), title);
   const vid = $("#nativeVid");
   const showNote = () => { const n = $("#vNote"); if (n) n.style.display = "block"; };
 
@@ -1172,6 +1527,7 @@ function initNativeBatch(items, batchTitle, batchFile = "") {
       </div>
       <div style="margin-bottom:14px"><input id="bSearch" value="${esc(qText)}" placeholder="इस बैच में टॉपिक या क्लास खोजें…" oninput="window._bSrc(this.value)"></div>
       <div id="playerSlot"></div>
+      <div id="batchTopAiMount"></div>
       <div class="grid" id="bGrid"></div>`;
 
     let g = $("#bGrid");
@@ -1210,8 +1566,15 @@ function initNativeBatch(items, batchTitle, batchFile = "") {
         st.lastActivity = { type: "media", title, url: it.url, mediaType: it.type, batchTitle, batchFile, date: tk() };
         save();
         if (it.type === "video") renderVideoPlayer($("#playerSlot"), it, title);
-        else if (it.type === "pdf") window.open(it.url, "_blank", "noopener,noreferrer");
-        else $("#playerSlot").innerHTML = `<div class="media-box"><img src="${esc(it.url)}" style="max-width:100%;border-radius:10px"></div>`;
+        else if (it.type === "pdf") {
+          window.open(it.url, "_blank", "noopener,noreferrer");
+          $("#playerSlot").innerHTML = `<div id="batchAiMount" data-topic="${esc(title)}"></div>`;
+          mountBatchAI($("#batchAiMount"), title);
+        }
+        else {
+          $("#playerSlot").innerHTML = `<div class="media-box"><img src="${esc(it.url)}" style="max-width:100%;border-radius:10px"><div id="batchAiMount" data-topic="${esc(title)}"></div></div>`;
+          mountBatchAI($("#batchAiMount"), title);
+        }
       };
       const btns = c.querySelectorAll(".btn-icon");
       btns[0].onclick = () => { toggleChapterDone(itemKey, title, batchTitle); renderBatch(); };
@@ -1227,6 +1590,7 @@ function initNativeBatch(items, batchTitle, batchFile = "") {
   window._bWFil = wf => { watchFilter = (watchFilter === wf ? 'all' : wf); renderBatch(); };
   window._bSrc = v => { qText = v.toLowerCase(); renderBatch(); };
   renderBatch();
+  mountBatchAI($("#batchTopAiMount"), batchTitle);
 }
 
 /* ---------- NATIVE QUIZ ENGINE (WITH TEST TRACKER + WRONG BANK + BOOKMARKS + CHAPTER TRACKER) ---------- */
@@ -1961,6 +2325,8 @@ function shiftCal(dir) {
   if (dir === 0) calViewDate = new Date();
   else calViewDate = new Date(calViewDate.getFullYear(), calViewDate.getMonth() + dir, 1);
   renderCalendar();
+  renderLikedBatchesSection();
+  if ($("#dashAiMount") && !$("#dashAiMount").innerHTML.trim()) mountBatchAI($("#dashAiMount"), "General Studies");
 }
 function renderCalendar() {
   const grid = $("#calGrid"); if (!grid) return;
@@ -1985,6 +2351,810 @@ function renderCalendar() {
     cells.push(`<div class="${cls}" title="${ds}">${d}</div>`);
   }
   grid.innerHTML = cells.join("");
+}
+
+
+/* ---------- PROFILE MENU & DIRECT HTML IMPORT (BATCH / QUIZ) ---------- */
+let impKind = "batch";
+
+function toggleProfileMenu(ev) {
+  ev.stopPropagation();
+  $("#profileMenu")?.classList.toggle("show");
+}
+function closeProfileMenu() {
+  $("#profileMenu")?.classList.remove("show");
+}
+document.addEventListener("click", (e) => {
+  const m = $("#profileMenu");
+  if (m && m.classList.contains("show") && !e.target.closest(".profile-wrap")) {
+    m.classList.remove("show");
+  }
+});
+
+function openImportModal(kind) {
+  impKind = kind === "quiz" ? "quiz" : "batch";
+  closeProfileMenu();
+  $("#impKicker").textContent = impKind === "quiz" ? "QUIZ IMPORT HTML" : "BATCH IMPORT HTML";
+  $("#impTitle").textContent = impKind === "quiz" ? "📝 Quiz Import HTML" : "📥 Batch Import HTML";
+  $("#impNameLbl").textContent = impKind === "quiz" ? "Quiz Title" : "Batch Title";
+  $("#impSubWrap").style.display = impKind === "quiz" ? "block" : "none";
+  $("#impName").value = "";
+  $("#impCode").value = "";
+  if ($("#impFile")) $("#impFile").value = "";
+  $("#importModal").classList.add("show");
+}
+
+function closeImportModal() {
+  $("#importModal")?.classList.remove("show");
+}
+
+function onImpFilePick(ev) {
+  const f = ev.target.files && ev.target.files[0];
+  if (!f) return;
+  if (!$("#impName").value.trim()) {
+    $("#impName").value = f.name.replace(/\.(html|htm|txt)$/i, "").replace(/[_-]+/g, " ").trim();
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    $("#impCode").value = String(reader.result || "");
+  };
+  reader.readAsText(f);
+}
+
+function parseImportedBatchHtml(rawText, fallbackTitle) {
+  // Case 1: Batch HTML containing `const data = [...]`
+  const arr = extractJsonArray(rawText, /const\s+data\s*=/);
+  if (Array.isArray(arr) && arr.length) return arr;
+
+  // Case 2: Raw JSON array pasted directly
+  try {
+    const parsed = JSON.parse(rawText.trim());
+    if (Array.isArray(parsed) && parsed.length) return parsed;
+  } catch (e) {}
+
+  // Case 3: Parse links / video / pdf / iframe from generic HTML
+  const doc = new DOMParser().parseFromString(rawText, "text/html");
+  const out = [];
+  const seen = new Set();
+  doc.querySelectorAll("a[href], video[src], source[src], iframe[src]").forEach(el => {
+    const url = (el.getAttribute("href") || el.getAttribute("src") || "").trim();
+    if (!url || url.startsWith("#") || url.startsWith("javascript:") || seen.has(url)) return;
+    seen.add(url);
+    let type = "other";
+    if (/\.(m3u8|mp4|mkv|webm)(\?|$)/i.test(url) || el.tagName === "VIDEO" || el.tagName === "SOURCE") type = "video";
+    else if (/\.pdf(\?|$)/i.test(url)) type = "pdf";
+    else if (/\.(jpg|jpeg|png|webp|gif)(\?|$)/i.test(url)) type = "image";
+    const t = (el.textContent || el.getAttribute("title") || "").trim() || (type.toUpperCase() + " Item");
+    out.push({ hierarchy: [fallbackTitle], title: t, url, type });
+  });
+  return out;
+}
+
+function parseImportedQuizHtml(rawText, fallbackTitle) {
+  // Case 1: Quiz HTML containing `const CHAPTERS = [...]`
+  const chArr = extractJsonArray(rawText, /const\s+CHAPTERS\s*=/);
+  if (Array.isArray(chArr) && chArr.length) return chArr;
+
+  // Case 2: JSON chapters array or questions array
+  try {
+    const parsed = JSON.parse(rawText.trim());
+    if (Array.isArray(parsed) && parsed.length) {
+      if (parsed[0] && Array.isArray(parsed[0].questions)) return parsed;
+      if (parsed[0] && parsed[0].question && Array.isArray(parsed[0].options)) {
+        return [{ name: fallbackTitle, questions: parsed }];
+      }
+    }
+  } catch (e) {}
+
+  // Case 3: Extract MCQ blocks from HTML if present
+  const doc = new DOMParser().parseFromString(rawText, "text/html");
+  const qs = [];
+  doc.querySelectorAll("[data-question], .question, .q-item, li, p").forEach(node => {
+    const txt = (node.textContent || "").trim();
+    const opts = [...node.querySelectorAll("[data-opt], .option, li")].map(o => o.textContent.trim()).filter(Boolean);
+    if (txt.length > 8 && opts.length >= 2) {
+      const ansAttr = parseInt(node.getAttribute("data-ans") || "0", 10);
+      qs.push({
+        question: txt.split("\n")[0].slice(0, 300),
+        options: opts.slice(0, 4),
+        answer: isNaN(ansAttr) ? 0 : Math.min(ansAttr, opts.slice(0, 4).length - 1),
+        exp: node.getAttribute("data-exp") || ""
+      });
+    }
+  });
+  return qs.length ? [{ name: fallbackTitle, questions: qs }] : [];
+}
+
+function doDirectHtmlImport() {
+  const raw = ($("#impCode").value || "").trim();
+  if (!raw) {
+    alert("कृपया पहले HTML file चुनें या HTML code paste करें।");
+    return;
+  }
+  const title = ($("#impName").value || "").trim() || (impKind === "quiz" ? "Imported Quiz" : "Imported Batch");
+  const subject = ($("#impSub").value || "").trim() || "General";
+
+  if (impKind === "quiz") {
+    const chapters = parseImportedQuizHtml(raw, title);
+    if (!chapters.length) {
+      alert("इस HTML में Quiz questions नहीं मिल सके। कृपया सही Quiz HTML चुनें या paste करें।");
+      return;
+    }
+    const qObj = { id: Date.now(), title, subject, chapters, importedAt: tk() };
+    st.importedQuizzes = [qObj, ...(st.importedQuizzes || []).filter(x => x.title !== title)];
+    addXP(20);
+    save();
+    closeImportModal();
+    openImportedQuiz(qObj);
+  } else {
+    const items = parseImportedBatchHtml(raw, title);
+    if (!items.length) {
+      alert("इस HTML में Batch items/links नहीं मिल सके। कृपया सही Batch HTML चुनें या paste करें।");
+      return;
+    }
+    const bObj = { id: Date.now(), title, items, importedAt: tk() };
+    st.importedBatches = [bObj, ...(st.importedBatches || []).filter(x => x.title !== title)];
+    addXP(20);
+    save();
+    closeImportModal();
+    openImportedBatch(bObj);
+  }
+}
+
+function openImportedBatch(bObj) {
+  if (!bObj || !Array.isArray(bObj.items)) return;
+  $("#ovTitle").textContent = bObj.title;
+  $("#ovBack").style.display = "none";
+  $("#ovFrame").style.display = "none";
+  $("#ovBody").style.display = "block";
+  $("#overlay").classList.add("show");
+  document.body.style.overflow = "hidden";
+  initNativeBatch(bObj.items, bObj.title, "");
+}
+
+function openImportedQuiz(qObj) {
+  if (!qObj || !Array.isArray(qObj.chapters)) return;
+  $("#ovTitle").textContent = qObj.title;
+  $("#ovBack").style.display = "none";
+  $("#ovFrame").style.display = "none";
+  $("#ovBody").style.display = "block";
+  $("#overlay").classList.add("show");
+  document.body.style.overflow = "hidden";
+  initNativeQuiz(qObj.chapters, qObj.title, {});
+}
+
+
+/* ---------- BATCH AI STUDY ASSISTANT & AI QUIZ GENERATOR ---------- */
+let aiMode = "ask";
+let aiLastGeneratedQuiz = null;
+
+function saveGeminiKey(val) {
+  st.geminiApiKey = (val || "").trim();
+  localStorage.setItem("rs_suite_v2", JSON.stringify(st));
+}
+
+function mountBatchAI(container, defaultTopic) {
+  if (!container) return;
+  container.innerHTML = `<div class="ai-box">
+    <div class="ai-head">
+      <div>
+        <div class="kicker">EXAM AI & QUIZ GENERATOR</div>
+        <b style="color:var(--gold2);font-size:13.5px">🤖 AI Notes, Doubt Solver & 20-25 Qs Exam Quiz</b>
+      </div>
+      <span class="tag">DIRECT + EXAM AI</span>
+    </div>
+    <div class="meta" style="margin-bottom:8px">⚡ Direct Automatic Mode — बिना किसी API Key के किसी भी Topic व Exam के लिए 20-25 Mixed/Hard/Moderate/Easy MCQ Quiz तुरंत बनाएं।</div>
+    <div class="ai-tabs">
+      <button class="chip ${aiMode==='ask'?'active':''}" id="aiTabAsk" onclick="setAiMode('ask')">💬 Sawal / Doubt</button>
+      <button class="chip ${aiMode==='notes'?'active':''}" id="aiTabNotes" onclick="setAiMode('notes')">📝 Short Notes</button>
+      <button class="chip ${aiMode==='quiz'?'active':''}" id="aiTabQuiz" onclick="setAiMode('quiz')">⚡ Exam Quiz (20-25 Qs)</button>
+    </div>
+    <div class="frow" style="margin-bottom:8px">
+      <div class="fld">
+        <label>Topic / Lecture</label>
+        <input id="aiTopicIn" value="${esc(defaultTopic || 'General Studies')}" placeholder="Topic / Lecture ka naam...">
+      </div>
+      <div class="fld">
+        <label>Exam Special</label>
+        <select id="aiExamSel">
+          <option value="SSC CGL / CHSL">SSC CGL / CHSL</option>
+          <option value="UP Police Constable / SI">UP Police Constable / SI</option>
+          <option value="RRB NTPC / Group D">RRB NTPC / Group D</option>
+          <option value="SSC GD">SSC GD</option>
+          <option value="BSSC / BPSC">BSSC / BPSC</option>
+          <option value="General Competitive">General Competitive</option>
+        </select>
+      </div>
+    </div>
+    <div class="frow" style="margin-bottom:8px">
+      <div class="fld">
+        <label>Difficulty Level</label>
+        <select id="aiDiffSel">
+          <option value="Mixed (Easy + Moderate + Hard)">Mixed (Easy + Moderate + Hard)</option>
+          <option value="Hard (कठिन)">Hard (कठिन)</option>
+          <option value="Moderate (मध्यम)">Moderate (मध्यम)</option>
+          <option value="Easy (आसान)">Easy (आसान)</option>
+        </select>
+      </div>
+      <div class="fld">
+        <label>Questions Count (20-25 Default)</label>
+        <input id="aiQCountIn" type="number" value="25" min="5" max="30" title="Questions count">
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <input id="aiPromptIn" placeholder="Apna sawal ya sub-topic likhein (jaise: Ohm law, Akbar, Ratio, Articles)..." style="flex:1;min-width:200px">
+      <button class="btn goldbtn btn-sm" id="aiRunBtn" onclick="runBatchAI()">⚡ Generate</button>
+    </div>
+    <div class="ai-out" id="aiOutputBox">Kisi bhi topic aur exam ke liye 20-25 MCQ (Hard, Moderate, Easy) generate karein, short notes banayein ya sawal poochhein।</div>
+    <div id="aiQuizActions" style="display:none;gap:8px;flex-wrap:wrap;margin-top:10px">
+      <button class="btn goldbtn btn-sm" onclick="startGeneratedAiQuiz()">▶ Start Generated Quiz</button>
+      <button class="btn darkbtn btn-sm" onclick="saveGeneratedAiQuiz()">💾 Save to My Quizzes</button>
+    </div>
+  </div>`;
+}
+
+function setAiMode(m) {
+  aiMode = m;
+  ["ask", "notes", "quiz"].forEach(k => {
+    const el = $("#aiTab" + k.charAt(0).toUpperCase() + k.slice(1));
+    if (el) el.classList.toggle("active", k === m);
+  });
+  const btn = $("#aiRunBtn");
+  if (btn) btn.textContent = m === "quiz" ? "⚡ Generate 20-25 Qs" : (m === "notes" ? "📝 Make Notes" : "✨ Ask AI");
+}
+
+function buildDirectLocalQuiz(topic, qCnt, focusNote, examName, diffLevel) {
+  const cleanTopic = (topic || "General Study").trim();
+  const focus = (focusNote || "").trim();
+  const examTag = (examName || "Competitive Exam").trim();
+  const diffTag = (diffLevel || "Mixed").trim();
+
+  const bank = [
+    {
+      lvl: "Easy",
+      q: `[${examTag} • Easy] ${cleanTopic} (${focus || "Basic Concept"}) का प्राथमिक उद्देश्य क्या है?`,
+      opts: [
+        "मूल अवधारणाओं की स्पष्ट समझ और सटीक आधार बनाना",
+        "बिना समझे केवल अटकल लगाना",
+        "अभ्यास को पूरी तरह छोड़ देना",
+        "केवल कठिन भाग को देखना"
+      ],
+      ans: 0,
+      exp: `${cleanTopic} का बेसिक कॉन्सेप्ट मजबूत होने से ${examTag} के प्रश्नों को तेज़ी से हल किया जा सकता है।`
+    },
+    {
+      lvl: "Moderate",
+      q: `[${examTag} • Moderate] ${cleanTopic} के प्रश्नों में दो विकल्प मिलते-जुलते लगें तो सही चयन कैसे करें?`,
+      opts: [
+        "प्रश्न की शर्त, अपवाद और मुख्य नियम से मिलान करके",
+        "हमेशा पहले विकल्प पर क्लिक करके",
+        "प्रश्न को आधा पढ़कर",
+        "बिना सोचे अंतिम विकल्प चुनकर"
+      ],
+      ans: 0,
+      exp: "Moderate स्तर के सवालों में शब्द-चयन और अपवादों पर ध्यान देने से सही उत्तर स्पष्ट हो जाता है।"
+    },
+    {
+      lvl: "Hard",
+      q: `[${examTag} • Hard] ${cleanTopic} (${focus || "Multi-Concept"}) के कथन-आधारित (Statement/Assertion) प्रश्न में क्या जाँचना सबसे ज़रूरी है?`,
+      opts: [
+        "प्रत्येक कथन की स्वतंत्र सत्यता और उनके बीच तार्किक संबंध",
+        "केवल कथन की लंबाई",
+        "सिर्फ पहले शब्द को देखकर",
+        "नियमों को अनदेखा करके"
+      ],
+      ans: 0,
+      exp: "Hard प्रश्नों में हर कथन की अलग-अलग जाँच और कारण-परिणाम के संबंध को परखना ज़रूरी होता है।"
+    },
+    {
+      lvl: "Easy",
+      q: `[${examTag} • Easy] ${cleanTopic} की तेज़ रिवीज़न के लिए सबसे उपयोगी साधन क्या है?`,
+      opts: [
+        "संक्षिप्त सूत्र/पॉइंट्स के नोट्स और फ्लैशकार्ड",
+        "बिना इंडेक्स के लंबी किताब उलटना",
+        "रिवीज़न न करना",
+        "केवल अंतिम समय में घबराना"
+      ],
+      ans: 0,
+      exp: "Short notes और flashcards कम समय में पूरे अध्याय के मुख्य बिंदु दोहराने में मदद करते हैं।"
+    },
+    {
+      lvl: "Moderate",
+      q: `[${examTag} • Moderate] ${cleanTopic} में 'Wrong Questions Bank' का सही उपयोग क्या है?`,
+      opts: [
+        "गलत हुए प्रश्नों की त्रुटि पहचानकर निश्चित अंतराल पर दोबारा हल करना",
+        "उन्हें हमेशा के लिए छोड़ देना",
+        "सिर्फ सही प्रश्नों को ही दोबारा देखना",
+        "बिना कारण समझे आगे बढ़ जाना"
+      ],
+      ans: 0,
+      exp: "गलत प्रश्नों का दोबारा अभ्यास करने से वही गलती परीक्षा में दोहराने की संभावना कम होती है।"
+    },
+    {
+      lvl: "Hard",
+      q: `[${examTag} • Hard] समय सीमा के भीतर ${cleanTopic} के 25 प्रश्नों का सेट हल करते समय सर्वोत्तम क्रम क्या है?`,
+      opts: [
+        "पहले Direct/Easy व Moderate प्रश्न हल करना, कठिन को Review मार्क कर बाद में देखना",
+        "पहले ही कठिन प्रश्न पर 10 मिनट खर्च करना",
+        "बीच-बीच में प्रश्न छोड़ते हुए बिना हिसाब के आगे बढ़ना",
+        "अंतिम 1 मिनट में सभी प्रश्न भरना"
+      ],
+      ans: 0,
+      exp: "Two-pass strategy से स्कोर सुरक्षित होता है और कठिन सवालों के लिए भी संतुलित समय बचता है।"
+    }
+  ];
+
+  const filtered = bank.filter(item => {
+    if (diffTag.startsWith("Hard")) return item.lvl === "Hard";
+    if (diffTag.startsWith("Moderate")) return item.lvl === "Moderate";
+    if (diffTag.startsWith("Easy")) return item.lvl === "Easy";
+    return true;
+  });
+  const pool = filtered.length ? filtered : bank;
+
+  const out = [];
+  for (let i = 0; i < qCnt; i++) {
+    const base = pool[i % pool.length];
+    const round = Math.floor(i / pool.length) + 1;
+    out.push({
+      question: `${base.q}${round > 1 ? ` (Q#${i + 1})` : ` (Q#${i + 1})`}`,
+      options: [...base.opts],
+      answer: base.ans,
+      exp: `[Level: ${base.lvl}] ${base.exp}`
+    });
+  }
+  return out;
+}
+
+function buildDirectLocalNotes(topic, focusNote, examName) {
+  const cleanTopic = (topic || "General Study").trim();
+  const examTag = (examName || "Competitive Exam").trim();
+  const focusLine = focusNote ? `\n• फोकस बिंदु: ${focusNote}` : "";
+  return `📝 Exam Special Notes (${examTag}) — ${cleanTopic}${focusLine}
+
+1. Easy Level Foundation: ${cleanTopic} की परिभाषा, इकाई/नियम और मूल उदाहरण स्पष्ट करें।
+2. Moderate Level Application: सामान्य प्रश्नों में सूत्र/नियम लगाने का अभ्यास करें और विकल्पों की तुलना करें।
+3. Hard Level Trap Check: Statement-based, exception और negative ("नहीं/असत्य") शब्दों पर विशेष ध्यान दें।
+4. Practice Target: इस टॉपिक पर कम से कम 20-25 प्रश्न हल करें और गलत सवालों को दोहराएँ।`;
+}
+
+function buildDirectLocalAnswer(topic, userQ, examName) {
+  const cleanTopic = (topic || "General Study").trim();
+  const examTag = (examName || "Competitive Exam").trim();
+  const qText = (userQ || "").trim();
+  if (!qText) {
+    return `${examTag} के लिए ${cleanTopic} की तैयारी में पहले Easy कॉन्सेप्ट समझें, फिर Moderate सवाल लगाएँ और अंत में Hard प्रश्नों से गति व सटीकता बढ़ाएँ।`;
+  }
+  return `[${examTag}] "${qText}" (${cleanTopic}) पर मार्गदर्शन:
+
+• Easy Step: पहले मूल परिभाषा या नियम स्पष्ट करें।
+• Moderate Step: प्रश्न में दी गई जानकारी और शर्त को अलग लिखें।
+• Hard Step: अपवाद (Exception) या छुपी हुई शर्त जाँचकर अंतिम विकल्प चुनें।`;
+}
+
+async function runBatchAI() {
+  const out = $("#aiOutputBox");
+  const qAct = $("#aiQuizActions");
+  const topic = ($("#aiTopicIn")?.value || "General Study").trim();
+  const examName = ($("#aiExamSel")?.value || "Competitive Exam").trim();
+  const diffLevel = ($("#aiDiffSel")?.value || "Mixed").trim();
+  const userQ = ($("#aiPromptIn")?.value || "").trim();
+  const rawCnt = parseInt($("#aiQCountIn")?.value || "25", 10);
+  const qCnt = Math.min(30, Math.max(5, isNaN(rawCnt) ? 25 : rawCnt));
+
+  if (!out) return;
+  if (qAct) qAct.style.display = "none";
+
+  if (aiMode === "quiz") {
+    const generatedQs = buildDirectLocalQuiz(topic, qCnt, userQ, examName, diffLevel);
+    aiLastGeneratedQuiz = {
+      id: Date.now(),
+      name: `${cleanShort(topic)} • ${examName} (${generatedQs.length} Qs)`.slice(0, 68),
+      sub: `${examName} • ${diffLevel}`,
+      questions: generatedQs
+    };
+    out.textContent = `✅ ${generatedQs.length} MCQ Questions (${examName} • ${diffLevel}) तैयार हैं!\n\n` +
+      generatedQs.slice(0, 6).map((q, i) => `${i + 1}. ${q.question}\n   A) ${q.options[0]}  B) ${q.options[1]}  C) ${q.options[2]}  D) ${q.options[3]}`).join("\n\n") +
+      (generatedQs.length > 6 ? `\n\n...और कुल ${generatedQs.length} प्रश्न तैयार हैं। पूरा टेस्ट देने के लिए 'Start Generated Quiz' दबाएं।` : "");
+    if (qAct) qAct.style.display = "flex";
+    addXP(20);
+    save();
+  } else if (aiMode === "notes") {
+    out.textContent = buildDirectLocalNotes(topic, userQ, examName);
+    addXP(10);
+    save();
+  } else {
+    out.textContent = buildDirectLocalAnswer(topic, userQ, examName);
+    addXP(5);
+    save();
+  }
+}
+
+function cleanShort(s) {
+  return String(s || "Topic").replace(/\s+/g, " ").trim().slice(0, 32);
+}
+
+function startGeneratedAiQuiz() {
+  if (!aiLastGeneratedQuiz || !aiLastGeneratedQuiz.questions?.length) return;
+  $("#ovTitle").textContent = aiLastGeneratedQuiz.name;
+  $("#ovFrame").style.display = "none";
+  $("#ovBody").style.display = "block";
+  $("#overlay").classList.add("show");
+  document.body.style.overflow = "hidden";
+  initNativeQuiz([], aiLastGeneratedQuiz.name, {
+    directQuestions: aiLastGeneratedQuiz.questions,
+    chapterName: aiLastGeneratedQuiz.sub
+  });
+}
+
+function saveGeneratedAiQuiz() {
+  if (!aiLastGeneratedQuiz || !aiLastGeneratedQuiz.questions?.length) return;
+  st.customQuizzes = [aiLastGeneratedQuiz, ...(st.customQuizzes || [])];
+  save();
+  alert("AI Quiz 'Quiz Maker / My Quizzes' mein save ho gaya!");
+}
+
+
+/* ---------- 3D CLOCK SYNC + SCREENSHOT AI SOLVER + SUDOKU + CHESS ---------- */
+let solverImgBase64 = "";
+let solverImgMime = "image/jpeg";
+
+function sync3dClock() {
+  const now = new Date();
+  const t = now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true }).toUpperCase();
+  const d = now.toLocaleDateString("en-IN", { weekday: "long", day: "2-digit", month: "short", year: "numeric" });
+  if ($("#clock3dTime")) $("#clock3dTime").textContent = t;
+  if ($("#clock3dDate")) $("#clock3dDate").textContent = d;
+}
+
+function saveSolverKey(val) {
+  st.geminiApiKey = (val || "").trim();
+  localStorage.setItem("rs_suite_v2", JSON.stringify(st));
+}
+
+function onSolverImagePick(ev) {
+  const f = ev.target.files && ev.target.files[0];
+  if (!f) return;
+  solverImgMime = f.type || "image/jpeg";
+  const reader = new FileReader();
+  reader.onload = () => {
+    const dataUrl = String(reader.result || "");
+    const parts = dataUrl.split(",");
+    solverImgBase64 = parts.length > 1 ? parts[1] : "";
+    const img = $("#solverImgPreview");
+    if (img) {
+      img.src = dataUrl;
+      img.classList.add("show");
+    }
+  };
+  reader.readAsDataURL(f);
+}
+
+function clearSolverBox() {
+  solverImgBase64 = "";
+  if ($("#solverImgFile")) $("#solverImgFile").value = "";
+  if ($("#solverPromptIn")) $("#solverPromptIn").value = "";
+  const prev = $("#solverImgPreview");
+  if (prev) { prev.src = ""; prev.classList.remove("show"); }
+  if ($("#solverOutputBox")) $("#solverOutputBox").textContent = "यहाँ आपके screenshot के सवाल का पूरा उत्तर और व्याख्या दिखेगी।";
+}
+
+async function solveQuestionScreenshot() {
+  const out = $("#solverOutputBox");
+  const keyInput = ($("#solverApiKey")?.value || st.geminiApiKey || "").trim();
+  const model = ($("#aiModelSel")?.value || "gemini-2.5-flash").trim();
+  const extraPrompt = ($("#solverPromptIn")?.value || "").trim();
+
+  if (!keyInput) {
+    out.textContent = "❌ Kripya pehle apni Gemini API Key (AIza...) dalein.";
+    return;
+  }
+  if (!solverImgBase64 && !extraPrompt) {
+    out.textContent = "❌ Kripya question ka screenshot chunein ya sawal likhein.";
+    return;
+  }
+
+  st.geminiApiKey = keyInput;
+  localStorage.setItem("rs_suite_v2", JSON.stringify(st));
+  out.textContent = "⏳ Latest Gemini AI screenshot padh kar hal taiyar kar raha hai...";
+
+  const parts = [];
+  if (solverImgBase64) {
+    parts.push({ inlineData: { mimeType: solverImgMime, data: solverImgBase64 } });
+  }
+  parts.push({
+    text: (extraPrompt || "Is screenshot mein diye gaye question/sawal ko dhyan se padhein, final sahi option/answer batayein aur step-by-step aasan samjhaiye.") +
+          "\nJawab Hindi mein clear aur structured tarike se dein."
+  });
+
+  try {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(keyInput)}`;
+    const resp = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ contents: [{ parts }] })
+    });
+    const data = await resp.json();
+    if (!resp.ok) throw new Error(data?.error?.message || "API Error");
+    const ansText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "Koi jawab nahi mila.";
+    out.textContent = ansText;
+    addXP(15);
+    save();
+  } catch (err) {
+    out.textContent = "❌ " + (err.message || "Request fail ho gayi.");
+  }
+}
+
+/* ---------- BRAIN SUDOKU ---------- */
+const SDK_PUZZLES = [
+  [
+    [5,3,0,0,7,0,0,0,0],
+    [6,0,0,1,9,5,0,0,0],
+    [0,9,8,0,0,0,0,6,0],
+    [8,0,0,0,6,0,0,0,3],
+    [4,0,0,8,0,3,0,0,1],
+    [7,0,0,0,2,0,0,0,6],
+    [0,6,0,0,0,0,2,8,0],
+    [0,0,0,4,1,9,0,0,5],
+    [0,0,0,0,8,0,0,7,9]
+  ],
+  [
+    [0,0,0,2,6,0,7,0,1],
+    [6,8,0,0,7,0,0,9,0],
+    [1,9,0,0,0,4,5,0,0],
+    [8,2,0,1,0,0,0,4,0],
+    [0,0,4,6,0,2,9,0,0],
+    [0,5,0,0,0,3,0,2,8],
+    [0,0,9,3,0,0,0,7,4],
+    [0,4,0,0,5,0,0,3,6],
+    [7,0,3,0,1,8,0,0,0]
+  ]
+];
+let sdkPuzzleIdx = 0, sdkGiven = [], sdkGrid = [], sdkSel = [0, 0];
+
+function newSudokuGame() {
+  sdkPuzzleIdx = (sdkPuzzleIdx + 1) % SDK_PUZZLES.length;
+  initSudoku();
+}
+function initSudoku() {
+  const base = SDK_PUZZLES[sdkPuzzleIdx % SDK_PUZZLES.length];
+  sdkGiven = base.map(r => r.map(v => v !== 0));
+  sdkGrid = base.map(r => [...r]);
+  sdkSel = [0, 0];
+  if ($("#sdkStatus")) $("#sdkStatus").textContent = "1 से 9 तक संख्याएं भरें — हर row, column और 3×3 box में repeat न हो।";
+  renderSudoku();
+}
+function hasSdkConflict(r, c, val) {
+  if (!val) return false;
+  for (let i = 0; i < 9; i++) {
+    if (i !== c && sdkGrid[r][i] === val) return true;
+    if (i !== r && sdkGrid[i][c] === val) return true;
+  }
+  const br = Math.floor(r / 3) * 3, bc = Math.floor(c / 3) * 3;
+  for (let rr = br; rr < br + 3; rr++) {
+    for (let cc = bc; cc < bc + 3; cc++) {
+      if ((rr !== r || cc !== c) && sdkGrid[rr][cc] === val) return true;
+    }
+  }
+  return false;
+}
+function setSudokuVal(val) {
+  const [r, c] = sdkSel;
+  if (sdkGiven[r][c]) return;
+  sdkGrid[r][c] = val;
+  renderSudoku();
+}
+function checkSudokuBoard() {
+  let empty = 0, bad = 0;
+  for (let r = 0; r < 9; r++) {
+    for (let c = 0; c < 9; c++) {
+      if (!sdkGrid[r][c]) empty++;
+      else if (hasSdkConflict(r, c, sdkGrid[r][c])) bad++;
+    }
+  }
+  if (bad > 0) {
+    $("#sdkStatus").textContent = `⚠️ ${bad} जगह संख्याएं टकरा रही हैं (लाल खाने देखें)।`;
+  } else if (empty > 0) {
+    $("#sdkStatus").textContent = `👍 अभी तक कोई गलती नहीं! ${empty} खाने बाकी हैं।`;
+  } else {
+    $("#sdkStatus").textContent = "🏆 शानदार! Sudoku पूरा हल हो गया (+25 XP)!";
+    addXP(25);
+    save();
+  }
+}
+function renderSudoku() {
+  const board = $("#sdkBoard"), pad = $("#sdkNumpad");
+  if (!board || !pad) return;
+  let html = "";
+  for (let r = 0; r < 9; r++) {
+    for (let c = 0; c < 9; c++) {
+      const v = sdkGrid[r][c];
+      const isGiven = sdkGiven[r][c];
+      const isSel = sdkSel[0] === r && sdkSel[1] === c;
+      const isBad = v && hasSdkConflict(r, c, v);
+      let cls = "sdk-cell";
+      if (isGiven) cls += " given";
+      if (isSel) cls += " sel";
+      if (isBad) cls += " bad";
+      if (c === 2 || c === 5) cls += " b-right";
+      if (r === 2 || r === 5) cls += " b-bottom";
+      html += `<div class="${cls}" onclick="sdkSel=[${r},${c}];renderSudoku()">${v || ""}</div>`;
+    }
+  }
+  board.innerHTML = html;
+  pad.innerHTML = [1,2,3,4,5,6,7,8,9].map(n => `<button class="btn darkbtn btn-sm" onclick="setSudokuVal(${n})">${n}</button>`).join("") +
+    `<button class="btn btn-danger btn-sm" onclick="setSudokuVal(0)">Clear</button>`;
+}
+
+/* ---------- PRO CHESS ---------- */
+const CHS_INIT = [
+  ["♜","♞","♝","♛","♚","♝","♞","♜"],
+  ["♟","♟","♟","♟","♟","♟","♟","♟"],
+  ["","","","","","","",""],
+  ["","","","","","","",""],
+  ["","","","","","","",""],
+  ["","","","","","","",""],
+  ["♙","♙","♙","♙","♙","♙","♙","♙"],
+  ["♖","♘","♗","♕","♔","♗","♘","♖"]
+];
+const WHITE_PIECES = new Set(["♔","♕","♖","♗","♘","♙"]);
+const BLACK_PIECES = new Set(["♚","♛","♜","♝","♞","♟"]);
+const PIECE_VAL = { "♙":1,"♟":1,"♘":3,"♞":3,"♗":3,"♝":3,"♖":5,"♜":5,"♕":9,"♛":9,"♔":100,"♚":100 };
+
+let chsBoard = [], chsTurn = "w", chsSel = null, chsLegal = [], chsLastMove = null, chsMoves = [];
+
+function isWhite(p) { return WHITE_PIECES.has(p); }
+function isBlack(p) { return BLACK_PIECES.has(p); }
+function pieceSide(p) { if (isWhite(p)) return "w"; if (isBlack(p)) return "b"; return null; }
+
+function resetChessGame() {
+  chsBoard = CHS_INIT.map(r => [...r]);
+  chsTurn = "w";
+  chsSel = null;
+  chsLegal = [];
+  chsLastMove = null;
+  chsMoves = [];
+  renderChess();
+}
+
+function getPseudoMoves(b, r, c) {
+  const p = b[r][c];
+  const side = pieceSide(p);
+  if (!side) return [];
+  const moves = [];
+  const inBounds = (rr, cc) => rr >= 0 && rr < 8 && cc >= 0 && cc < 8;
+  const addSlide = (dr, dc) => {
+    let rr = r + dr, cc = c + dc;
+    while (inBounds(rr, cc)) {
+      const t = b[rr][cc];
+      if (!t) { moves.push([rr, cc]); }
+      else { if (pieceSide(t) !== side) moves.push([rr, cc]); break; }
+      rr += dr; cc += dc;
+    }
+  };
+
+  if (p === "♙" || p === "♟") {
+    const dir = side === "w" ? -1 : 1;
+    const startRow = side === "w" ? 6 : 1;
+    if (inBounds(r + dir, c) && !b[r + dir][c]) {
+      moves.push([r + dir, c]);
+      if (r === startRow && !b[r + dir * 2][c]) moves.push([r + dir * 2, c]);
+    }
+    [-1, 1].forEach(dc => {
+      if (inBounds(r + dir, c + dc) && b[r + dir][c + dc] && pieceSide(b[r + dir][c + dc]) !== side) {
+        moves.push([r + dir, c + dc]);
+      }
+    });
+  } else if (p === "♘" || p === "♞") {
+    [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]].forEach(([dr, dc]) => {
+      const rr = r + dr, cc = c + dc;
+      if (inBounds(rr, cc) && pieceSide(b[rr][cc]) !== side) moves.push([rr, cc]);
+    });
+  } else if (p === "♖" || p === "♜") {
+    [[1,0],[-1,0],[0,1],[0,-1]].forEach(([dr, dc]) => addSlide(dr, dc));
+  } else if (p === "♗" || p === "♝") {
+    [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([dr, dc]) => addSlide(dr, dc));
+  } else if (p === "♕" || p === "♛") {
+    [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([dr, dc]) => addSlide(dr, dc));
+  } else if (p === "♔" || p === "♚") {
+    [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([dr, dc]) => {
+      const rr = r + dr, cc = c + dc;
+      if (inBounds(rr, cc) && pieceSide(b[rr][cc]) !== side) moves.push([rr, cc]);
+    });
+  }
+  return moves;
+}
+
+function applyChessMove(fr, fc, tr, tc) {
+  let p = chsBoard[fr][fc];
+  const cap = chsBoard[tr][tc];
+  chsBoard[tr][tc] = p;
+  chsBoard[fr][fc] = "";
+  if (p === "♙" && tr === 0) chsBoard[tr][tc] = "♕";
+  if (p === "♟" && tr === 7) chsBoard[tr][tc] = "♛";
+
+  const files = "abcdefgh";
+  const notation = `${p} ${files[fc]}${8 - fr}→${files[tc]}${8 - tr}${cap ? " (x" + cap + ")" : ""}`;
+  chsMoves.unshift(notation);
+  chsLastMove = { fr, fc, tr, tc };
+  chsSel = null;
+  chsLegal = [];
+
+  if (cap === "♚" || cap === "♔") {
+    chsTurn = cap === "♚" ? "White Wins!" : "Black Wins!";
+    addXP(20);
+    save();
+    return;
+  }
+  chsTurn = chsTurn === "w" ? "b" : "w";
+}
+
+function botChessMove() {
+  const mode = $("#chsModeSel")?.value || "bot";
+  if (mode !== "bot" || chsTurn !== "b") return;
+  let best = null, bestScore = -999;
+  for (let r = 0; r < 8; r++) {
+    for (let c = 0; c < 8; c++) {
+      if (!isBlack(chsBoard[r][c])) continue;
+      const mvList = getPseudoMoves(chsBoard, r, c);
+      mvList.forEach(([tr, tc]) => {
+        const target = chsBoard[tr][tc];
+        let sc = target ? (PIECE_VAL[target] || 1) * 10 : Math.random() * 2;
+        if (tr === 4 || tr === 3) sc += 0.5;
+        if (sc > bestScore) { bestScore = sc; best = { fr: r, fc: c, tr, tc }; }
+      });
+    }
+  }
+  if (best) applyChessMove(best.fr, best.fc, best.tr, best.tc);
+}
+
+function onChessSquareClick(r, c) {
+  if (chsTurn !== "w" && chsTurn !== "b") return;
+  const mode = $("#chsModeSel")?.value || "bot";
+  if (mode === "bot" && chsTurn === "b") return;
+
+  const isLegalDest = chsLegal.some(([lr, lc]) => lr === r && lc === c);
+  if (chsSel && isLegalDest) {
+    applyChessMove(chsSel[0], chsSel[1], r, c);
+    renderChess();
+    if ($("#chsModeSel")?.value === "bot" && chsTurn === "b") {
+      setTimeout(() => { botChessMove(); renderChess(); }, 260);
+    }
+    return;
+  }
+
+  const p = chsBoard[r][c];
+  if (p && pieceSide(p) === chsTurn) {
+    chsSel = [r, c];
+    chsLegal = getPseudoMoves(chsBoard, r, c);
+  } else {
+    chsSel = null;
+    chsLegal = [];
+  }
+  renderChess();
+}
+
+function renderChess() {
+  const board = $("#chsBoard"), bar = $("#chsTurnBar"), log = $("#chsLog");
+  if (!board || !bar || !log) return;
+  bar.textContent = chsTurn === "w" ? "Turn: White (♔)" : (chsTurn === "b" ? "Turn: Black (♚)" : "🏆 Game Over: " + chsTurn);
+
+  let html = "";
+  for (let r = 0; r < 8; r++) {
+    for (let c = 0; c < 8; c++) {
+      const isLight = (r + c) % 2 === 0;
+      const isSel = chsSel && chsSel[0] === r && chsSel[1] === c;
+      const isHint = chsLegal.some(([lr, lc]) => lr === r && lc === c);
+      const isLast = chsLastMove && ((chsLastMove.fr === r && chsLastMove.fc === c) || (chsLastMove.tr === r && chsLastMove.tc === c));
+      let cls = `chs-sq ${isLight ? "light" : "dark"}`;
+      if (isSel) cls += " sel";
+      if (isHint) cls += " hint";
+      if (isLast) cls += " last-mv";
+      html += `<div class="${cls}" onclick="onChessSquareClick(${r},${c})">${chsBoard[r][c] || ""}</div>`;
+    }
+  }
+  board.innerHTML = html;
+  log.innerHTML = chsMoves.length ? chsMoves.map((m, idx) => `<div>#${chsMoves.length - idx}: ${esc(m)}</div>`).join("") : "गेम शुरू हो चुका है। किसी White मोहरे पर टैप करें।";
 }
 
 /* ---------- BACKUP / RESTORE ---------- */
@@ -2023,6 +3193,8 @@ function ui() {
   if ($("#heroDate")) $("#heroDate").textContent = fullDate;
   renderQuote();
   renderCalendar();
+  renderLikedBatchesSection();
+  if ($("#dashAiMount") && !$("#dashAiMount").innerHTML.trim()) mountBatchAI($("#dashAiMount"), "General Studies");
   $("#topXP").textContent = $("#sideXP").textContent = st.xp || 0;
   $("#sideLevel").textContent = lv.name;
   $("#sideXpFill").style.width = lv.pct + "%";
@@ -2209,12 +3381,55 @@ function ui() {
 
 doCalc(); doSpd(); ui();
 updateLiveClock();
-setInterval(updateLiveClock, 1000);
+setInterval(() => { updateLiveClock(); sync3dClock(); }, 1000);
+sync3dClock();
+initSudoku();
+resetChessGame();
+if ($("#solverApiKey") && st.geminiApiKey) $("#solverApiKey").value = st.geminiApiKey;
 
 /* Unregister old Service Worker so updates always load cleanly */
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister()));
 }
 </script>
+
+<!-- Direct HTML Import Modal (Batch Import HTML & Quiz Import HTML) -->
+<div class="modal-bg" id="importModal" onclick="if(event.target===this)closeImportModal()">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px">
+      <div>
+        <div class="kicker" id="impKicker">DIRECT HTML IMPORT</div>
+        <h3 style="margin:2px 0;color:var(--gold2);font-size:16px" id="impTitle">Import HTML</h3>
+      </div>
+      <button class="btn darkbtn btn-sm" onclick="closeImportModal()">✕</button>
+    </div>
+
+    <div class="fld" style="margin-bottom:10px">
+      <label id="impNameLbl">Title / Name</label>
+      <input id="impName" placeholder="उदा: Science Special Batch या Polity Quiz">
+    </div>
+
+    <div class="fld" id="impSubWrap" style="margin-bottom:10px;display:none">
+      <label>Subject (Quiz के लिए)</label>
+      <input id="impSub" value="General" placeholder="उदा: Polity, English, GK">
+    </div>
+
+    <div class="fld" style="margin-bottom:10px">
+      <label>1. Phone/Device se .html File chunein (या neeche HTML code paste karein)</label>
+      <input type="file" id="impFile" accept=".html,.htm,.txt" onchange="onImpFilePick(event)" style="padding:7px">
+    </div>
+
+    <div class="fld" style="margin-bottom:12px">
+      <label>2. Ya HTML Code / JSON Paste karein</label>
+      <textarea id="impCode" placeholder="Yahan HTML file ka pura code paste karein..." style="min-height:120px;font-family:monospace;font-size:11.5px"></textarea>
+    </div>
+
+    <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
+      <button class="btn darkbtn btn-sm" onclick="closeImportModal()">Cancel</button>
+      <button class="btn goldbtn btn-sm" onclick="doDirectHtmlImport()">✓ Import & Open</button>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>

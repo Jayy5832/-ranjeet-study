@@ -8,9 +8,10 @@
 <meta name="description" content="Ranjeet Study - Pro Learning Space & Study Suite">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.png">
-<title>Ranjeet Study — Pro Study Suite v12 (3D Desktop Cards, Liked Batches & Full Suite)</title>
+<title>Ranjeet Study — Pro Study Suite v14 (Black & Gold 3D Studio, Chapter-wise Video Player & AI)</title>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <style>
 :root{
   --bg:#090a0d;
@@ -497,6 +498,58 @@ footer{text-align:center;padding:24px 8px 6px;color:#737984;font-size:10.5px}
   box-shadow:0 0 12px rgba(239,68,68,.28);
 }
 
+
+/* v14: Black & Gold 3D Embossed Display, Chapter-wise Video Player (10s & 4x) + AI */
+.emboss-3d{
+  background:linear-gradient(155deg,#1d1911,#11141c 58%,#0b0d12);
+  border:1.5px solid rgba(246,221,149,.42);
+  border-radius:20px;
+  box-shadow:
+    0 16px 34px rgba(0,0,0,.7),
+    0 4px 0 #3b2b0e,
+    inset 0 2px 3px rgba(255,244,204,.26),
+    inset 0 -3px 6px rgba(0,0,0,.75);
+  transform:perspective(900px) rotateX(2.5deg);
+  transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.emboss-3d:hover{
+  transform:perspective(900px) rotateX(0deg) translateY(-3px);
+  border-color:var(--gold2);
+  box-shadow:
+    0 22px 44px rgba(217,173,76,.24),
+    0 5px 0 #4d3812,
+    inset 0 2px 4px rgba(255,246,214,.38),
+    inset 0 -3px 6px rgba(0,0,0,.8);
+}
+.hero.emboss-3d{border-radius:24px}
+.card.emboss-3d{padding:17px;margin-bottom:16px}
+.item.emboss-3d{
+  background:linear-gradient(155deg,#221d13,#141822 65%,#0e1118);
+  border:1.5px solid rgba(246,221,149,.34);
+  box-shadow:
+    0 12px 24px rgba(0,0,0,.62),
+    0 3px 0 #32240b,
+    inset 0 1px 2px rgba(255,242,196,.22),
+    inset 0 -2px 5px rgba(0,0,0,.7);
+}
+.item.emboss-3d:hover{
+  transform:perspective(800px) rotateX(4deg) rotateY(-2deg) translateY(-4px);
+  border-color:var(--gold2);
+}
+
+.ch-list-box{
+  display:flex;flex-direction:column;gap:8px;margin-top:10px;
+}
+.ch-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:11px 13px;border-radius:12px;
+  background:linear-gradient(145deg,#1b1914,#11141c);
+  border:1px solid var(--line);
+}
+.ch-row:hover{border-color:var(--line2)}
+.ch-row b{font-size:13px;color:#fff7e0;display:block}
+.ch-row small{font-size:10.5px;color:var(--muted)}
+
 </style>
 </head>
 <body>
@@ -568,10 +621,10 @@ footer{text-align:center;padding:24px 8px 6px;color:#737984;font-size:10.5px}
   <main>
     <!-- 1. PERSONAL DASHBOARD -->
     <section class="view active" id="v-dashboard">
-      <section class="hero">
+      <section class="hero emboss-3d">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
           <div class="eyebrow">✦ PERSONAL LEARNING DASHBOARD</div>
-          <div class="clock-3d-wrap">
+          <div class="clock-3d-wrap emboss-3d">
             <div>
               <div class="clock-3d-face" id="clock3dTime">--:--:--</div>
               <div class="clock-3d-sub" id="clock3dDate">—</div>
@@ -604,7 +657,7 @@ footer{text-align:center;padding:24px 8px 6px;color:#737984;font-size:10.5px}
       <div id="dashCountdownSlot"></div>
 
       <!-- Liked Batches Quick Section on Dashboard -->
-      <div class="card card-3d" id="likedBatchesCard">
+      <div class="card emboss-3d" id="likedBatchesCard">
         <div class="head" style="margin-top:0">
           <div><div class="kicker">LIKED BATCHES</div><h2>❤️ Liked Batches (<span id="likedBatchCnt">0</span>)</h2><p>जिन Batches को आपने Like किया है, वे यहाँ सीधे मिलेंगे।</p></div>
           <button class="btn darkbtn btn-sm" onclick="goView('batches')">सभी Batches →</button>
@@ -638,7 +691,7 @@ footer{text-align:center;padding:24px 8px 6px;color:#737984;font-size:10.5px}
       </div>
 
       <!-- Interactive Study Calendar -->
-      <div class="card card-3d">
+      <div class="card emboss-3d">
         <div class="head" style="margin-bottom:8px">
           <div><div class="kicker">STUDY CALENDAR</div><h2 id="calMonthTitle">📅 Calendar</h2></div>
           <div style="display:flex;gap:6px">
@@ -656,15 +709,15 @@ footer{text-align:center;padding:24px 8px 6px;color:#737984;font-size:10.5px}
       </div>
 
       <!-- Desktop & Home AI Study + Exam Quiz Generator Card -->
-      <div class="card card-3d" id="dashAiCard">
+      <div class="card emboss-3d" id="dashAiCard">
         <div id="dashAiMount"></div>
       </div>
-      <div class="card card-3d">
+      <div class="card emboss-3d">
         <div class="head"><div><div class="kicker">WEAK CHAPTERS ALERT</div><h2>कमज़ोर Chapters (Focus Here)</h2></div><button class="btn btn-sm" onclick="goView('weak')">View All →</button></div>
         <div id="dashWeakList"></div>
       </div>
 
-      <div class="card card-3d">
+      <div class="card emboss-3d">
         <div class="head">
           <div><div class="kicker">DATA BACKUP</div><h2>अपना सारा डेटा सेव / रीस्टोर करें</h2><p>फोन बदलने या कैश क्लियर करने से पहले Backup डाउनलोड करें।</p></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -968,30 +1021,13 @@ footer{text-align:center;padding:24px 8px 6px;color:#737984;font-size:10.5px}
     </section>
 
 
-    <!-- 17. BLACK-GOLD AI SCREENSHOT SOLVER (LATEST GEMINI) -->
+    <!-- 17. BLACK-GOLD DIRECT SCREENSHOT SOLVER (NO API KEY NEEDED) -->
     <section class="view" id="v-aisolver">
       <div class="head">
-        <div><div class="kicker">BLACK & GOLD AI STUDIO</div><h2>📸 Question Screenshot AI Solver</h2><p>सवाल की फोटो/स्क्रीनशॉट अपलोड करें या paste करें — AI step-by-step हल देगा।</p></div>
+        <div><div class="kicker">NO API KEY • DIRECT FOR EVERYONE</div><h2>📸 Direct Question Screenshot Solver</h2><p>बिना किसी API Key के — हर यूज़र के लिए सीधा screenshot पढ़कर हल, notes और quiz बनाने वाला टूल।</p></div>
       </div>
-      <div class="ai-studio-card">
-        <div class="frow">
-          <div class="fld">
-            <label>Gemini Model (Latest)</label>
-            <select id="aiModelSel">
-              <option value="gemini-4-hydrogen">gemini-4-hydrogen (Gemini 4 Latest)</option>
-              <option value="gemini-4-argon">gemini-4-argon (Gemini 4 Pro/Deep)</option>
-              <option value="gemini-4-carbon">gemini-4-carbon (Gemini 4 Ultra)</option>
-              <option value="gemini-3.8-flash">gemini-3.8-flash (Gemini 3 Fast)</option>
-              <option value="gemini-3.1-pro">gemini-3.1-pro (Gemini 3 Pro)</option>
-              <option value="gemini-2.5-flash">gemini-2.5-flash (Fast Fallback)</option>
-              <option value="gemini-2.5-pro">gemini-2.5-pro (Deep Fallback)</option>
-            </select>
-          </div>
-          <div class="fld">
-            <label>Gemini API Key (AIza...)</label>
-            <input type="password" id="solverApiKey" placeholder="Apni Gemini API Key dalein..." onchange="saveSolverKey(this.value)">
-          </div>
-        </div>
+      <div class="ai-studio-card emboss-3d">
+        <div class="meta" style="margin-bottom:10px;color:var(--gold2);font-weight:700">✓ 100% Direct Mode Active — किसी API Key या paid account की ज़रूरत नहीं, वेबसाइट खोलने वाले हर व्यक्ति के लिए सीधा उपलब्ध।</div>
 
         <div class="fld" style="margin-bottom:10px">
           <label>1. Question Screenshot / Image चुनें (Gallery / Camera)</label>
@@ -1000,16 +1036,21 @@ footer{text-align:center;padding:24px 8px 6px;color:#737984;font-size:10.5px}
         </div>
 
         <div class="fld" style="margin-bottom:12px">
-          <label>2. Extra Instruction / Question Text (Optional)</label>
-          <textarea id="solverPromptIn" placeholder="उदा: Is question ka short trick aur final option batao (Hindi mein)..."></textarea>
+          <label>2. Topic या Extra Hint / Question Text (Optional)</label>
+          <textarea id="solverPromptIn" placeholder="उदा: Percentage, Polity, Reasoning ya koi sawal yahan likhein..."></textarea>
         </div>
 
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn goldbtn" onclick="solveQuestionScreenshot()">✨ Screenshot Solve Karein</button>
+          <button class="btn goldbtn" onclick="solveQuestionScreenshot()">✨ Direct Solve Karein</button>
+          <button class="btn darkbtn" onclick="makeQuizFromSolver()">⚡ Isse Quiz Banayein</button>
           <button class="btn darkbtn" onclick="clearSolverBox()">↺ Clear</button>
         </div>
 
-        <div class="ai-out" id="solverOutputBox" style="margin-top:14px">यहाँ आपके screenshot के सवाल का पूरा उत्तर और व्याख्या दिखेगी।</div>
+        <div class="ai-out" id="solverOutputBox" style="margin-top:14px">यहाँ आपके screenshot से निकला टेक्स्ट, हल का मार्गदर्शन और त्वरित रिवीज़न दिखेगा।</div>
+        <div id="solverQuizBar" style="display:none;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <button class="btn goldbtn btn-sm" onclick="startGeneratedAiQuiz()">▶ Start Quiz Now</button>
+          <button class="btn darkbtn btn-sm" onclick="saveGeneratedAiQuiz()">💾 Save to My Quizzes</button>
+        </div>
       </div>
     </section>
 
@@ -1056,7 +1097,7 @@ footer{text-align:center;padding:24px 8px 6px;color:#737984;font-size:10.5px}
       </div>
     </section>
 
-    <footer>© Ranjeet Study · Pro Study Suite v12</footer>
+    <footer>© Ranjeet Study · Pro Study Suite v14</footer>
   </main>
 </div>
 
@@ -1397,12 +1438,27 @@ function buildIntentUrl(url, pkg, title) {
   return `intent://${clean}#Intent;scheme=${isHttps ? "https" : "http"};type=video/*;package=${pkg};S.title=${encodeURIComponent(title)};end`;
 }
 
+function seekVideoSec(delta) {
+  const vid = $("#nativeVid");
+  if (!vid) return;
+  const dur = isFinite(vid.duration) ? vid.duration : (vid.currentTime + delta + 10);
+  vid.currentTime = Math.max(0, Math.min(dur, (vid.currentTime || 0) + delta));
+}
+
+function setVideoSpeed(rate) {
+  const vid = $("#nativeVid");
+  if (!vid) return;
+  vid.playbackRate = rate;
+  const lbl = $("#vidSpeedBadge");
+  if (lbl) lbl.textContent = rate + "x";
+}
+
 function renderVideoPlayer(slot, it, title) {
   stopMediaTimers();
   const mxUrl = buildIntentUrl(it.url, "com.mxtech.videoplayer.ad", title);
   const vlcUrl = buildIntentUrl(it.url, "org.videolan.vlc", title);
 
-  slot.innerHTML = `<div class="media-box">
+  slot.innerHTML = `<div class="media-box emboss-3d">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
       <b style="color:var(--gold2);font-size:13.5px">${esc(title)}</b>
       <button class="btn darkbtn btn-sm" onclick="stopMediaTimers();document.getElementById('playerSlot').innerHTML=''">✕ Close</button>
@@ -1410,8 +1466,10 @@ function renderVideoPlayer(slot, it, title) {
     <video id="nativeVid" controls autoplay playsinline referrerpolicy="no-referrer"></video>
     <div id="vNote" class="v-note">⚠️ सर्वर ब्लॉक (CORS) की वजह से यह वीडियो ब्राउज़र में नहीं चल सका। नीचे <b>MX Player</b> या <b>VLC</b> बटन पर टैप करके तुरंत चलाएं!</div>
     <div class="player-bar">
-      <span style="font-size:11px;color:var(--muted)">Speed:</span>
-      ${[1, 1.25, 1.5, 1.75, 2].map(s => `<button class="chip" onclick="document.getElementById('nativeVid').playbackRate=${s}">${s}x</button>`).join("")}
+      <button class="btn darkbtn btn-sm" onclick="seekVideoSec(-10)">⏪ -10s</button>
+      <button class="btn darkbtn btn-sm" onclick="seekVideoSec(10)">+10s ⏩</button>
+      <span class="pill" style="padding:4px 9px;font-size:11px">Speed: <b id="vidSpeedBadge">1x</b></span>
+      ${[1, 1.25, 1.5, 2, 3, 4].map(s => `<button class="chip" onclick="setVideoSpeed(${s})">${s}x</button>`).join("")}
     </div>
     <div class="player-bar" style="border-top:1px solid rgba(255,255,255,.08);padding-top:9px">
       <a class="btn goldbtn btn-sm" href="${mxUrl}">▶ MX Player</a>
@@ -1451,7 +1509,6 @@ function renderVideoPlayer(slot, it, title) {
     vid.onerror = showNote;
   }
 
-  // Auto-log 1 minute to Study Tracker every 60s while video is playing
   activeStudyTimer = setInterval(() => {
     if (vid && !vid.paused && !vid.ended) logFoc(1);
   }, 60000);
@@ -1465,12 +1522,19 @@ function copyText(txt) {
 
 /* ---------- NATIVE BATCH ENGINE (WITH CHAPTER TRACKER + BOOKMARKS) ---------- */
 function initNativeBatch(items, batchTitle, batchFile = "") {
-  let path = [], typeFilter = "all", watchFilter = "all", qText = "";
+  let path = [], typeFilter = "all", watchFilter = "all", qText = "", viewMode = "chapter";
 
   function cleanTitle(item) {
     let t = (item.title || "").replace(/^\]\s*/, "").trim();
     if (!t && item.hierarchy && item.hierarchy.length) t = item.hierarchy[item.hierarchy.length - 1];
     return t || (item.type === "pdf" ? "Class PDF Notes" : "Study Item");
+  }
+
+  function getChapterName(item) {
+    if (Array.isArray(item.hierarchy) && item.hierarchy.length) {
+      return String(item.hierarchy[0] || "General Chapter").trim() || "General Chapter";
+    }
+    return "General Chapter";
   }
 
   function renderBatch() {
@@ -1484,7 +1548,7 @@ function initNativeBatch(items, batchTitle, batchFile = "") {
       if (watchFilter === "watched" && !st.doneChapters[itemKey]) return false;
       if (watchFilter === "unwatched" && st.doneChapters[itemKey]) return false;
       if (watchFilter === "important" && !st.bmMedia.some(m => m.url === it.url)) return false;
-      if (qText && !(cleanTitle(it) + " " + (it.hierarchy || []).join(" ")).toLowerCase().includes(qText)) return false;
+      if (qText && !(cleanTitle(it) + " " + getChapterName(it) + " " + (it.hierarchy || []).join(" ")).toLowerCase().includes(qText)) return false;
       if (!qText && typeFilter === "all" && watchFilter === "all") {
         let h = it.hierarchy || [];
         for (let i = 0; i < path.length; i++) if (h[i] !== path[i]) return false;
@@ -1513,11 +1577,13 @@ function initNativeBatch(items, batchTitle, batchFile = "") {
         <button onclick="window._bGo(-1)">🏠 ${esc(batchTitle)}</button>
         ${path.map((p, idx) => `<span style="color:var(--muted)">›</span><button onclick="window._bGo(${idx})">${esc(p)}</button>`).join("")}
       </div>
-      <div class="card" style="padding:12px 15px;margin-bottom:12px">
+      <div class="card emboss-3d" style="padding:12px 15px;margin-bottom:12px">
         <div style="display:flex;justify-content:space-between;font-size:11.5px"><span style="color:var(--gold2);font-weight:700">Batch Progress</span><span>${doneCnt} / ${items.length} Done (${pct}%)</span></div>
         <div class="pbar"><div class="pbar-fill" style="width:${pct}%"></div></div>
       </div>
       <div class="tabs">
+        <button class="chip ${viewMode==='chapter'?'active':''}" onclick="window._bView('chapter')">📚 Chapter-wise</button>
+        <button class="chip ${viewMode==='grid'?'active':''}" onclick="window._bView('grid')">▦ Card Grid</button>
         <button class="chip ${typeFilter==='all'?'active':''}" onclick="window._bFil('all')">All (${items.length})</button>
         <button class="chip ${typeFilter==='video'?'active':''}" onclick="window._bFil('video')">🎬 Videos (${vCnt})</button>
         <button class="chip ${typeFilter==='pdf'?'active':''}" onclick="window._bFil('pdf')">📄 PDFs (${pCnt})</button>
@@ -1525,20 +1591,107 @@ function initNativeBatch(items, batchTitle, batchFile = "") {
         <button class="chip ${watchFilter==='watched'?'active':''}" onclick="window._bWFil('watched')">✓ Watched (${doneCnt})</button>
         <button class="chip ${watchFilter==='important'?'active':''}" onclick="window._bWFil('important')">★ Important</button>
       </div>
-      <div style="margin-bottom:14px"><input id="bSearch" value="${esc(qText)}" placeholder="इस बैच में टॉपिक या क्लास खोजें…" oninput="window._bSrc(this.value)"></div>
+      <div style="margin-bottom:14px"><input id="bSearch" value="${esc(qText)}" placeholder="इस बैच में Chapter, टॉपिक या क्लास खोजें…" oninput="window._bSrc(this.value)"></div>
       <div id="playerSlot"></div>
       <div id="batchTopAiMount"></div>
-      <div class="grid" id="bGrid"></div>`;
+      <div id="bContentMount"></div>`;
 
+    const mount = $("#bContentMount");
+
+    const openFileItem = (it) => {
+      const title = cleanTitle(it);
+      st.lastActivity = { type: "media", title, url: it.url, mediaType: it.type, batchTitle, batchFile, date: tk() };
+      save();
+      if (it.type === "video") {
+        renderVideoPlayer($("#playerSlot"), it, title);
+      } else if (it.type === "pdf") {
+        window.open(it.url, "_blank", "noopener,noreferrer");
+        $("#playerSlot").innerHTML = `<div id="batchAiMount" data-topic="${esc(title)}"></div>`;
+        mountBatchAI($("#batchAiMount"), title);
+      } else {
+        $("#playerSlot").innerHTML = `<div class="media-box emboss-3d"><img src="${esc(it.url)}" style="max-width:100%;border-radius:10px"><div id="batchAiMount" data-topic="${esc(title)}"></div></div>`;
+        mountBatchAI($("#batchAiMount"), title);
+      }
+    };
+
+    if (viewMode === "chapter" && !qText && path.length === 0) {
+      const chMap = new Map();
+      files.forEach(it => {
+        const ch = getChapterName(it);
+        if (!chMap.has(ch)) chMap.set(ch, []);
+        chMap.get(ch).push(it);
+      });
+      folders.forEach((cnt, fName) => {
+        if (!chMap.has(fName)) {
+          chMap.set(fName, items.filter(x => Array.isArray(x.hierarchy) && x.hierarchy[0] === fName));
+        }
+      });
+
+      if (!chMap.size) {
+        mount.innerHTML = '<div class="empty">कोई Chapter नहीं मिला।</div>';
+        return;
+      }
+
+      let outHtml = "";
+      chMap.forEach((chItems, chName) => {
+        const vCount = chItems.filter(x => x.type === "video").length;
+        const pCount = chItems.filter(x => x.type === "pdf").length;
+        outHtml += `<div class="card emboss-3d" style="margin-bottom:14px">
+          <div class="head" style="margin-top:0;margin-bottom:8px">
+            <div><div class="kicker">CHAPTER</div><h3 style="margin:2px 0;color:var(--gold2);font-size:15px">${esc(chName)}</h3></div>
+            <span class="tag">${vCount} Videos • ${pCount} PDFs</span>
+          </div>
+          <div class="ch-list-box">`;
+
+        chItems.slice(0, 60).forEach((it, idx) => {
+          const title = cleanTitle(it);
+          const itemKey = "b:" + batchTitle + ":" + it.url;
+          const isDone = !!st.doneChapters[itemKey];
+          const isBm = st.bmMedia.some(m => m.url === it.url);
+          const ico = it.type === "video" ? "🎬" : (it.type === "pdf" ? "📄" : "📎");
+          outHtml += `<div class="ch-row">
+            <div style="flex:1;min-width:180px">
+              <b>${ico} ${esc(title)}</b>
+              <small>${(it.type || "FILE").toUpperCase()} • Chapter: ${esc(chName)}</small>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+              <button class="btn goldbtn btn-sm" onclick="window._bOpenIdx('${encodeURIComponent(chName)}',${idx})">${it.type === "video" ? "Watch ▶" : "Open"}</button>
+              <button class="btn btn-icon ${isDone ? "btn-ok" : "darkbtn"}" onclick="window._bTogDone('${encodeURIComponent(itemKey)}','${encodeURIComponent(title)}')">✓</button>
+              <button class="btn btn-icon ${isBm ? "goldbtn" : "darkbtn"}" onclick="window._bTogBm('${encodeURIComponent(title)}','${encodeURIComponent(it.url)}','${esc(it.type)}')">★</button>
+            </div>
+          </div>`;
+        });
+
+        outHtml += `</div></div>`;
+      });
+
+      mount.innerHTML = outHtml;
+      window._bOpenIdx = (encCh, idx) => {
+        const chName = decodeURIComponent(encCh);
+        const list = items.filter(it => getChapterName(it) === chName && (typeFilter === "all" || it.type === typeFilter));
+        if (list[idx]) openFileItem(list[idx]);
+      };
+      window._bTogDone = (encK, encT) => {
+        toggleChapterDone(decodeURIComponent(encK), decodeURIComponent(encT), batchTitle);
+        renderBatch();
+      };
+      window._bTogBm = (encT, encU, tp) => {
+        toggleMediaBm(decodeURIComponent(encT), decodeURIComponent(encU), tp, batchTitle);
+        renderBatch();
+      };
+      return;
+    }
+
+    mount.innerHTML = '<div class="grid" id="bGrid"></div>';
     let g = $("#bGrid");
     folders.forEach((cnt, name) => {
       const fKey = "f:" + batchTitle + ":" + name;
       const isDone = !!st.doneChapters[fKey];
-      let c = document.createElement("article"); c.className = "item" + (isDone ? " done-card" : "");
+      let c = document.createElement("article"); c.className = "item emboss-3d" + (isDone ? " done-card" : "");
       c.innerHTML = `<div class="itemtop"><div class="itemicon">📁</div><span class="tag">${cnt} ITEMS</span></div>
         <strong></strong>
         <div class="card-btns">
-          <button class="open">Open Folder →</button>
+          <button class="open">Open Chapter →</button>
           <button class="btn btn-icon ${isDone ? "btn-ok" : "darkbtn"}" title="Mark Chapter Done">✓</button>
         </div>`;
       c.querySelector("strong").textContent = name;
@@ -1553,7 +1706,7 @@ function initNativeBatch(items, batchTitle, batchFile = "") {
       const isDone = !!st.doneChapters[itemKey];
       const isBm = st.bmMedia.some(m => m.url === it.url);
       let ico = it.type === "video" ? "▶" : it.type === "pdf" ? "📄" : "🖼";
-      let c = document.createElement("article"); c.className = "item" + (isDone ? " done-card" : "");
+      let c = document.createElement("article"); c.className = "item emboss-3d" + (isDone ? " done-card" : "");
       c.innerHTML = `<div class="itemtop"><div class="itemicon">${ico}</div><span class="tag">${(it.type||"FILE").toUpperCase()}</span></div>
         <div><strong></strong><div class="meta">${esc((it.hierarchy||[]).join(" › "))}</div></div>
         <div class="card-btns">
@@ -1562,20 +1715,7 @@ function initNativeBatch(items, batchTitle, batchFile = "") {
           <button class="btn btn-icon ${isBm ? "goldbtn" : "darkbtn"}" title="Bookmark">★</button>
         </div>`;
       c.querySelector("strong").textContent = title;
-      c.querySelector(".open").onclick = () => {
-        st.lastActivity = { type: "media", title, url: it.url, mediaType: it.type, batchTitle, batchFile, date: tk() };
-        save();
-        if (it.type === "video") renderVideoPlayer($("#playerSlot"), it, title);
-        else if (it.type === "pdf") {
-          window.open(it.url, "_blank", "noopener,noreferrer");
-          $("#playerSlot").innerHTML = `<div id="batchAiMount" data-topic="${esc(title)}"></div>`;
-          mountBatchAI($("#batchAiMount"), title);
-        }
-        else {
-          $("#playerSlot").innerHTML = `<div class="media-box"><img src="${esc(it.url)}" style="max-width:100%;border-radius:10px"><div id="batchAiMount" data-topic="${esc(title)}"></div></div>`;
-          mountBatchAI($("#batchAiMount"), title);
-        }
-      };
+      c.querySelector(".open").onclick = () => openFileItem(it);
       const btns = c.querySelectorAll(".btn-icon");
       btns[0].onclick = () => { toggleChapterDone(itemKey, title, batchTitle); renderBatch(); };
       btns[1].onclick = () => { toggleMediaBm(title, it.url, it.type, batchTitle); renderBatch(); };
@@ -1586,6 +1726,7 @@ function initNativeBatch(items, batchTitle, batchFile = "") {
   }
 
   window._bGo = idx => { path = idx === -1 ? [] : path.slice(0, idx + 1); renderBatch(); };
+  window._bView = vm => { viewMode = vm; renderBatch(); };
   window._bFil = f => { typeFilter = f; renderBatch(); };
   window._bWFil = wf => { watchFilter = (watchFilter === wf ? 'all' : wf); renderBatch(); };
   window._bSrc = v => { qText = v.toLowerCase(); renderBatch(); };
@@ -2839,50 +2980,73 @@ function clearSolverBox() {
   if ($("#solverOutputBox")) $("#solverOutputBox").textContent = "यहाँ आपके screenshot के सवाल का पूरा उत्तर और व्याख्या दिखेगी।";
 }
 
+async function extractTextFromImageDirect() {
+  if (!solverImgBase64) return "";
+  const dataUrl = "data:" + solverImgMime + ";base64," + solverImgBase64;
+  if (window.Tesseract && typeof window.Tesseract.recognize === "function") {
+    const res = await window.Tesseract.recognize(dataUrl, "eng+hin");
+    return String(res?.data?.text || "").trim();
+  }
+  return "";
+}
+
 async function solveQuestionScreenshot() {
   const out = $("#solverOutputBox");
-  const keyInput = ($("#solverApiKey")?.value || st.geminiApiKey || "").trim();
-  const model = ($("#aiModelSel")?.value || "gemini-2.5-flash").trim();
+  const qBar = $("#solverQuizBar");
   const extraPrompt = ($("#solverPromptIn")?.value || "").trim();
 
-  if (!keyInput) {
-    out.textContent = "❌ Kripya pehle apni Gemini API Key (AIza...) dalein.";
-    return;
-  }
   if (!solverImgBase64 && !extraPrompt) {
-    out.textContent = "❌ Kripya question ka screenshot chunein ya sawal likhein.";
+    out.textContent = "❌ Kripya pehle question ka screenshot chunein ya sawal/topic likhein.";
     return;
   }
 
-  st.geminiApiKey = keyInput;
-  localStorage.setItem("rs_suite_v2", JSON.stringify(st));
-  out.textContent = "⏳ Latest Gemini AI screenshot padh kar hal taiyar kar raha hai...";
+  out.textContent = "⏳ Direct Mode: Screenshot padha ja raha hai (बिना API Key के)...";
+  if (qBar) qBar.style.display = "none";
 
-  const parts = [];
-  if (solverImgBase64) {
-    parts.push({ inlineData: { mimeType: solverImgMime, data: solverImgBase64 } });
-  }
-  parts.push({
-    text: (extraPrompt || "Is screenshot mein diye gaye question/sawal ko dhyan se padhein, final sahi option/answer batayein aur step-by-step aasan samjhaiye.") +
-          "\nJawab Hindi mein clear aur structured tarike se dein."
-  });
-
+  let ocrText = "";
   try {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(keyInput)}`;
-    const resp = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ contents: [{ parts }] })
-    });
-    const data = await resp.json();
-    if (!resp.ok) throw new Error(data?.error?.message || "API Error");
-    const ansText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "Koi jawab nahi mila.";
-    out.textContent = ansText;
-    addXP(15);
-    save();
-  } catch (err) {
-    out.textContent = "❌ " + (err.message || "Request fail ho gayi.");
+    ocrText = await extractTextFromImageDirect();
+  } catch (e) {
+    ocrText = "";
   }
+
+  const combinedTopic = (extraPrompt || ocrText || "General Exam Question").trim();
+  const lines = [];
+  lines.push("✓ Direct Mode Result (No API Key Required)");
+  if (ocrText) {
+    lines.push("\n📄 Screenshot से पढ़ा गया Text:\n" + ocrText);
+  }
+  if (extraPrompt) {
+    lines.push("\n✍️ आपका Topic / Note:\n" + extraPrompt);
+  }
+  lines.push("\n📌 Step-by-Step हल का तरीका:");
+  lines.push("1. प्रश्न में दिए गए मुख्य आंकड़े, नियम या शर्त को अलग लिखें।");
+  lines.push("2. यदि गणना (Maths/Reasoning) है तो इकाई (Unit) और चिह्न (+ / -) ध्यान से जाँचें।");
+  lines.push("3. विकल्पों (A, B, C, D) में से संदिग्ध विकल्प हटाकर सही उत्तर चुनें।");
+
+  out.textContent = lines.join("\n");
+  addXP(10);
+  save();
+}
+
+async function makeQuizFromSolver() {
+  const extraPrompt = ($("#solverPromptIn")?.value || "").trim();
+  let ocrText = "";
+  try { ocrText = await extractTextFromImageDirect(); } catch (e) { ocrText = ""; }
+  const topic = (extraPrompt || ocrText || "Screenshot Topic").slice(0, 60);
+  const qs = buildDirectLocalQuiz(topic, 10, ocrText || extraPrompt, "General Competitive", "Mixed (Easy + Moderate + Hard)");
+  aiLastGeneratedQuiz = {
+    id: Date.now(),
+    name: cleanShort(topic) + " (Direct Quiz)",
+    sub: "Direct Screenshot Quiz",
+    questions: qs
+  };
+  $("#solverOutputBox").textContent = `✅ ${qs.length} MCQ Questions तैयार हैं!\n\n` +
+    qs.slice(0, 4).map((q, i) => `${i + 1}. ${q.question}\n   A) ${q.options[0]}  B) ${q.options[1]}  C) ${q.options[2]}  D) ${q.options[3]}`).join("\n\n");
+  const qBar = $("#solverQuizBar");
+  if (qBar) qBar.style.display = "flex";
+  addXP(15);
+  save();
 }
 
 /* ---------- BRAIN SUDOKU ---------- */

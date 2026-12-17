@@ -3,264 +3,343 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0a0b0e">
+<meta name="theme-color" content="#090a0d">
+<meta name="description" content="Ranjeet Study - Learn, Practice, Progress">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.png">
-<title>Ranjeet Study — Pro Dashboard</title>
+<title>Ranjeet Study</title>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
 <style>
-:root{--bg:#0a0b0e;--card:#13161d;--card2:#1a1e28;--gold:#f59e0b;--gold2:#fbbf24;--line:rgba(255,255,255,.09);--gline:rgba(245,158,11,.35);--txt:#f4f4f6;--mut:#949ba8;--grn:#10b981;--red:#ef4444}
+:root{--bg:#090a0d;--panel:#14171d;--panel2:#1b1f27;--gold:#d9ad4c;--gold2:#f4d98e;--muted:#9ea4b0;--line:rgba(230,190,95,.22);--ok:#22c55e;--no:#ef4444}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:radial-gradient(circle at 10% 0%,rgba(245,158,11,.12),transparent 40%),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,sans-serif;min-height:100vh}
+body{margin:0;background:radial-gradient(ellipse at 10% -10%,#34260e 0,transparent 38%),var(--bg);color:#f6f2e8;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}
-.app{display:grid;grid-template-columns:235px 1fr;min-height:100vh}
-.side{background:var(--card);border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:5px;overflow-y:auto}
-.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 16px;border-bottom:1px solid var(--line);margin-bottom:6px}
-.logo{width:38px;height:38px;border-radius:11px;border:1.5px solid var(--gold);object-fit:cover}
-.brand b{display:block;font-size:16px}.brand small{font-size:9px;letter-spacing:1.5px;color:var(--gold2);font-weight:800}
-.lbl{font-size:10px;letter-spacing:1.5px;color:#666d7a;font-weight:800;padding:10px 10px 4px;text-transform:uppercase}
-.nav{width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid transparent;border-radius:11px;background:none;color:#b8beca;font-size:13px;font-weight:600;text-align:left}
-.nav:hover{background:rgba(255,255,255,.04);color:#fff}
-.nav.active{background:rgba(245,158,11,.14);border-color:var(--gline);color:var(--gold2);font-weight:700}
-.sbox{margin-top:auto;padding:13px;border-radius:13px;background:rgba(245,158,11,.1);border:1px solid var(--gline);font-size:12px}
-.main{min-width:0;display:flex;flex-direction:column}
-.top{height:64px;position:sticky;top:0;z-index:15;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:rgba(10,11,14,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.top h1{margin:0;font-size:17px}.top p{margin:2px 0 0;font-size:11px;color:var(--mut)}
-.pills{display:flex;align-items:center;gap:8px}
-.pill{padding:6px 11px;border-radius:99px;background:var(--card2);border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--gold2)}
-.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#fbbf24,#b45309);color:#140e04;font-weight:900}
-.wrap{padding:20px 20px 95px;max-width:1220px;width:100%;margin:0 auto}
-.view{display:none}.view.active{display:block}
-.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-.scard{display:flex;justify-content:space-between;align-items:center}
-.scard small{display:block;color:var(--mut);font-size:11px}.scard strong{font-size:22px;color:#fff}
-.ico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:rgba(245,158,11,.14);border:1px solid var(--gline);color:var(--gold2);font-size:17px}
-.g2{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-bottom:16px}
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.sh h2{margin:0;font-size:15.5px}.sh span{font-size:11px;color:var(--mut)}
-.chart{display:flex;align-items:flex-end;gap:8px;height:140px;padding-top:10px}
-.col{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
-.trk{width:100%;max-width:32px;height:100px;background:var(--card2);border-radius:7px;display:flex;align-items:flex-end;overflow:hidden}
-.fil{width:100%;background:linear-gradient(180deg,var(--gold2),#b45309);border-radius:5px 5px 0 0}
-.ring{width:100px;height:100px;border-radius:50%;background:conic-gradient(var(--gold) calc(var(--p,0)*1%),var(--card2) 0);display:grid;place-items:center;flex-shrink:0}
-.rin{width:76px;height:76px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:800;font-size:18px;color:var(--gold2)}
-.btn{padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:#fff;font-size:12.5px;font-weight:700}
-.btn:hover{border-color:var(--gline)}.gold{background:linear-gradient(135deg,#fbbf24,#d97706);border:0;color:#160f04}
-.sm{padding:7px 11px;font-size:11.5px}.red{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.35);color:#fca5a5}
-input,select{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:#fff;font-size:13px;outline:none}
-input:focus,select:focus{border-color:var(--gold)}
-.sbar{display:grid;grid-template-columns:1fr 200px;gap:10px;margin-bottom:14px}
-.item{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px;display:flex;flex-direction:column;justify-content:space-between;min-height:145px}
-.item:hover{border-color:var(--gline)}
-.tag{font-size:10px;font-weight:800;padding:4px 8px;border-radius:99px;background:rgba(245,158,11,.14);color:var(--gold2);width:max-content}
-.item strong{display:block;margin-top:10px;font-size:13.5px;line-height:1.4}.meta{font-size:11px;color:var(--mut);margin-top:4px}
-.empty{grid-column:1/-1;padding:26px;text-align:center;color:var(--mut);background:var(--card);border:1px dashed var(--gline);border-radius:14px}
-.tdisp{font-size:clamp(46px,9vw,68px);font-weight:900;text-align:center;color:var(--gold2);margin:14px 0}
-.frow{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:10px}
-.fld label{display:block;font-size:11px;color:var(--mut);margin-bottom:4px}
-.rbox{margin-top:12px;padding:14px;border-radius:12px;background:var(--card2);border:1px solid var(--gline);display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
-.rbox small{display:block;font-size:10.5px;color:var(--mut)}.rbox strong{font-size:19px;color:var(--gold2)}
-.list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-.li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:11px;background:var(--card2);border:1px solid var(--line)}
-.li.done{opacity:.55;text-decoration:line-through}
-.viewer{position:fixed;inset:0;z-index:40;background:#08090c;display:none;flex-direction:column}.viewer.show{display:flex}
-.vbar{display:flex;align-items:center;gap:10px;padding:11px 15px;background:var(--card);border-bottom:1px solid var(--line)}
-.vbar span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px;font-weight:700;color:var(--gold2)}
-.viewer iframe{border:0;flex:1;width:100%;background:#fff}
-.mnav{display:none}
-@media(max-width:900px){.app{grid-template-columns:1fr}.side{display:none}.bento{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.mnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:25;background:rgba(15,17,23,.95);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom));justify-content:space-around}.mnav button{border:0;background:none;color:var(--mut);font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}.mnav span{font-size:16px}.mnav button.active{color:var(--gold2)}}
-@media(max-width:560px){.top{padding:0 14px}.wrap{padding:14px 12px 92px}.sbar,.frow,.rbox,.g3{grid-template-columns:1fr}.hsm{display:none}}
+.top{height:68px;position:sticky;top:0;z-index:15;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;background:rgba(11,12,14,.9);backdrop-filter:blur(16px);border-bottom:1px solid #28251e}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:40px;height:40px;object-fit:cover;border:1px solid var(--gold);border-radius:12px}.brand b{display:block;font-size:17px}.brand small{font-size:9px;letter-spacing:2px;color:var(--gold2);font-weight:800}
+.profile{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f5dc9b,#a87825);color:#1a1306;font-weight:900}
+.shell{max-width:1250px;margin:auto;padding:24px 3vw 95px;display:grid;grid-template-columns:210px 1fr;gap:24px}
+.side{position:sticky;top:90px;align-self:start;padding:12px;background:#12151a;border:1px solid #252831;border-radius:18px}
+.side small{display:block;color:#777e89;font-size:9px;letter-spacing:2px;padding:10px 12px}
+.nav{width:100%;padding:11px 12px;border:0;border-radius:11px;background:transparent;color:#c2c5cc;text-align:left;font-weight:700;font-size:13px}
+.nav.active,.nav:hover{background:#30250f;color:var(--gold2)}
+.sidebox{margin:14px 4px 4px;padding:13px;border:1px solid var(--line);border-radius:13px;background:#1b170e}
+.sidebox b{font-size:12px;color:var(--gold2)}.sidebox p{font-size:11px;color:#aaa;line-height:1.5;margin:5px 0 0}
+main{min-width:0}
+.hero{padding:clamp(22px,4vw,38px);border:1px solid #705522;border-radius:22px;background:linear-gradient(115deg,#34250e,#191812 55%,#13161c);position:relative;overflow:hidden;box-shadow:0 18px 45px #0006}
+.hero:after{content:'RS';position:absolute;right:4%;top:10%;font-size:clamp(95px,16vw,180px);font-weight:950;color:#f4d98e0b;pointer-events:none}
+.eyebrow{font-size:10px;letter-spacing:2px;color:var(--gold2);font-weight:850}
+.hero h1{font-size:clamp(24px,4vw,38px);line-height:1.15;margin:10px 0}.hero h1 span{color:var(--gold2)}
+.hero p{font-size:13px;color:#c6c0b3;line-height:1.6;max-width:540px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px;position:relative;z-index:1}
+.btn{padding:10px 16px;border-radius:11px;font-size:12px;font-weight:800;border:1px solid transparent}
+.goldbtn{background:linear-gradient(135deg,#f5dc9b,#c18d30);border-color:#f5dc9b;color:#1b1407}
+.darkbtn{background:#ffffff0c;border-color:#ffffff26;color:#eee}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:16px 0 24px}
+.stat{display:flex;gap:10px;align-items:center;padding:14px;background:linear-gradient(145deg,#1a1e25,#111419);border:1px solid #ffffff12;border-radius:16px}
+.stat i{font-style:normal;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:#d9ad4c20;color:var(--gold2)}
+.stat small{display:block;color:#9ca1aa;font-size:10px}.stat strong{font-size:18px;color:#f4e3b9}
+.head{display:flex;justify-content:space-between;align-items:end;margin:22px 0 12px;gap:10px}.head h2{font-size:18px;margin:4px 0}.head p{font-size:11px;color:var(--muted);margin:0}
+.kicker{font-size:9px;letter-spacing:2px;color:var(--gold);font-weight:850}
+.tabs{display:flex;gap:7px;padding:5px;background:#111419;border:1px solid #ffffff12;border-radius:13px;width:max-content;margin:14px 0}
+.tab{border:0;background:transparent;color:#b9bdc5;padding:9px 15px;border-radius:9px;font-size:12px;font-weight:800}
+.tab.active{background:linear-gradient(135deg,#f1d58f,#bd8b30);color:#1a1307}
+.searchrow{display:grid;grid-template-columns:1fr 200px;gap:9px;margin-bottom:14px}
+.searchwrap{position:relative}.searchwrap span{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--gold2)}
+input,select{width:100%;background:#141820;border:1px solid #ffffff20;border-radius:11px;padding:11px 12px;color:#fff;font-size:13px;outline:none}
+input:focus,select:focus{border-color:var(--gold)}.searchwrap input{padding-left:36px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.item{padding:15px;border:1px solid #ffffff14;border-radius:16px;background:linear-gradient(145deg,#1b1f26,#111419);min-height:142px;display:flex;flex-direction:column;justify-content:space-between;transition:.2s}
+.item:hover{transform:translateY(-2px);border-color:#d9ad4c88}
+.itemtop{display:flex;justify-content:space-between;align-items:center}
+.itemicon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#d9ad4c20;color:var(--gold2)}
+.tag{font-size:9px;color:var(--gold2);border:1px solid var(--line);border-radius:20px;padding:4px 8px;font-weight:700}
+.item strong{font-size:13px;line-height:1.4;margin-top:11px;display:block;overflow-wrap:anywhere}
+.meta{font-size:10.5px;color:#9298a2;margin-top:4px}
+.open{width:100%;margin-top:12px;padding:9px;border-radius:9px;border:1px solid #a77e32;background:#d9ad4c15;color:var(--gold2);font-size:11.5px;font-weight:850}
+.open:hover{background:var(--gold);color:#171107}
+.empty{grid-column:1/-1;padding:26px;text-align:center;color:#aeb2bb;background:#12151a;border:1px dashed #ffffff2a;border-radius:15px}
+footer{text-align:center;padding:28px 8px 6px;color:#737984;font-size:10px}
+
+/* Native Reader Overlay (Batches + Quizzes) */
+.overlay{position:fixed;inset:0;z-index:30;background:var(--bg);display:none;flex-direction:column}
+.overlay.show{display:flex}
+.ov-bar{display:flex;align-items:center;gap:10px;padding:11px 16px;background:#13161e;border-bottom:1px solid var(--line);flex-shrink:0}
+.ov-bar b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;color:var(--gold2)}
+.ov-body{flex:1;overflow-y:auto;padding:18px 4vw 60px;max-width:1100px;width:100%;margin:0 auto}
+.ov-iframe{border:0;flex:1;width:100%;background:#fff;display:none}
+
+/* Native Batch UI */
+.crumb{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;align-items:center}
+.crumb button{padding:6px 11px;border-radius:8px;border:1px solid var(--line);background:#171b24;color:var(--gold2);font-size:12px;font-weight:700}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{padding:7px 13px;border-radius:99px;border:1px solid #ffffff1a;background:#151821;color:#c8cdd6;font-size:12px;font-weight:700}
+.chip.active{background:var(--gold);color:#171107;border-color:var(--gold)}
+.media-box{background:#12151c;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:18px}
+.media-box video{width:100%;max-height:65vh;border-radius:12px;background:#000}
+.speed-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center}
+
+/* Native Quiz UI */
+.q-card{background:#141821;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+.q-opt{width:100%;text-align:left;padding:13px 14px;margin-top:9px;border-radius:12px;border:1px solid #ffffff1c;background:#1a1e28;color:#f4f4f6;display:flex;gap:11px;align-items:center;font-size:13.5px}
+.q-opt span{width:28px;height:28px;border-radius:50%;background:#262b38;color:var(--gold2);display:grid;place-items:center;font-weight:800;flex-shrink:0}
+.q-opt.ok{border-color:var(--ok);background:rgba(34,197,94,.14)}.q-opt.ok span{background:var(--ok);color:#041a0c}
+.q-opt.no{border-color:var(--no);background:rgba(239,68,68,.14)}.q-opt.no span{background:var(--no);color:#fff}
+.q-opt.sel{border-color:var(--gold);background:rgba(217,173,76,.16)}
+.q-exp{margin-top:12px;padding:13px;border-radius:12px;background:#1c1912;border-left:3px solid var(--gold);font-size:12.5px;line-height:1.6;color:#dfd9cb;white-space:pre-line}
+
+.mobile{display:none}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.side{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.top{height:62px;padding:0 13px}.shell{display:block;padding:14px 12px 96px}.stats{gap:7px}.stat{padding:10px 8px}.tabs{width:100%}.tab{flex:1}.searchrow{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.mobile{display:flex;position:fixed;z-index:20;bottom:0;left:0;right:0;justify-content:space-around;padding:9px 8px calc(9px + env(safe-area-inset-bottom));background:#101318ee;backdrop-filter:blur(15px);border-top:1px solid #ffffff17}.mobile button{border:0;background:none;color:#9298a2;font-size:9.5px;display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:800}.mobile b{font-size:17px;font-weight:500}.mobile button.active{color:var(--gold2)}}
 </style>
 </head>
 <body>
-<div class="app">
+
+<header class="top">
+  <div class="brand">
+    <img class="logo" src="icon.png" alt="Logo" onerror="this.style.display='none'">
+    <div><b>Ranjeet Study</b><small>LEARN • PRACTICE • SUCCEED</small></div>
+  </div>
+  <div class="profile">R</div>
+</header>
+
+<div class="shell">
   <aside class="side">
-    <div class="brand"><img class="logo" src="icon.png" onerror="this.style.display='none'"><div><b>Ranjeet Study</b><small>PRO DASHBOARD</small></div></div>
-    <div class="lbl">Main</div>
-    <button class="nav active" data-v="dashboard">⌂ Dashboard</button>
-    <button class="nav" data-v="batches">▣ My Batches</button>
-    <button class="nav" data-v="tests">✓ Test Library</button>
-    <div class="lbl">Study Tools</div>
-    <button class="nav" data-v="focus">⏱ Focus & Break</button>
-    <button class="nav" data-v="targets">🎯 Study Target</button>
-    <button class="nav" data-v="calc">🧮 Exam Calculator</button>
-    <button class="nav" data-v="speed">⚡ Speed & Accuracy</button>
-    <button class="nav" data-v="rev">📅 Revision Planner</button>
-    <button class="nav" data-v="prog">📊 Study Progress</button>
-    <div class="sbox"><b style="color:var(--gold2)">🔥 <span id="sStr">1</span> Day Streak</b><div style="color:var(--mut);margin-top:3px">रोज़ पढ़ें, आगे बढ़ें।</div></div>
+    <small>WORKSPACE</small>
+    <button class="nav active" data-go="home">⌂　Dashboard</button>
+    <button class="nav" data-go="batches">▣　My Batches</button>
+    <button class="nav" data-go="tests">✓　Test Library</button>
+    <div class="sidebox"><b>Stay Consistent ✦</b><p>हर दिन थोड़ा सीखें, हर दिन आगे बढ़ें।</p></div>
   </aside>
 
-  <div class="main">
-    <header class="top">
-      <div><h1 id="pTitle">Dashboard</h1><p id="pSub">आज सीखें कुछ नया, कल से बेहतर बनें</p></div>
-      <div class="pills"><div class="pill">🔥 <span id="tStr">1</span>d</div><div class="pill hsm">⏱ <span id="tFoc">0</span>m</div><div class="av">R</div></div>
-    </header>
+  <main id="home">
+    <section class="hero">
+      <div class="eyebrow">YOUR PERSONAL LEARNING SPACE</div>
+      <h1>आज सीखें कुछ नया,<br><span>कल से बेहतर बनें।</span></h1>
+      <p>आपकी 289+ Classes, Batches और Practice Tests — सब कुछ अब सीधे आपके अपने Ranjeet Study इंटरफ़ेस में।</p>
+      <div class="actions">
+        <button class="btn goldbtn" id="explore">✦ पढ़ाई शुरू करें</button>
+        <button class="btn darkbtn" id="jumpTests">टेस्ट लाइब्रेरी देखें ↗</button>
+      </div>
+    </section>
 
-    <main class="wrap">
-      <!-- DASHBOARD -->
-      <section class="view active" id="v-dashboard">
-        <div class="bento">
-          <div class="card scard"><div><small>Batches</small><strong id="bCnt">—</strong></div><div class="ico">▣</div></div>
-          <div class="card scard"><div><small>Test Books</small><strong id="tCnt">—</strong></div><div class="ico">✓</div></div>
-          <div class="card scard"><div><small>Today Focus</small><strong><span id="dFoc">0</span>m</strong></div><div class="ico">⏱</div></div>
-          <div class="card scard"><div><small>Targets</small><strong id="dTgt">0/0</strong></div><div class="ico">🎯</div></div>
-        </div>
-        <div class="g2">
-          <div class="card"><div class="sh"><h2>Weekly Focus</h2><span>Last 7 Days</span></div><div class="chart" id="dChart"></div></div>
-          <div class="card"><div class="sh"><h2>Goal Progress</h2><button class="btn sm" onclick="go('targets')">Manage →</button></div><div style="display:flex;align-items:center;gap:16px"><div class="ring" id="dRing" style="--p:0"><div class="rin" id="dPct">0%</div></div><div><b>Daily & Syllabus Goals</b><p style="font-size:12px;color:var(--mut);margin:6px 0 10px">अपने टारगेट पूरे करें।</p><button class="btn gold sm" onclick="go('focus')">✦ Start Focus</button></div></div></div>
-        </div>
-        <div class="card"><div class="sh"><h2>Quick Study Tools</h2><span>Direct Access</span></div><div class="g3"><button class="btn" onclick="go('batches')">▣ My Batches</button><button class="btn" onclick="go('tests')">✓ Test Library</button><button class="btn" onclick="go('focus')">⏱ Focus & Break</button><button class="btn" onclick="go('calc')">🧮 Exam Calculator</button><button class="btn" onclick="go('speed')">⚡ Speed & Accuracy</button><button class="btn" onclick="go('rev')">📅 Revision Planner</button></div></div>
-      </section>
+    <section class="stats">
+      <div class="stat"><i>▣</i><div><small>Available Batches</small><strong id="batchCount">—</strong></div></div>
+      <div class="stat"><i>✓</i><div><small>Test Books</small><strong id="testCount">—</strong></div></div>
+      <div class="stat"><i>✦</i><div><small>Player Mode</small><strong>Native</strong></div></div>
+    </section>
 
-      <!-- LIBRARY -->
-      <section class="view" id="v-lib">
-        <div class="sbar"><input id="search" placeholder="Batch, subject या test खोजें…" autocomplete="off"><div id="fWrap"></div></div>
-        <div class="sh"><h2 id="lHead">सभी Batches</h2><span id="rCnt">लोड हो रहा है…</span></div>
-        <div class="g3" id="items"><div class="empty">Library लोड हो रही है…</div></div>
-      </section>
-
-      <!-- FOCUS TIMER -->
-      <section class="view" id="v-focus">
-        <div class="card" style="max-width:520px;margin:0 auto;text-align:center">
-          <h2>⏱ Focus & Break Timer</h2>
-          <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:10px">
-            <button class="btn sm gold" onclick="setTm(25,'Focus')">Focus 25m</button>
-            <button class="btn sm" onclick="setTm(50,'Deep Focus')">Deep 50m</button>
-            <button class="btn sm" onclick="setTm(5,'Break')">Break 5m</button>
-            <button class="btn sm" onclick="setTm(15,'Long Break')">Break 15m</button>
-          </div>
-          <div id="tmLbl" style="font-size:12px;color:var(--mut)">Mode: Focus</div>
-          <div class="tdisp" id="tmDisp">25:00</div>
-          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-            <button class="btn gold" id="tmBtn" onclick="togTm()">▶ Start</button>
-            <button class="btn" onclick="rstTm()">↺ Reset</button>
-            <button class="btn" onclick="logFoc(15)">+15m Log</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- TARGETS -->
-      <section class="view" id="v-targets">
-        <div class="card">
-          <div class="sh"><h2>🎯 Daily & Syllabus Goals</h2><span id="tSum">0/0</span></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <input id="tIn" placeholder="नया टारगेट लिखें..." style="flex:1;min-width:180px">
-            <select id="tTyp" style="width:140px"><option value="Daily">Daily Goal</option><option value="Syllabus">Syllabus Goal</option></select>
-            <button class="btn gold" onclick="addTgt()">+ Add</button>
-          </div>
-          <div class="list" id="tList"></div>
-        </div>
-      </section>
-
-      <!-- EXAM CALCULATOR -->
-      <section class="view" id="v-calc">
-        <div class="card" style="max-width:600px;margin:0 auto">
-          <div class="sh"><h2>🧮 Exam Marks & Negative Calculator</h2></div>
-          <div class="frow">
-            <div class="fld"><label>Total Questions</label><input type="number" id="cTot" value="100" oninput="doCalc()"></div>
-            <div class="fld"><label>Correct (सही)</label><input type="number" id="cR" value="72" oninput="doCalc()"></div>
-            <div class="fld"><label>Wrong (गलत)</label><input type="number" id="cW" value="12" oninput="doCalc()"></div>
-            <div class="fld"><label>Marks (+)</label><input type="number" step="0.5" id="cP" value="2" oninput="doCalc()"></div>
-            <div class="fld"><label>Negative (-)</label><input type="number" step="0.25" id="cN" value="0.5" oninput="doCalc()"></div>
-          </div>
-          <div class="rbox">
-            <div><small>Final Score</small><strong id="rSc">138/200</strong></div>
-            <div><small>Negative</small><strong id="rNg" style="color:var(--red)">-6</strong></div>
-            <div><small>Percentage</small><strong id="rPc" style="color:var(--grn)">69%</strong></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SPEED & ACCURACY -->
-      <section class="view" id="v-speed">
-        <div class="card" style="max-width:600px;margin:0 auto">
-          <div class="sh"><h2>⚡ Speed & Accuracy</h2></div>
-          <div class="frow">
-            <div class="fld"><label>Attempted</label><input type="number" id="sA" value="80" oninput="doSpd()"></div>
-            <div class="fld"><label>Correct</label><input type="number" id="sC" value="68" oninput="doSpd()"></div>
-            <div class="fld"><label>Time (Minutes)</label><input type="number" id="sT" value="60" oninput="doSpd()"></div>
-          </div>
-          <div class="rbox">
-            <div><small>Accuracy</small><strong id="oAcc" style="color:var(--grn)">85%</strong></div>
-            <div><small>Speed (Q/Min)</small><strong id="oRat">1.33</strong></div>
-            <div><small>Avg Time/Q</small><strong id="oAvg">45s</strong></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- REVISION PLANNER -->
-      <section class="view" id="v-rev">
-        <div class="card">
-          <div class="sh"><h2>📅 Revision Planner</h2></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <input id="rTop" placeholder="Topic नाम..." style="flex:1;min-width:160px">
-            <input id="rSub" placeholder="Subject" style="width:130px">
-            <input type="date" id="rDt" style="width:145px">
-            <button class="btn gold" onclick="addRev()">+ Add</button>
-          </div>
-          <div class="list" id="rList"></div>
-        </div>
-      </section>
-
-      <!-- PROGRESS -->
-      <section class="view" id="v-prog">
-        <div class="bento">
-          <div class="card scard"><div><small>Streak</small><strong><span id="pStr">1</span>d</strong></div><div class="ico">🔥</div></div>
-          <div class="card scard"><div><small>Total Focus</small><strong id="pMin">0m</strong></div><div class="ico">⏱</div></div>
-          <div class="card scard"><div><small>Goals Done</small><strong id="pGls">0</strong></div><div class="ico">🎯</div></div>
-          <div class="card scard"><div><small>Revisions</small><strong id="pRvs">0</strong></div><div class="ico">📅</div></div>
-        </div>
-        <div class="card"><div class="sh"><h2>7-Day Study Report</h2><button class="btn sm red" onclick="rstProg()">Reset</button></div><div class="chart" id="pChart"></div></div>
-      </section>
-    </main>
-  </div>
+    <section id="library">
+      <div class="head"><div><div class="kicker">EXPLORE LIBRARY</div><h2>अपनी पढ़ाई चुनें</h2><p>अपना Batch या Practice Test खोजें।</p></div></div>
+      <div class="tabs">
+        <button class="tab active" data-tab="batches">▣ My Batches</button>
+        <button class="tab" data-tab="tests">✓ Test Section</button>
+      </div>
+      <div class="searchrow">
+        <div class="searchwrap"><span>⌕</span><input id="search" placeholder="Batch, subject या test खोजें…" autocomplete="off"></div>
+        <div id="filterWrap"></div>
+      </div>
+      <div class="head">
+        <div><h2 id="heading">सभी Batches</h2><p id="resultCount">आपके लिए उपलब्ध सामग्री</p></div>
+        <div class="kicker" id="label">BATCH LIBRARY</div>
+      </div>
+      <div class="grid" id="items"><div class="empty">Library लोड हो रही है…</div></div>
+    </section>
+    <footer>© Ranjeet Study · Native Study Engine</footer>
+  </main>
 </div>
 
-<nav class="mnav">
-  <button class="active" data-mv="dashboard"><span>⌂</span>Home</button>
-  <button data-mv="batches"><span>▣</span>Batches</button>
-  <button data-mv="tests"><span>✓</span>Tests</button>
-  <button data-mv="focus"><span>⏱</span>Focus</button>
-  <button data-mv="prog"><span>📊</span>Stats</button>
+<nav class="mobile">
+  <button class="active" data-mobile="home"><b>⌂</b>Home</button>
+  <button data-mobile="batches"><b>▣</b>Batches</button>
+  <button data-mobile="tests"><b>✓</b>Tests</button>
+  <button data-mobile="top"><b>↑</b>Top</button>
 </nav>
 
-<div class="viewer" id="viewer">
-  <div class="vbar"><span id="vTitle"></span><button class="btn sm gold" id="close">बंद करें ✕</button></div>
-  <iframe id="frame" allow="fullscreen; autoplay; clipboard-read; clipboard-write"></iframe>
+<!-- NATIVE MATERIAL VIEWER (BATCHES & QUIZZES OPEN HERE IN YOUR THEME) -->
+<div class="overlay" id="overlay">
+  <div class="ov-bar">
+    <button class="btn darkbtn" id="ovBack" style="padding:7px 11px;display:none">← Back</button>
+    <b id="ovTitle">Loading...</b>
+    <button class="btn goldbtn" id="ovClose" style="padding:7px 12px">बंद करें ✕</button>
+  </div>
+  <div class="ov-body" id="ovBody"></div>
+  <iframe class="ov-iframe" id="ovFrame" allow="fullscreen; autoplay"></iframe>
 </div>
 
 <script>
-const $=s=>document.querySelector(s), tk=()=>new Date().toISOString().slice(0,10);
-let st=JSON.parse(localStorage.getItem("rs_pro_v2")||"null")||{streak:1,last:tk(),foc:{},tgts:[],revs:[]};
-if(st.last!==tk()){let d=(new Date(tk())-new Date(st.last))/864e5;st.streak=d===1?st.streak+1:1;st.last=tk();}
-const save=()=>{localStorage.setItem("rs_pro_v2",JSON.stringify(st));ui();};
+const $ = s => document.querySelector(s);
+let catalog = { batches: [], tests: [] }, tab = "batches", subject = "All", loaded = false;
+let currentHls = null;
 
-let cat={batches:[],tests:[]},tab="batches",sub="All",ok=false;
-const meta={dashboard:["Dashboard","आपकी पढ़ाई का ओवरव्यू"],batches:["My Batches","सभी रिकॉर्डेड बैच"],tests:["Test Library","प्रैक्टिस टेस्ट"],focus:["Focus & Break","पोमोडोरो टाइमर"],targets:["Study Target","डेली और सिलेबस गोल्स"],calc:["Exam Calculator","मार्क्स और नेगेटिव मार्किंग"],speed:["Speed & Accuracy","स्पीड और एक्यूरेसी"],rev:["Revision Planner","रिवीज़न शेड्यूल"],prog:["Study Progress","रिपोर्ट्स और स्ट्रीक"]};
+fetch("content/catalog.json?v=" + Date.now())
+  .then(r => { if (!r.ok) throw Error(); return r.json(); })
+  .then(c => {
+    catalog = c; loaded = true;
+    $("#batchCount").textContent = c.batches.length;
+    $("#testCount").textContent = c.tests.length;
+    render();
+  })
+  .catch(() => $("#items").innerHTML = '<div class="empty">Catalog लोड नहीं हुआ। content/catalog.json की मौजूदगी जाँचें।</div>');
 
-function go(v){
-  document.querySelectorAll(".view").forEach(e=>e.classList.remove("active"));
-  document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.v===v));
-  document.querySelectorAll(".mnav button").forEach(b=>b.classList.toggle("active",b.dataset.mv===v));
-  $("#pTitle").textContent=meta[v][0];$("#pSub").textContent=meta[v][1];
-  if(v==="batches"||v==="tests"){tab=v;sub="All";$("#v-lib").classList.add("active");renLib();}
-  else $("#v-"+v).classList.add("active");
-  window.scrollTo({top:0,behavior:"smooth"});
+function setTab(t) {
+  tab = t; subject = "All";
+  document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
+  document.querySelectorAll(".nav").forEach(b => b.classList.toggle("active", b.dataset.go === t));
+  render();
+  $("#library").scrollIntoView({ behavior: "smooth" });
 }
-document.querySelectorAll(".nav").forEach(b=>b.onclick=()=>go(b.dataset.v));
-document.querySelectorAll(".mnav button").forEach(b=>b.onclick=()=>go(b.dataset.mv));
+document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => setTab(b.dataset.tab));
+document.querySelectorAll(".nav").forEach(b => b.onclick = () => b.dataset.go === "home" ? window.scrollTo({ top: 0, behavior: "smooth" }) : setTab(b.dataset.go));
+document.querySelectorAll("[data-mobile]").forEach(b => b.onclick = () => {
+  let t = b.dataset.mobile;
+  if (t === "top" || t === "home") window.scrollTo({ top: 0, behavior: "smooth" });
+  else setTab(t);
+  document.querySelectorAll("[data-mobile]").forEach(x => x.classList.toggle("active", x === b));
+});
+$("#explore").onclick = () => setTab("batches");
+$("#jumpTests").onclick = () => setTab("tests");
+$("#search").oninput = render;
 
-fetch("content/catalog.json?v="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(c=>{
-  cat=c;ok=true;$("#bCnt").textContent=c.batches.length;$("#tCnt").textContent=c.tests.length;renLib();
-}).catch(()=>$("#items").innerHTML='<div class="empty">Catalog लोड नहीं हुआ। content/catalog.json जाँचें।</div>');
-$("#search").oninput=renLib;
-
-function renLib(){
-  if(!ok)return;
-  let l=cat[tab]||[],q=$("#search").value.toLowerCase(),w=$("#fWrap");w.innerHTML="";
-  if(tab==="tests"){
-    let s=document.createElement("select");
-    ["All",...new Set(l.map(x=>x.subject).filter(Boolean))].forEach(v=>{let o=document.createElement("option");o.value=v;o.textContent=v==="All"?"सभी Subjects":v;s.append(o);});
-    s.value=sub;s.onchange=()=>{sub=s.value;renLib();};w.append(s);
+function render() {
+  if (!loaded) return;
+  let list = catalog[tab] || [], q = $("#search").value.toLowerCase(), wrap = $("#filterWrap");
+  wrap.innerHTML = "";
+  if (tab === "tests") {
+    let sel = document.createElement("select");
+    ["All", ...new Set(list.map(x => x.subject).filter(Boolean))].forEach(v => {
+      let o = document.createElement("option"); o.value = v; o.textContent = v === "All" ? "सभी Subjects" : v; sel.append(o);
+    });
+    sel.value = subject; sel.onchange = () => { subject = sel.value; render(); }; wrap.append(sel);
   }
-  l=l.filter(x=>(sub==="All"||x.s
+  list = list.filter(x => (subject === "All" || x.subject === subject) && String(x.title || "").toLowerCase().includes(q));
+  $("#heading").textContent = tab === "batches" ? "सभी Batches" : "Test Library";
+  $("#label").textContent = tab === "batches" ? "BATCH LIBRARY" : "TEST LIBRARY";
+  $("#resultCount").textContent = list.length + " सामग्री उपलब्ध";
+  let root = $("#items"); root.innerHTML = "";
+  if (!list.length) { root.innerHTML = '<div class="empty">इस खोज से कोई सामग्री नहीं मिली।</div>'; return; }
+  list.forEach(x => {
+    let el = document.createElement("article"); el.className = "item";
+    el.innerHTML = `<div class="itemtop"><div class="itemicon">${tab === "tests" ? "✓" : "▣"}</div><span class="tag">${tab === "tests" ? "PRACTICE TEST" : "RECORDED BATCH"}</span></div>
+      <div><strong></strong><div class="meta"></div></div><button class="open">Open Material →</button>`;
+    el.querySelector("strong").textContent = x.title || "Untitled";
+    el.querySelector(".meta").textContent = tab === "tests" ? (x.subject || "General Subject") : "Ranjeet Study Native Player";
+    el.querySelector(".open").onclick = () => openContent(x);
+    root.append(el);
+  });
+}
+
+/* ---------- SMART JSON EXTRACTOR (READS OLD FILES WITHOUT SHOWING OLD UI) ---------- */
+function extractJsonArray(htmlText, varPattern) {
+  const m = htmlText.match(varPattern);
+  if (!m) return null;
+  let start = htmlText.indexOf("[", m.index);
+  if (start === -1) return null;
+  let depth = 0, inStr = false, esc = false;
+  for (let i = start; i < htmlText.length; i++) {
+    const ch = htmlText[i];
+    if (inStr) {
+      if (esc) esc = false;
+      else if (ch === "\\") esc = true;
+      else if (ch === '"') inStr = false;
+    } else {
+      if (ch === '"') inStr = true;
+      else if (ch === "[") depth++;
+      else if (ch === "]") {
+        depth--;
+        if (depth === 0) {
+          try { return JSON.parse(htmlText.slice(start, i + 1)); }
+          catch (e) { return null; }
+        }
+      }
+    }
+  }
+  return null;
+}
+
+async function fetchFileText(file) {
+  const r = await fetch(file);
+  if (!r.ok) throw Error("Fetch failed");
+  if (String(file).endsWith(".html.gz")) {
+    const s = r.body.pipeThrough(new DecompressionStream("gzip"));
+    return await new Response(s).text();
+  }
+  return await r.text();
+}
+
+async function openContent(x) {
+  $("#ovTitle").textContent = x.title || "Study Material";
+  $("#ovBack").style.display = "none";
+  $("#ovFrame").style.display = "none";
+  $("#ovBody").style.display = "block";
+  $("#ovBody").innerHTML = '<div class="empty">सामग्री लोड हो रही है…</div>';
+  $("#overlay").classList.add("show");
+  document.body.style.overflow = "hidden";
+
+  if (!x.file) { $("#ovBody").innerHTML = '<div class="empty">File path उपलब्ध नहीं है।</div>'; return; }
+
+  try {
+    const text = await fetchFileText(x.file);
+    const quizData = extractJsonArray(text, /const\s+CHAPTERS\s*=/);
+    if (quizData && Array.isArray(quizData)) {
+      initNativeQuiz(quizData, x.title);
+      return;
+    }
+    const batchData = extractJsonArray(text, /const\s+data\s*=/);
+    if (batchData && Array.isArray(batchData)) {
+      initNativeBatch(batchData, x.title);
+      return;
+    }
+    // Fallback if a file has a completely different format
+    $("#ovBody").style.display = "none";
+    $("#ovFrame").style.display = "block";
+    $("#ovFrame").srcdoc = text;
+  } catch (e) {
+    $("#ovBody").innerHTML = '<div class="empty">यह फाइल लोड नहीं हो सकी। Internet connection जाँचें।</div>';
+  }
+}
+
+function closeOverlay() {
+  if (currentHls) { currentHls.destroy(); currentHls = null; }
+  $("#ovBody").innerHTML = "";
+  $("#ovFrame").srcdoc = "";
+  $("#overlay").classList.remove("show");
+  document.body.style.overflow = "";
+}
+$("#ovClose").onclick = closeOverlay;
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeOverlay(); });
+
+/* ---------- NATIVE BATCH ENGINE (REACES CODENOVA UI WITH YOUR BLACK+GOLD UI) ---------- */
+function initNativeBatch(items, batchTitle) {
+  let path = [], typeFilter = "all", qText = "";
+
+  function cleanTitle(item) {
+    let t = (item.title || "").replace(/^\]\s*/, "").trim();
+    if (!t && item.hierarchy && item.hierarchy.length) t = item.hierarchy[item.hierarchy.length - 1];
+    return t || (item.type === "pdf" ? "Class PDF Notes" : "Study Item");
+  }
+
+  function renderBatch() {
+    if (currentHls) { currentHls.destroy(); currentHls = null; }
+    $("#ovBack").style.display = path.length ? "inline-block" : "none";
+    $("#ovBack").onclick = () => { path.pop(); renderBatch(); };
+
+    let filtered = items.filter(it => {
+      if (typeFilter !== "all" && it.type !== typeFilter) return false;
+      if (qText && !(cleanTitle(it) + " " + (it.hierarchy || []).join(" ")).toLowerCase().includes(qText)) return false;
+      if (!qText && typeFilter === "all") {
+        let h = it.hierarchy || [];
+        for (let i = 0; i < path.length; i++) if (h[i] !== path[i]) return false;
+      }
+      return true;
+    });
+
+    let folders = new Map(), files = [];
+    if (!qText && typeFilter === "all") {
+      filtered.forEach(it => {
+        let h = it.hierarchy || [];
+        if (h.length > path.length) {
+          let name = h[path.length];
+          folders.set(name, (folders.get(name) || 0) + 1);
+        } else {
+          files.push(it);
+       

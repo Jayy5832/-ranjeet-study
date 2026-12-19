@@ -8,7 +8,7 @@
 <meta name="description" content="Ranjeet Study - Pro Learning Space & Study Suite">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.png">
-<title>Ranjeet Study — Pro Study Suite v16 (Ranjeet AI Integrated: Sawal, Notes & Quiz Generator)</title>
+<title>Ranjeet Study — Premium Study Suite + Ranjeet AI Studio</title>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
@@ -1082,122 +1082,43 @@ footer{text-align:center;padding:24px 8px 6px;color:#737984;font-size:10.5px}
     </section>
 
 
-    <!-- 17. BLACK-GOLD DIRECT SCREENSHOT SOLVER (NO API KEY NEEDED) -->
+    <!-- RANJEET AI STUDIO -->
     <section class="view" id="v-aisolver">
-      <div class="head">
-        <div><div class="kicker">NO API KEY • DIRECT FOR EVERYONE</div><h2>📸 Direct Question Screenshot Solver</h2><p>बिना किसी API Key के — हर यूज़र के लिए सीधा screenshot पढ़कर हल, notes और quiz बनाने वाला टूल।</p></div>
-      </div>
-      <div class="ai-studio-card emboss-3d">
-        <div class="meta" style="margin-bottom:10px;color:var(--gold2);font-weight:700">✓ 100% Direct Mode Active — किसी API Key या paid account की ज़रूरत नहीं, वेबसाइट खोलने वाले हर व्यक्ति के लिए सीधा उपलब्ध।</div>
-
-        <div class="fld" style="margin-bottom:10px">
-          <label>1. Question Screenshot / Image चुनें (Gallery / Camera)</label>
-          <input type="file" id="solverImgFile" accept="image/*" onchange="onSolverImagePick(event)" style="padding:7px">
-          <img id="solverImgPreview" class="ai-img-preview" alt="Question Screenshot Preview">
+      <div class="head"><div><div class="kicker">GEMINI 3 • STUDY INTELLIGENCE</div><h2>✦ Ranjeet AI Studio</h2><p>सवाल पूछें, फोटो से हल पाएं, Quiz बनाएं और Flashcards से Revision करें।</p></div></div>
+      <div class="ai-studio-card">
+        <div class="ai-head"><div><div class="kicker">YOUR PERSONAL STUDY ASSISTANT</div><h2 style="color:var(--gold2)">Ranjeet AI <span class="tag">GEMINI 3</span></h2><p class="meta">API Key सुरक्षित Cloudflare Backend पर रहती है।</p></div><span class="tag">● ONLINE</span></div>
+        <div class="ai-tabs">
+          <button class="btn goldbtn btn-sm" onclick="raiStudioTab('chat')">💬 Chat</button>
+          <button class="btn darkbtn btn-sm" onclick="raiStudioTab('photo')">📸 Photo Solver</button>
+          <button class="btn darkbtn btn-sm" onclick="raiStudioTab('quiz')">📝 Quiz Maker</button>
+          <button class="btn darkbtn btn-sm" onclick="raiStudioTab('flash')">🃏 Daily Flashcards</button>
+          <button class="btn darkbtn btn-sm" onclick="raiStudioTab('notes')">📚 Notes</button>
         </div>
-
-        <div class="fld" style="margin-bottom:12px">
-          <label>2. Topic या Extra Hint / Question Text (Optional)</label>
-          <textarea id="solverPromptIn" placeholder="उदा: Percentage, Polity, Reasoning ya koi sawal yahan likhein..."></textarea>
+        <div id="raiStudioChat" class="rai-studio-pane">
+          <div class="rai-chat-log" id="raiStudioLog" style="min-height:230px;max-height:48vh;overflow:auto;padding:12px;background:#090d14;border:1px solid var(--line);border-radius:14px"><div class="rai-msg bot"><div class="rai-meta">RANJEET AI</div>नमस्ते! अपना सवाल लिखें।</div></div>
+          <textarea id="raiStudioPrompt" placeholder="अपना सवाल लिखें…" style="width:100%;margin-top:10px"></textarea>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn goldbtn" onclick="raiStudioSend()">➤ Send</button><button class="btn darkbtn" onclick="raiStudioVoice()">🎙️ बोलकर पूछें</button><button class="btn darkbtn" onclick="raiStudioClear()">Clear</button></div>
         </div>
-
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn goldbtn" onclick="solveQuestionScreenshot()">✨ Direct Solve Karein</button>
-          <button class="btn darkbtn" onclick="makeQuizFromSolver()">⚡ Isse Quiz Banayein</button>
-          <button class="btn darkbtn" onclick="clearSolverBox()">↺ Clear</button>
+        <div id="raiStudioPhoto" class="rai-studio-pane" style="display:none">
+          <label>सवाल की फोटो चुनें</label><input type="file" id="raiStudioImage" accept="image/*" style="padding:8px"><img id="raiStudioPreview" class="ai-img-preview" alt="Question preview">
+          <textarea id="raiStudioPhotoHint" placeholder="कोई अतिरिक्त निर्देश…" style="width:100%;margin-top:10px"></textarea>
+          <button class="btn goldbtn" style="margin-top:10px" onclick="raiStudioSolvePhoto()">✨ फोटो हल करें</button>
         </div>
-
-        <div class="ai-out" id="solverOutputBox" style="margin-top:14px">यहाँ आपके screenshot से निकला टेक्स्ट, हल का मार्गदर्शन और त्वरित रिवीज़न दिखेगा।</div>
-        <div id="solverQuizBar" style="display:none;gap:8px;flex-wrap:wrap;margin-top:10px">
-          <button class="btn goldbtn btn-sm" onclick="startGeneratedAiQuiz()">▶ Start Quiz Now</button>
-          <button class="btn darkbtn btn-sm" onclick="saveGeneratedAiQuiz()">💾 Save to My Quizzes</button>
+        <div id="raiStudioQuiz" class="rai-studio-pane" style="display:none">
+          <div class="frow"><div class="fld"><label>विषय / Topic</label><input id="raiStudioQuizTopic" placeholder="जैसे: भारतीय इतिहास"></div><div class="fld"><label>प्रश्नों की संख्या</label><select id="raiStudioQuizCount"><option>10</option><option>20</option><option>25</option><option>50</option></select></div></div>
+          <div class="frow"><div class="fld"><label>Exam</label><select id="raiStudioExam"><option>SSC</option><option>Railway</option><option>Police</option><option>UPSSSC</option><option>General</option></select></div><div class="fld"><label>कठिनाई</label><select id="raiStudioLevel"><option>Mixed</option><option>Easy</option><option>Moderate</option><option>Hard</option></select></div></div>
+          <button class="btn goldbtn" onclick="raiStudioMakeQuiz()">⚡ AI Quiz बनाएं</button>
         </div>
-      </div>
-    </section>
-
-    <!-- 18. BRAIN SUDOKU -->
-    <section class="view" id="v-sudoku">
-      <div class="head">
-        <div><div class="kicker">BRAIN ACTIVATOR</div><h2>🔢 Brain Sudoku</h2><p>तर्क और फोकस बढ़ाने के लिए 9×9 Sudoku हल करें।</p></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn goldbtn btn-sm" onclick="newSudokuGame()">↻ New Puzzle</button>
-          <button class="btn darkbtn btn-sm" onclick="checkSudokuBoard()">✓ Check Board</button>
+        <div id="raiStudioFlash" class="rai-studio-pane" style="display:none">
+          <p class="meta">आज के नए Revision Cards बनाएं। कार्ड इस डिवाइस में सेव रहेंगे।</p>
+          <div class="frow"><div class="fld"><label>Subject</label><select id="raiFlashSubject"><option>General Science</option><option>History</option><option>Geography</option><option>Polity</option><option>Maths</option><option>Reasoning</option><option>English</option></select></div><div class="fld"><label>कार्ड</label><select id="raiFlashCount"><option>10</option><option>15</option><option>20</option></select></div></div>
+          <button class="btn goldbtn" onclick="raiStudioMakeFlashcards()">✦ आज के नए Flashcards बनाएं</button><div id="raiFlashDeck" style="margin-top:12px"></div>
         </div>
-      </div>
-      <div class="card" style="text-align:center">
-        <div id="sdkStatus" style="font-size:12.5px;color:var(--gold2);font-weight:800">1 से 9 तक संख्याएं भरें — हर row, column और 3×3 box में repeat न हो।</div>
-        <div class="sdk-board" id="sdkBoard"></div>
-        <div class="sdk-numpad" id="sdkNumpad"></div>
+        <div id="raiStudioNotes" class="rai-studio-pane" style="display:none"><textarea id="raiStudioNotesTopic" placeholder="Topic या chapter लिखें…" style="width:100%"></textarea><button class="btn goldbtn" style="margin-top:8px" onclick="raiStudioMakeNotes()">📚 आसान Notes बनाएं</button></div>
+        <div class="ai-out" id="raiStudioOutput" style="min-height:80px;margin-top:14px">AI का जवाब यहाँ दिखाई देगा।</div>
       </div>
     </section>
-
-    <!-- 19. PRO CHESS -->
-    <section class="view" id="v-chess">
-      <div class="head">
-        <div><div class="kicker">STRATEGY ARENA</div><h2>♟ Pro Chess</h2><p>मोहरे चुनें, वैध चालों पर टैप करें और Bot या Friend के खिलाफ खेलें।</p></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <select id="chsModeSel" style="width:155px;padding:6px 10px;font-size:12px" onchange="resetChessGame()">
-            <option value="bot">🤖 vs Smart Bot</option>
-            <option value="pvp">👥 2 Players (Pass & Play)</option>
-          </select>
-          <button class="btn goldbtn btn-sm" onclick="resetChessGame()">↻ New Game</button>
-        </div>
-      </div>
-      <div class="card">
-        <div class="chs-layout">
-          <div>
-            <div id="chsTurnBar" style="margin-bottom:8px;font-size:13px;font-weight:800;color:var(--gold2)">Turn: White (♔)</div>
-            <div class="chs-board" id="chsBoard"></div>
-          </div>
-          <div>
-            <div class="kicker">MOVE HISTORY</div>
-            <h3 style="margin:4px 0 8px;font-size:15px;color:var(--gold2)">चालों की सूची</h3>
-            <div class="chs-log" id="chsLog">गेम शुरू हो चुका है। किसी White मोहरे पर टैप करें।</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- 20. RANJEET AI FULL ASSISTANT -->
-    <section class="view" id="v-ranjeetai">
-      <div class="head">
-        <div><div class="kicker">JAYY5832 / RANJEET-AI</div><h2>🤖 Ranjeet AI — Sawal, Notes & Quiz Generator</h2><p>जो भी सवाल पूछें उसका जवाब, नोट्स और किसी भी विषय पर MCQ Quiz — सब कुछ यहाँ।</p></div>
-      </div>
-      <div class="card quote-3d ranjeet-ai-panel">
-        <div class="row" style="justify-content:space-between;margin-bottom:10px">
-          <span class="tag">RANJEET AI • ONLINE + DIRECT</span>
-          <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <button class="btn darkbtn btn-sm" onclick="raiSpeakLast()">🔊 सुनें</button>
-            <button class="btn btn-sm btn-danger" onclick="raiClearChat()">Clear Chat</button>
-          </div>
-        </div>
-
-        <div class="rai-chat-log" id="raiChatLog"></div>
-
-        <div class="frow" style="margin-bottom:8px">
-          <div class="fld">
-            <label>Quiz / Topic का नाम</label>
-            <input id="raiQuizTopic" placeholder="उदा: Bharat ka Itihas, Percentage, Science...">
-          </div>
-          <div class="fld">
-            <label>Quiz प्रश्नों की संख्या (5–25)</label>
-            <input id="raiQuizCount" type="number" value="15" min="5" max="25">
-          </div>
-        </div>
-
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-          <input id="raiAskInput" type="text" placeholder="जो भी सवाल पूछना हो यहाँ लिखें…" onkeydown="if(event.key==='Enter')raiAskQuestion()">
-          <button class="btn goldbtn btn-sm" onclick="raiAskQuestion()">💬 सवाल पूछें</button>
-          <button class="btn darkbtn btn-sm" onclick="raiGenerateQuiz()">⚡ Quiz बनाएं</button>
-        </div>
-
-        <div id="raiQuizReadyBar" style="display:none;gap:8px;flex-wrap:wrap;margin-top:8px">
-          <button class="btn goldbtn btn-sm" onclick="startGeneratedAiQuiz()">▶ बना हुआ Quiz शुरू करें</button>
-          <button class="btn darkbtn btn-sm" onclick="saveGeneratedAiQuiz()">💾 My Quizzes में सेव करें</button>
-        </div>
-      </div>
-    </section>
+    <section class="view" id="v-ranjeetai"><div class="head"><div><div class="kicker">RANJEET AI STUDIO</div><h2>✦ आपका AI Study Assistant</h2></div></div><div class="card"><button class="btn goldbtn" onclick="goView('aisolver')">Open Ranjeet AI Studio →</button></div></section>
 
     <footer>© Ranjeet Study · Pro Study Suite v16</footer>
   </main>
@@ -3827,6 +3748,31 @@ if ("serviceWorker" in navigator) {
     </div>
   </div>
 </div>
+
+
+<script>
+(function(){
+ const el=id=>document.getElementById(id);let photo=null,lastAnswer="";
+ const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ window.raiStudioTab=t=>{["chat","photo","quiz","flash","notes"].forEach(x=>{let n=el("raiStudio"+x[0].toUpperCase()+x.slice(1));if(n)n.style.display=x===t?"block":"none";});if(t==="flash")raiStudioLoadFlashcards();};
+ async function ask(prompt,image){let b={prompt};if(image)b.image=image;let r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});let d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||"API request failed");return d.answer||d.text||"कोई जवाब नहीं मिला।";}
+ function output(s){el("raiStudioOutput").textContent=s;}
+ function chat(role,s){let d=document.createElement("div");d.className="rai-msg "+role;d.innerHTML='<div class="rai-meta">'+(role==="user"?"YOU":"RANJEET AI")+'</div>'+safe(s).replace(/\n/g,"<br>");el("raiStudioLog").appendChild(d);el("raiStudioLog").scrollTop=el("raiStudioLog").scrollHeight;}
+ window.raiStudioSend=async()=>{let p=el("raiStudioPrompt").value.trim();if(!p)return;chat("user",p);el("raiStudioPrompt").value="";output("Ranjeet AI जवाब तैयार कर रहा है…");try{lastAnswer=await ask(p);chat("bot",lastAnswer);output(lastAnswer);}catch(e){output("कनेक्शन में समस्या: "+e.message);}};
+ window.raiStudioClear=()=>el("raiStudioLog").innerHTML="";
+ window.raiStudioVoice=()=>{let S=window.SpeechRecognition||window.webkitSpeechRecognition;if(!S)return alert("Voice input इस browser में उपलब्ध नहीं है।");let r=new S();r.lang="hi-IN";r.onresult=e=>el("raiStudioPrompt").value=e.results[0][0].transcript;r.start();};
+ el("raiStudioImage")?.addEventListener("change",e=>{let f=e.target.files[0];if(!f)return;if(f.size>8*1024*1024)return alert("8 MB से छोटी फोटो चुनें।");let r=new FileReader();r.onload=()=>{photo=String(r.result).split(",")[1];el("raiStudioPreview").src=r.result;el("raiStudioPreview").classList.add("show");};r.readAsDataURL(f);});
+ window.raiStudioSolvePhoto=async()=>{if(!photo)return alert("पहले फोटो चुनें।");output("फोटो का विश्लेषण हो रहा है…");try{lastAnswer=await ask("इस फोटो में दिए सवाल को पढ़कर हिंदी में step-by-step हल करो। "+el("raiStudioPhotoHint").value,photo);output(lastAnswer);}catch(e){output("फोटो हल नहीं हो पाया: "+e.message);}};
+ window.raiStudioMakeQuiz=async()=>{let t=el("raiStudioQuizTopic").value.trim();if(!t)return alert("Topic लिखें।");output("Quiz तैयार हो रहा है…");try{lastAnswer=await ask(`${el("raiStudioExam").value} परीक्षा के लिए ${t} पर ${el("raiStudioQuizCount").value} ${el("raiStudioLevel").value} स्तर के MCQ बनाओ। हर प्रश्न में चार विकल्प, सही उत्तर और विस्तृत हिंदी explanation दो।`);output(lastAnswer);}catch(e){output("Quiz नहीं बन पाया: "+e.message);}};
+ window.raiStudioMakeNotes=async()=>{let t=el("raiStudioNotesTopic").value.trim();if(!t)return alert("Topic लिखें।");output("Notes बन रहे हैं…");try{lastAnswer=await ask(t+" पर परीक्षा उपयोगी व्यवस्थित हिंदी notes, headings और मुख्य तथ्य बनाओ।");output(lastAnswer);}catch(e){output("Notes नहीं बन पाए: "+e.message);}};
+ window.raiStudioMakeFlashcards=async()=>{let s=el("raiFlashSubject").value,n=el("raiFlashCount").value;output("आज के Flashcards बन रहे हैं…");try{let a=await ask(`${s} के ${n} परीक्षा उपयोगी flashcards बनाओ। हर कार्ड Q: प्रश्न और A: उत्तर format में हो।`);let k="ranjeet_ai_flashcards_"+new Date().toISOString().slice(0,10);localStorage.setItem(k,JSON.stringify({subject:s,answer:a}));output(a);raiStudioLoadFlashcards();}catch(e){output("Flashcards नहीं बने: "+e.message);}};
+ window.raiStudioLoadFlashcards=()=>{let k="ranjeet_ai_flashcards_"+new Date().toISOString().slice(0,10),v=localStorage.getItem(k);el("raiFlashDeck").innerHTML=v?'<div class="ai-out">'+safe(JSON.parse(v).answer)+'</div>':"आज के कार्ड अभी नहीं बने हैं। ऊपर बटन दबाकर बनाएं।";};
+ window.raiSpeakLast=()=>{if(!lastAnswer)return alert("पहले AI जवाब लें।");let u=new SpeechSynthesisUtterance(lastAnswer);u.lang="hi-IN";speechSynthesis.speak(u);};
+ window.raiClearChat=window.raiStudioClear;window.raiAskQuestion=window.raiStudioSend;window.raiGenerateQuiz=window.raiStudioMakeQuiz;
+ window.onSolverImagePick=()=>raiStudioTab("photo");window.solveQuestionScreenshot=window.raiStudioSolvePhoto;window.clearSolverBox=()=>{photo=null;el("raiStudioImage").value="";output("Cleared.");};window.makeQuizFromSolver=window.raiStudioMakeQuiz;
+ window.startGeneratedAiQuiz=()=>alert("Quiz के प्रश्न AI output में उपलब्ध हैं।");window.saveGeneratedAiQuiz=()=>alert("Quiz output को कॉपी करके सेव करें।");
+})();
+</script>
 
 </body>
 </html>

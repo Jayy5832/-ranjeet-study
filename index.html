@@ -3774,5 +3774,359 @@ if ("serviceWorker" in navigator) {
 })();
 </script>
 
+<!-- RANJEET TYPING MASTER -->
+<style>
+#rtm{font-family:Arial,sans-serif;color:#eaf0ff;background:#101827;padding:18px;border-radius:18px;max-width:1000px;margin:15px auto}
+#rtm *{box-sizing:border-box}
+#rtm h2{margin:4px 0 15px;color:#ffd36a}
+#rtm .rt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+#rtm select,#rtm button{width:100%;padding:12px;border:1px solid #39465e;border-radius:9px;background:#202d43;color:white;font-size:15px}
+#rtm button{background:#d69b32;color:#171717;font-weight:bold;cursor:pointer;border:0}
+#rtm button.secondary{background:#34435d;color:white}
+#rtm .rt-box{background:#1a263a;padding:14px;border-radius:12px;margin-top:12px}
+#rtm .rt-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+#rtm .rt-stat{background:#26364e;padding:12px 5px;text-align:center;border-radius:9px}
+#rtm .rt-stat b{display:block;color:#ffd36a;font-size:21px}
+#rtm .rt-stat small{font-size:11px;color:#c1cee0}
+#rtm #rtPassage{font-size:18px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere;min-height:170px}
+#rtm .correct{color:#55e6a5}
+#rtm .wrong{color:#ff666e;background:#542c3b;border-radius:3px}
+#rtm .current{border-bottom:3px solid #ffd36a}
+#rtm textarea{width:100%;height:130px;background:#0c1422;color:white;border:2px solid #40516c;border-radius:10px;padding:13px;font-size:17px;line-height:1.7;resize:vertical}
+#rtm .rt-muted{color:#aab9cf;font-size:13px}
+#rtm .rt-progress{height:8px;background:#34435d;border-radius:10px;overflow:hidden;margin-top:10px}
+#rtm #rtBar{height:100%;width:0;background:#55e6a5}
+#rtm .rt-actions{display:flex;gap:8px;margin-top:10px}
+#rtm .rt-actions button{flex:1}
+#rtm #rtResult{display:none}
+@media(max-width:500px){#rtm .rt-stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+
+<div id="rtm">
+  <h2>⌨ Ranjeet Typing Master</h2>
+  <p class="rt-muted">English & Hindi • SSC • Railway • Government Exams</p>
+
+  <div class="rt-grid">
+    <div>
+      <label>Language</label>
+      <select id="rtLang">
+        <option value="en">English</option>
+        <option value="hi">Hindi</option>
+      </select>
+    </div>
+    <div>
+      <label>Difficulty</label>
+      <select id="rtLevel">
+        <option value="easy">Easy</option>
+        <option value="moderate" selected>Moderate</option>
+        <option value="hard">Hard</option>
+      </select>
+    </div>
+    <div>
+      <label>Category</label>
+      <select id="rtCategory">
+        <option value="general">General Practice</option>
+        <option value="ssc">SSC</option>
+        <option value="railway">Railway</option>
+        <option value="government">Government Exam</option>
+        <option value="education">Education</option>
+        <option value="science">Science</option>
+        <option value="history">History</option>
+      </select>
+    </div>
+    <div>
+      <label>Test Duration</label>
+      <select id="rtDuration">
+        <option value="1">1 Minute</option>
+        <option value="5" selected>5 Minutes</option>
+        <option value="30">30 Minutes</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="rt-box">
+    <div class="rt-grid">
+      <div><span class="rt-muted">Passage number</span><br><b id="rtNumber">1 / 1000</b></div>
+      <div><span class="rt-muted">Time remaining</span><br><b id="rtTime">05:00</b></div>
+      <div><span class="rt-muted">Target words</span><br><b id="rtTarget">275–300</b></div>
+    </div>
+    <div class="rt-progress"><div id="rtBar"></div></div>
+  </div>
+
+  <div class="rt-box">
+    <div id="rtPassage">Press Start Test to begin.</div>
+  </div>
+
+  <div class="rt-box">
+    <label><b>Type here:</b></label>
+    <textarea id="rtInput" placeholder="Start the test first..." disabled spellcheck="false"></textarea>
+    <div class="rt-muted">Correct letters: green • Incorrect letters: red • Next letter: yellow underline</div>
+  </div>
+
+  <div class="rt-stats">
+    <div class="rt-stat"><b id="rtWpm">0</b><small>WPM</small></div>
+    <div class="rt-stat"><b id="rtCpm">0</b><small>CPM</small></div>
+    <div class="rt-stat"><b id="rtAccuracy">100%</b><small>ACCURACY</small></div>
+    <div class="rt-stat"><b id="rtErrors">0</b><small>ERRORS</small></div>
+  </div>
+
+  <div class="rt-actions">
+    <button id="rtStart">Start Test</button>
+    <button class="secondary" id="rtNext">Next Passage</button>
+  </div>
+  <div class="rt-actions">
+    <button class="secondary" id="rtReset">Reset Test</button>
+    <button class="secondary" id="rtHistoryBtn">Result History</button>
+  </div>
+
+  <div class="rt-box" id="rtResult">
+    <h3>Test Result</h3>
+    <p id="rtResultText"></p>
+  </div>
+
+  <div class="rt-box" id="rtHistory" style="display:none">
+    <h3>Previous Results</h3>
+    <div id="rtHistoryList"></div>
+    <button class="secondary" id="rtClear" style="margin-top:10px">Clear History</button>
+  </div>
+</div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const topics={
+en:{
+general:[
+"Success comes through regular practice, patience and determination. Every person should use time wisely and develop good habits. Small improvements made every day can produce excellent results in the future.",
+"Time is one of the most valuable resources in human life. A disciplined person plans daily activities carefully and completes important tasks without unnecessary delay. Consistent effort builds confidence and improves performance.",
+"Communication is an important part of everyday life. Clear language, correct spelling and proper sentence structure help people express their thoughts. Reading regularly improves vocabulary and makes writing more effective."
+],
+ssc:[
+"Competitive examinations require concentration, discipline and regular revision. Candidates should understand the syllabus, prepare a realistic timetable and practise questions every day. Accuracy and speed both play an important role in achieving success.",
+"Students preparing for recruitment examinations should develop strong reading habits. They must understand instructions carefully, manage their time and avoid careless mistakes. Regular mock tests help identify weak areas and improve overall performance."
+],
+railway:[
+"Railway transportation connects cities, towns and villages across the country. It supports trade, tourism and daily travel. Railway employees work together to maintain safety, provide reliable services and ensure that passengers reach their destinations.",
+"Modern railway systems use technology to improve passenger facilities and operational efficiency. Proper maintenance, responsible behaviour and public awareness are essential for safe and comfortable journeys."
+],
+government:[
+"Public administration plays an important role in national development. Government departments provide essential services, maintain records and implement welfare programmes. Transparency, accountability and responsible conduct help improve public confidence.",
+"Citizens should understand their rights and responsibilities. Public institutions work effectively when people follow rules, protect public property and participate positively in community development."
+],
+education:[
+"Education develops knowledge, confidence and independent thinking. A good learning environment encourages students to ask questions, solve problems and explore new ideas. Teachers and parents both contribute to the growth of young learners.",
+"Reading books improves language skills and expands understanding. Students who practise regularly become better at explaining concepts, remembering information and applying knowledge in practical situations."
+],
+science:[
+"Scientific research helps society understand nature and solve practical problems. Observation, experimentation and logical reasoning are important parts of the scientific method. New discoveries can improve healthcare, communication and agriculture.",
+"Technology changes the way people work and communicate. Responsible use of digital tools saves time, improves access to information and creates opportunities for learning and innovation."
+],
+history:[
+"History helps people understand the development of societies, institutions and cultures. Historical records preserve important events and experiences. Studying the past encourages thoughtful discussion about social change and human achievements."
+]
+},
+hi:{
+general:[
+"सफलता प्राप्त करने के लिए नियमित अभ्यास, धैर्य और मेहनत बहुत आवश्यक हैं। प्रत्येक व्यक्ति को अपने समय का सही उपयोग करना चाहिए। छोटी छोटी अच्छी आदतें भविष्य में बड़े परिणाम दे सकती हैं।",
+"समय जीवन का एक महत्वपूर्ण संसाधन है। अनुशासित व्यक्ति अपने कार्यों की योजना बनाता है और आवश्यक काम समय पर पूरा करता है। लगातार प्रयास करने से आत्मविश्वास बढ़ता है और कार्यक्षमता में सुधार होता है।",
+"स्पष्ट भाषा और सही शब्दों का प्रयोग अच्छे संवाद के लिए जरूरी है। नियमित रूप से पढ़ने और लिखने से शब्द ज्ञान बढ़ता है। अभ्यास करने वाला विद्यार्थी धीरे धीरे अपनी भाषा और गति दोनों बेहतर बना सकता है।"
+],
+ssc:[
+"प्रतियोगी परीक्षाओं में सफलता के लिए नियमित अध्ययन और अभ्यास जरूरी है। अभ्यर्थियों को पाठ्यक्रम समझकर समय सारणी बनानी चाहिए। प्रतिदिन प्रश्न हल करने से गति बढ़ती है और गलतियों को पहचानने में सहायता मिलती है।",
+"सरकारी भर्ती परीक्षाओं की तैयारी करने वाले विद्यार्थियों को सामान्य ज्ञान, गणित और तर्कशक्ति पर ध्यान देना चाहिए। नियमित पुनरावृत्ति और अभ्यास परीक्षा के समय आत्मविश्वास बढ़ाते हैं।"
+],
+railway:[
+"भारतीय रेल देश के विभिन्न शहरों और गांवों को जोड़ने का महत्वपूर्ण कार्य करती है। रेल परिवहन व्यापार, पर्यटन और दैनिक यात्रा में सहायता करता है। यात्रियों की सुरक्षा और सुविधाओं का ध्यान रखना आवश्यक है।",
+"आधुनिक रेलवे व्यवस्था में तकनीक का उपयोग लगातार बढ़ रहा है। समय पर रखरखाव, कर्मचारियों की जिम्मेदारी और यात्रियों की जागरूकता सुरक्षित यात्रा के लिए महत्वपूर्ण हैं।"
+],
+government:[
+"सरकारी विभाग नागरिकों को अनेक आवश्यक सेवाएं प्रदान करते हैं। प्रशासन का उद्देश्य नियमों को लागू करना और जनकल्याण की योजनाओं को सही लोगों तक पहुंचाना है। पारदर्शिता और जवाबदेही से जनता का विश्वास मजबूत होता है।",
+"प्रत्येक नागरिक को अपने अधिकारों और कर्तव्यों की जानकारी होनी चाहिए। सार्वजनिक संपत्ति की रक्षा करना और नियमों का पालन करना समाज के विकास में महत्वपूर्ण योगदान देता है।"
+],
+education:[
+"शिक्षा मनुष्य के ज्ञान, आत्मविश्वास और सोचने की क्षमता को विकसित करती है। अच्छा विद्यार्थी प्रश्न पूछता है, समस्याओं का समाधान खोजता है और नई जानकारी प्राप्त करने का प्रयास करता है।",
+"पुस्तकें पढ़ने से भाषा में सुधार होता है और ज्ञान का विस्तार होता है। नियमित अभ्यास करने वाले विद्यार्थी कठिन विषयों को बेहतर ढंग से समझ सकते हैं।"
+],
+science:[
+"विज्ञान प्रकृति और आसपास की दुनिया को समझने में सहायता करता है। निरीक्षण, प्रयोग और तर्क वैज्ञानिक अध्ययन के महत्वपूर्ण आधार हैं। नई खोजों से चिकित्सा, कृषि और संचार के क्षेत्र में सुधार होता है।",
+"तकनीक ने लोगों के काम करने और संवाद करने के तरीके बदल दिए हैं। डिजिटल साधनों का जिम्मेदारी से उपयोग करने पर समय बचता है और शिक्षा के नए अवसर मिलते हैं।"
+],
+history:[
+"इतिहास से हमें समाज, संस्कृति और सभ्यता के विकास की जानकारी मिलती है। पुराने अभिलेख महत्वपूर्ण घटनाओं और अनुभवों को सुरक्षित रखते हैं। अतीत का अध्ययन वर्तमान को समझने में सहायता करता है।"
+]
+}
+};
+
+const endings={
+en:{
+easy:["Regular practice makes every task easier and improves confidence.","Good habits help people achieve their goals step by step.","Learning something new every day creates better opportunities."],
+moderate:["Therefore, careful planning and continuous improvement should become part of daily life.","A balanced approach helps people make better decisions and achieve meaningful progress.","These qualities are useful in education, employment and personal development."],
+hard:["Consequently, systematic preparation and thoughtful evaluation are essential for long term improvement.","The effective implementation of these principles requires discipline, awareness and consistent participation.","Such developments demonstrate the importance of responsible planning and informed decision making."]
+},
+hi:{
+easy:["नियमित अभ्यास से कार्य आसान होता है और आत्मविश्वास बढ़ता है।","अच्छी आदतें मनुष्य को धीरे धीरे अपने लक्ष्य तक पहुंचाती हैं।","प्रतिदिन कुछ नया सीखने से बेहतर अवसर प्राप्त होते हैं।"],
+moderate:["इसलिए योजना बनाकर नियमित रूप से अभ्यास करना प्रत्येक विद्यार्थी के लिए लाभदायक है।","संतुलित दृष्टिकोण से बेहतर निर्णय लेने और प्रगति करने में सहायता मिलती है।","ये गुण शिक्षा, रोजगार और व्यक्तिगत विकास में उपयोगी सिद्ध होते हैं।"],
+hard:["इन सिद्धांतों को प्रभावी रूप से लागू करने के लिए अनुशासन, जागरूकता और निरंतर मूल्यांकन आवश्यक है।","व्यवस्थित तैयारी और तार्किक विचार प्रक्रिया दीर्घकालीन सफलता के महत्वपूर्ण आधार हैं।","इस प्रकार जिम्मेदार योजना और सूचित निर्णय समाज के विकास में महत्वपूर्ण भूमिका निभाते हैं।"]
+}
+};
+
+let passage="",running=false,started=0,remaining=300,timer=null,passageNo=1;
+let targetWords=300,typed=0,errors=0,finished=false;
+
+function hashSeed(n){
+let x=(n*2654435761)>>>0;
+return x;
+}
+function pick(arr,seed){return arr[seed%arr.length]}
+function makePassage(){
+const lang=$("rtLang").value,level=$("rtLevel").value,cat=$("rtCategory").value;
+const mins=+$("rtDuration").value;
+targetWords=mins===1?60:mins===5?300:1800;
+const base=topics[lang][cat]||topics[lang].general;
+const endingsList=endings[lang][level];
+let out=[],words=0,seed=hashSeed(passageNo*17+(level==="hard"?7:level==="moderate"?3:1));
+let safety=0;
+while(words<targetWords && safety<5000){
+let sentence=pick(base,seed+safety*13)+" "+pick(endingsList,seed+safety*29);
+out.push(sentence);
+words+=(sentence.trim().match(/\S+/g)||[]).length;
+safety++;
+}
+let result=out.join(" ");
+let list=result.trim().split(/\s+/);
+if(list.length>targetWords) result=list.slice(0,targetWords).join(" ");
+return result;
+}
+function updatePassage(){
+passage=makePassage();
+$("rtPassage").textContent=passage;
+$("rtNumber").textContent=passageNo+" / 1000";
+$("rtTarget").textContent=targetWords+" words";
+}
+function clock(){
+let m=Math.floor(remaining/60),s=remaining%60;
+$("rtTime").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+function stats(){
+const value=$("rtInput").value;
+typed=value.length;
+const chars=passage.split("");
+errors=0;
+for(let i=0;i<value.length;i++)if(value[i]!==chars[i])errors++;
+let elapsed=Math.max(1,(Date.now()-started)/60000);
+let correct=Math.max(0,typed-errors);
+let wpm=Math.round(correct/5/elapsed);
+let cpm=Math.round(correct/elapsed);
+let accuracy=typed?Math.max(0,Math.round((typed-errors)/typed*100)):100;
+$("rtWpm").textContent=wpm;
+$("rtCpm").textContent=cpm;
+$("rtAccuracy").textContent=accuracy+"%";
+$("rtErrors").textContent=errors;
+$("rtBar").style.width=Math.min(100,typed/Math.max(1,passage.length)*100)+"%";
+let html="";
+for(let i=0;i<chars.length;i++){
+let cls="";
+if(i<value.length)cls=value[i]===chars[i]?"correct":"wrong";
+else if(i===value.length)cls="current";
+html+='<span class="'+cls+'">'+escapeHtml(chars[i])+'</span>';
+}
+$("rtPassage").innerHTML=html;
+if(value.length>=passage.length)stopTest("Passage completed");
+}
+function escapeHtml(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function startTest(){
+if(running)return;
+if(finished)resetTest();
+running=true;finished=false;started=Date.now();
+$("rtInput").disabled=false;
+$("rtInput").focus();
+$("rtStart").textContent="Test Running";
+$("rtResult").style.display="none";
+timer=setInterval(()=>{
+remaining--;
+clock();
+if(remaining<=0)stopTest("Time completed");
+},1000);
+}
+function saveResult(reason){
+let history=JSON.parse(localStorage.getItem("rtm_history")||"[]");
+history.unshift({
+date:new Date().toLocaleString(),
+language:$("rtLang").value,
+duration:$("rtDuration").value,
+level:$("rtLevel").value,
+category:$("rtCategory").value,
+wpm:$("rtWpm").textContent,
+cpm:$("rtCpm").textContent,
+accuracy:$("rtAccuracy").textContent,
+errors:$("rtErrors").textContent
+});
+localStorage.setItem("rtm_history",JSON.stringify(history.slice(0,50)));
+}
+function stopTest(reason){
+if(!running)return;
+running=false;finished=true;
+clearInterval(timer);
+$("rtInput").disabled=true;
+$("rtStart").textContent="Start Test";
+statsFinal();
+saveResult(reason);
+$("rtResult").style.display="block";
+$("rtResultText").textContent=reason+" • WPM: "+$("rtWpm").textContent+" • Accuracy: "+$("rtAccuracy").textContent+" • Errors: "+$("rtErrors").textContent;
+}
+function statsFinal(){
+let value=$("rtInput").value;
+let e=0;
+for(let i=0;i<value.length;i++)if(value[i]!==passage[i])e++;
+let elapsed=Math.max(1,(Date.now()-started)/60000);
+let correct=Math.max(0,value.length-e);
+$("rtWpm").textContent=Math.round(correct/5/elapsed);
+$("rtCpm").textContent=Math.round(correct/elapsed);
+$("rtAccuracy").textContent=(value.length?Math.max(0,Math.round(correct/value.length*100)):100)+"%";
+$("rtErrors").textContent=e;
+}
+function resetTest(){
+clearInterval(timer);running=false;finished=false;
+remaining=+$("rtDuration").value*60;
+$("rtInput").value="";
+$("rtInput").disabled=true;
+$("rtStart").textContent="Start Test";
+$("rtWpm").textContent="0";$("rtCpm").textContent="0";
+$("rtAccuracy").textContent="100%";$("rtErrors").textContent="0";
+$("rtBar").style.width="0%";
+$("rtResult").style.display="none";
+clock();
+updatePassage();
+}
+$("rtInput").addEventListener("input",()=>{if(running)stats()});
+$("rtStart").addEventListener("click",startTest);
+$("rtReset").addEventListener("click",resetTest);
+$("rtNext").addEventListener("click",()=>{
+if(running)stopTest("Test stopped");
+passageNo=passageNo>=1000?1:passageNo+1;
+resetTest();
+});
+["rtLang","rtLevel","rtCategory","rtDuration"].forEach(id=>{
+$(id).addEventListener("change",()=>{passageNo=1;resetTest()});
+});
+$("rtHistoryBtn").addEventListener("click",()=>{
+let box=$("rtHistory");
+box.style.display=box.style.display==="none"?"block":"none";
+let data=JSON.parse(localStorage.getItem("rtm_history")||"[]");
+$("rtHistoryList").innerHTML=data.length?data.map(x=>
+"<p>"+escapeHtml(x.date)+" — "+escapeHtml(x.language)+" — "+escapeHtml(x.duration)+" min — "+escapeHtml(x.wpm)+" WPM — "+escapeHtml(x.accuracy)+"</p>"
+).join(""):"No results yet.";
+});
+$("rtClear").addEventListener("click",()=>{
+if(confirm("Clear all typing history?")){
+localStorage.removeItem("rtm_history");
+$("rtHistoryList").textContent="No results yet.";
+}
+});
+resetTest();
+})();
+</script>
+<!-- END RANJEET TYPING MASTER -->
+
 </body>
 </html>

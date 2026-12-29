@@ -607,6 +607,8 @@ footer{text-align:center;padding:24px 8px 6px;color:#737984;font-size:10.5px}
 #tyIn{position:absolute;opacity:0;height:1px;width:1px;padding:0;border:0}
 .thg{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:9px}.thg button{height:52px;border:2px solid transparent;border-radius:12px;font-weight:900;box-shadow:0 5px 0 #0008}.thg button.on{border-color:#fff}
 @media(prefers-reduced-motion:reduce){.card,.stat,.item,.hero{transform:none!important}}
+.aig{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.aig .btn{min-height:58px}.aig .on{border-color:var(--gold);color:var(--gold2)}
+#aiOut{white-space:pre-wrap;line-height:1.6;margin-top:12px}
 </style>
 </head>
 <body>
@@ -666,7 +668,9 @@ footer{text-align:center;padding:24px 8px 6px;color:#737984;font-size:10.5px}
     <small>AI & Brain Games</small>
     <button class="nav" data-v="ranjeetai"><i>🤖</i> Ranjeet AI</button>
     <button class="nav" data-v="aisolver"><i>📸</i> AI Screenshot Solver</button>
-    <button class="nav" data-v="typing"><i>⌨️</i> Typing Test</button>
+    <button class="nav" data-v="studio"><i>✦</i> AI Studio</button>
+<button class="nav" data-v="ca"><i>📰</i> Current Affairs</button>
+<button class="nav" data-v="typing"><i>⌨️</i> Typing Test</button>
 <button class="nav" data-v="hub"><i>🏫</i> Coaching Hub</button>
 <button class="nav" data-v="themes"><i>🎨</i> 100 Designs</button>
     <button class="nav" data-v="sudoku"><i>🔢</i> Brain Sudoku</button>
@@ -781,11 +785,7 @@ footer{text-align:center;padding:24px 8px 6px;color:#737984;font-size:10.5px}
           <span><i class="pal-dot" style="background:var(--no)"></i>Target Exam</span>
         </div>
       </div>
-
-      <!-- Desktop & Home AI Study + Exam Quiz Generator Card -->
-      <div class="card emboss-3d" id="dashAiCard">
-        <div id="dashAiMount"></div>
-      </div>
+      <div class="card" id="aiHome"><h2>✦ AI Studio</h2><div class="aig" id="aiTiles"></div></div>
       <div class="card emboss-3d">
         <div class="head"><div><div class="kicker">WEAK CHAPTERS ALERT</div><h2>कमज़ोर Chapters (Focus Here)</h2></div><button class="btn btn-sm" onclick="goView('weak')">View All →</button></div>
         <div id="dashWeakList"></div>
@@ -1138,9 +1138,13 @@ footer{text-align:center;padding:24px 8px 6px;color:#737984;font-size:10.5px}
   
 <section class="view" id="v-sudoku"><div class="card"><h2>🔢 Brain Sudoku</h2><div class="actions"><button class="btn darkbtn" onclick="prevSudokuGame()">← पिछला</button><button class="btn goldbtn" onclick="initSudoku()">अगला →</button></div><p id="sdkStatus"></p><div class="sdk-board" id="sdkBoard"></div><div class="sdk-numpad" id="sdkNumpad"></div></div></section>
 <section class="view" id="v-chess"><div class="card"><h2>♟ Pro Chess</h2><select id="chsModeSel" onchange="resetChessGame()"><option value="bot">Bot के साथ</option><option value="2p">2 Player</option></select><p id="chsTurnBar"></p><div class="chs-layout"><div class="chs-board" id="chsBoard"></div><div><button class="btn goldbtn" onclick="resetChessGame()">नया Game</button><div class="chs-log" id="chsLog"></div></div></div></div></section>
-<section class="view" id="v-typing"><div class="card"><h2>⌨️ Typing Test</h2><div class="actions" id="tDur"></div><div class="actions"><select id="tLang"><option value="en">English</option><option value="hi">हिन्दी</option></select><select id="tPass"></select></div>
+<section class="view" id="v-studio"><div class="card"><h2>✦ AI Studio</h2><div class="aig" id="aiTools"></div></div>
+<div class="card"><h2 id="aiName"></h2><textarea id="aiIn"></textarea><input type="file" id="aiImg" accept="image/*" hidden><div class="actions"><button class="btn goldbtn" id="aiGo">बनाएँ</button></div><div id="aiOut"></div></div>
+<div class="card"><h2>🏆 Online Quiz और Certificate</h2><input id="qName" placeholder="Certificate पर आपका नाम"><div class="actions"><input id="qTopic" placeholder="Topic, जैसे Indian Polity"><button class="btn goldbtn" id="qGo">10 सवाल का Quiz</button></div><div id="qBox"></div></div></section>
+<section class="view" id="v-ca"><div class="card"><h2>📰 Daily Current Affairs</h2><div id="caList"></div></div><div class="card"><h2>Upload (सिर्फ़ website owner)</h2><input id="caTitle" placeholder="Headline"><textarea id="caText" placeholder="विवरण"></textarea><button class="btn goldbtn" id="caAdd">जोड़ें और file download करें</button><p>Downloaded current-affairs.json को hosting के content folder में upload करें, तभी सबको दिखेगा।</p></div></section>
+<section class="view" id="v-typing"><div class="card"><h2>⌨️ Typing Test</h2><div class="actions" id="tDur"></div><div class="actions"><select id="tyMode"><option value="">Practice चुनें</option><option value="en,1">English Typing Master</option><option value="hi,1">Hindi Typing Master</option><option value="en,3">SSC Typing Practice (10 min)</option><option value="en,3">Railway Typing Practice (10 min)</option><option value="en,0">Accuracy Test</option></select><select id="tyBot"><option value="0">Competition: Off</option><option value="25">Bot 25 WPM</option><option value="35">Bot 35 WPM</option><option value="50">Bot 50 WPM</option></select></div><div class="actions"><select id="tLang"><option value="en">English</option><option value="hi">हिन्दी</option></select><select id="tPass"></select></div>
 <div class="stats" style="margin-top:14px"><div class="stat">⏱ <strong id="tTime"></strong></div><div class="stat">WPM <strong id="tWpm">0</strong></div><div class="stat">Accuracy <strong id="tAcc">100%</strong></div><div class="stat">Best <strong id="tBest">0</strong></div></div>
-<div class="tbox" id="tBox"></div><input id="tyIn" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><p id="tMsg">Box पर click करें और type करें, timer अपने आप शुरू होगा।</p><button class="btn goldbtn" onclick="tReset(true)">Restart (Esc)</button></div></section>
+<div class="tbox" id="tBox"></div><input id="tyIn" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><p id="tMsg">Box पर click करें और type करें, timer अपने आप शुरू होगा।</p><button class="btn goldbtn" onclick="tReset(true)">Restart (Esc)</button><p id="tyLive"></p></div><div class="card"><h2>📜 Typing History</h2><div id="tyHist"></div></div></section>
 <section class="view" id="v-hub"><div class="card"><h2>✅ Attendance</h2><p id="hAtt"></p><button class="btn goldbtn" onclick="hMark()">आज Present लगाएँ</button></div><div class="card"><h2>🗓 Time Table</h2><textarea id="hTime" placeholder="6:00 Maths&#10;8:00 Reasoning"></textarea></div><div class="card"><h2>🙋 Doubt Box</h2><textarea id="hDoubt" placeholder="अपने doubts यहाँ लिखें"></textarea></div></section>
 <section class="view" id="v-themes"><div class="card"><h2>🎨 100 3D Designs</h2><div class="thg" id="thg"></div></div></section>
 </main>
@@ -3823,6 +3827,32 @@ if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matche
 const att=()=>{G('hAtt').textContent='कुल present दिन: '+L('att',[]).length};window.hMark=()=>{const d=new Date().toDateString(),a=L('att',[]);if(!a.includes(d))a.push(d);S('att',a);att()};att();
 ['hTime','hDoubt'].forEach(k=>{G(k).value=L(k,'');G(k).oninput=()=>S(k,G(k).value)});
 try{initSudoku();resetChessGame()}catch(e){console.error(e)}})();
+</script>
+<script>
+(()=>{const G=i=>document.getElementById(i),E=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),L=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch{return[]}};
+async function ask(prompt,image){const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(image?{prompt,image}:{prompt})});const d=await r.json().catch(()=>({}));const a=d.answer||d.text||d.reply;if(!r.ok||!a)throw Error(d.error||'AI से जवाब नहीं मिला');return a}
+const T=[['💬 Doubt Solver','इस doubt को हिंदी में step-by-step समझाओ: '],['📝 Notes Maker','इस topic के exam notes बनाओ: '],['⚡ Quiz Generator','इस topic पर उत्तर सहित 20 MCQ बनाओ: '],['📸 Screenshot Solver','फोटो का सवाल step-by-step हल करो। '],['📅 Study Planner','इस exam, तारीख और रोज़ के घंटों से study plan बनाओ: '],['💡 Answer Explanation','इस सवाल और उत्तर को विस्तार से समझाओ: '],['🃏 AI Flashcards','इस topic के 20 flashcards Q/A में बनाओ: '],['🔁 Revision Assistant','इस topic का quick revision और 5 सवाल दो: '],['📊 Performance Analysis','इन test scores का विश्लेषण करके सुधार की योजना दो: ']];
+let cur=0;const pick=i=>{cur=i;G('aiName').textContent=T[i][0];G('aiImg').hidden=i!=3;G('aiOut').textContent='';[...G('aiTools').children].forEach((b,j)=>b.classList.toggle('on',i==j));G('aiIn').value=i==8?(st.testHistory||st.history||[]).slice(0,10).map(r=>`${r.quiz||''}: ${r.score}/${r.max}`).join('\n'):''};
+for(const id of['aiTools','aiTiles'])T.forEach((t,i)=>{const b=document.createElement('button');b.className='btn darkbtn';b.textContent=t[0];b.onclick=()=>{goView('studio');pick(i)};G(id).append(b)});pick(0);
+G('aiGo').onclick=async()=>{const v=G('aiIn').value.trim(),f=G('aiImg').files[0];if(cur==3?!f:!v){G('aiOut').textContent=cur==3?'पहले फोटो चुनें।':'पहले कुछ लिखें।';return}G('aiGo').disabled=true;G('aiOut').textContent='तैयार हो रहा है…';try{const img=cur==3?await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(f)}):null;G('aiOut').textContent=await ask(T[cur][1]+v,img)}catch(e){G('aiOut').textContent=e.message}G('aiGo').disabled=false};
+G('qName').value=st.studentName||'';
+G('qGo').onclick=async()=>{const t=G('qTopic').value.trim(),name=G('qName').value.trim(),B=G('qBox');if(!t||!name){B.textContent='नाम और topic दोनों भरें।';return}B.textContent='Quiz बन रहा है…';try{const a=await ask(`${t} पर 10 MCQ हिंदी में। सिर्फ़ JSON array दो: [{"q":"","o":["","","",""],"a":0}]`);const Q=JSON.parse(a.slice(a.indexOf('['),a.lastIndexOf(']')+1));if(!Q.length||!Q.every(x=>x.q&&x.o?.length==4&&x.o[x.a]!==undefined))throw Error();
+B.innerHTML=Q.map((x,i)=>`<p><b>${i+1}. ${E(x.q)}</b></p>`+x.o.map((o,j)=>`<p><label><input type="radio" style="width:auto" name="q${i}" value="${j}"> ${E(o)}</label></p>`).join('')).join('')+'<button class="btn goldbtn" id="qSub">Submit</button><div id="qRes"></div>';
+G('qSub').onclick=()=>{const score=Q.filter((x,i)=>B.querySelector(`[name=q${i}]:checked`)?.value==x.a).length,pct=Math.round(score/Q.length*100);G('qSub').disabled=true;G('qRes').innerHTML=`<h2>Score ${score}/${Q.length}</h2><p>सही: ${Q.map((x,i)=>`${i+1}) ${E(x.o[x.a])}`).join(', ')}</p><button class="btn goldbtn" id="qPdf">📄 Certificate PDF</button>`;G('qPdf').onclick=()=>{st.studentName=G('qName').value.trim()||name;localStorage.setItem('rs_suite_v2',JSON.stringify(st));generateCertPDF({quiz:t,chapter:t,score,max:Q.length,pct,date:Date.now(),id:Date.now()})}}}catch(e){B.textContent='Quiz नहीं बन पाया, दोबारा कोशिश करें।'}};
+let ca=[];const show=()=>G('caList').innerHTML=ca.map(c=>`<p><b>${E(c.date)} · ${E(c.title)}</b><br>${E(c.text)}</p>`).join('')||'<p>अभी कोई current affairs upload नहीं हुआ।</p>';
+fetch('content/current-affairs.json?'+Date.now()).then(r=>r.json()).then(d=>{ca=d;show()}).catch(show);
+G('caAdd').onclick=()=>{const title=G('caTitle').value.trim();if(!title)return;ca.unshift({date:new Date().toLocaleDateString('en-IN'),title,text:G('caText').value});show();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(ca)],{type:'application/json'}));a.download='current-affairs.json';a.click()};
+const C=[],add=(deck,front,back)=>C.length<500&&C.push({deck,front,back:String(back)});
+for(let i=1;i<=100;i++)add('Squares',i+'² = ?',i*i);for(let i=1;i<=50;i++)add('Cubes',i+'³ = ?',i**3);
+'Andhra Pradesh:Amaravati,Arunachal Pradesh:Itanagar,Assam:Dispur,Bihar:Patna,Chhattisgarh:Raipur,Goa:Panaji,Gujarat:Gandhinagar,Haryana:Chandigarh,Himachal Pradesh:Shimla,Jharkhand:Ranchi,Karnataka:Bengaluru,Kerala:Thiruvananthapuram,Madhya Pradesh:Bhopal,Maharashtra:Mumbai,Manipur:Imphal,Meghalaya:Shillong,Mizoram:Aizawl,Nagaland:Kohima,Odisha:Bhubaneswar,Punjab:Chandigarh,Rajasthan:Jaipur,Sikkim:Gangtok,Tamil Nadu:Chennai,Telangana:Hyderabad,Tripura:Agartala,Uttar Pradesh:Lucknow,Uttarakhand:Dehradun (winter),West Bengal:Kolkata'.split(',').forEach(x=>{const[a,b]=x.split(':');add('States',a+' की राजधानी?',b)});
+for(let i=0;i<26;i++)add('Reasoning',String.fromCharCode(65+i)+' का alphabet position?',i+1);
+for(let a=12;C.length<500;a++)for(let b=2;b<=9;b++)add('Tables',a+' × '+b+' = ?',a*b);
+const fb=document.createElement('button');fb.className='btn goldbtn';fb.textContent='+ 500 Cards जोड़ें';fb.onclick=()=>{const have=new Set(st.flashcards.map(c=>c.front));st.flashcards.push(...C.filter(c=>!have.has(c.front)).map((c,i)=>({id:Date.now()+i,mastered:false,...c})));localStorage.setItem('rs_suite_v2',JSON.stringify(st));ui();fb.textContent='500 Cards जुड़ गए ✓'};G('v-flashcards').prepend(fb);
+const hist=()=>G('tyHist').innerHTML=L('tyH').map(h=>`<p>${E(h)}</p>`).join('')||'<p>अभी कोई test नहीं।</p>';hist();
+let was=false;new MutationObserver(()=>{const done=G('tMsg').textContent.startsWith('समय पूरा');if(done&&!was){const w=+G('tWpm').textContent;localStorage.setItem('tyH',JSON.stringify([`${new Date().toLocaleString('en-IN')} — ${w} WPM, ${w*5} CPM, ${G('tAcc').textContent}`,...L('tyH')].slice(0,30)));hist()}was=done}).observe(G('tMsg'),{childList:true});
+new MutationObserver(()=>{const w=+G('tWpm').textContent,bot=+G('tyBot').value;G('tyLive').textContent=`CPM: ${w*5}`+(bot?` | आप ${w} WPM, Bot ${bot} WPM: ${w>=bot?'आप आगे':'Bot आगे'}`:'')}).observe(G('tWpm'),{childList:true});
+G('tyMode').onchange=e=>{if(!e.target.value)return;const[l,d]=e.target.value.split(',');G('tLang').value=l;G('tLang').dispatchEvent(new Event('change'));G('tDur').children[+d].click()};
+})();
 </script>
 </body>
 </html>

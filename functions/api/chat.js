@@ -8,7 +8,19 @@ export async function onRequestPost({ request, env }) {
     }
 
     const body = await request.json();
-    const prompt = String(body.prompt || "").trim();
+    const prompt = String(body.prompt || body.message || "").trim();
+    const image = typeof body.image === "string" ? body.image : "";
+
+    if (image.length > 8000000) {
+      return Response.json({ error: "Photo बहुत बड़ी है।" }, { status: 413 });
+    }
+
+    const parts = [{ text: prompt }];
+    if (image) {
+      const mimeType = image.startsWith("iVBOR") ? "image/png"
+        : image.startsWith("UklGR") ? "image/webp" : "image/jpeg";
+      parts.push({ inlineData: { mimeType, data: image } });
+    }
 
     if (!prompt || prompt.length > 12000) {
       return Response.json(
@@ -29,7 +41,7 @@ export async function onRequestPost({ request, env }) {
           contents: [
             {
               role: "user",
-              parts: [{ text: prompt }]
+              parts
             }
           ]
         })

@@ -1180,7 +1180,7 @@ footer{text-align:center;padding:24px 8px 6px;color:#737984;font-size:10.5px}
     </div>
   </div>
   <div class="ov-body" id="ovBody"></div>
-  <iframe class="ov-iframe" id="ovFrame" allow="fullscreen; autoplay; clipboard-read; clipboard-write"></iframe>
+  <iframe class="ov-iframe" id="ovFrame" allowfullscreen allow="encrypted-media; picture-in-picture; fullscreen; autoplay; clipboard-read; clipboard-write"></iframe>
 </div>
 
 <script>
@@ -1450,12 +1450,19 @@ async function openContent(x) {
 
   if (!x.file) { $("#ovBody").innerHTML = '<div class="empty">File path उपलब्ध नहीं है।</div>'; return; }
 
+  const fr = $("#ovFrame");
+  const showFrame = () => { $("#ovBody").style.display = "none"; fr.style.display = "block"; };
+  // Batch की HTML फाइल अपने असली player के साथ सीधे खुले
+  if (/\.html?(\?|$)/i.test(x.file) && !(cat.tests || []).some(t => t.file === x.file)) {
+    showFrame(); fr.removeAttribute("srcdoc"); fr.src = x.file; return;
+  }
+
   try {
     const text = await fetchFileText(x.file);
     const quizData = extractJsonArray(text, /const\s+CHAPTERS\s*=/);
     if (quizData && Array.isArray(quizData)) { initNativeQuiz(quizData, x.title, { file: x.file }); return; }
     const batchData = extractJsonArray(text, /const\s+data\s*=/);
-    if (batchData && Array.isArray(batchData)) { initNativeBatch(batchData, x.title, x.file); return; }
+    if (!/\.html\.gz$/i.test(x.file) && batchData && Array.isArray(batchData)) { initNativeBatch(batchData, x.title, x.file); return; }
     $("#ovBody").style.display = "none";
     $("#ovFrame").style.display = "block";
     $("#ovFrame").srcdoc = text;
@@ -1473,7 +1480,7 @@ function stopMediaTimers() {
 function closeOverlay() {
   stopMediaTimers();
   $("#ovBody").innerHTML = ""; $("#ovNoteDrawer").classList.remove("show");
-  $("#ovFrame").srcdoc = "";
+  $("#ovFrame").removeAttribute("srcdoc"); $("#ovFrame").removeAttribute("src");
   $("#overlay").classList.remove("show");
   document.body.style.overflow = "";
 }

@@ -616,6 +616,13 @@ footer{text-align:center;padding:24px 8px 6px;color:#737984;font-size:10.5px}
 .opt{display:block;width:100%;text-align:left;margin:6px 0;padding:12px;border-radius:12px;border:2px solid var(--line2);background:transparent;color:inherit;font:inherit}.opt.sel{border-color:var(--gold)}.opt.ok{background:#14532d;border-color:#4ade80}.opt.no{background:#7f1d1d;border-color:#f87171}
 .bub{position:fixed;bottom:-40px;font-size:30px;pointer-events:none;z-index:9999;animation:bub 1.8s ease-out forwards}@keyframes bub{to{transform:translateY(-90vh) rotate(30deg);opacity:0}}
 #caAuto a{color:var(--caLink,#fff);line-height:1.6;text-underline-offset:3px}
+#v-chess .chs-layout{grid-template-columns:1fr}
+#chsBoard{display:grid!important;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:min(100%,480px);aspect-ratio:1;height:auto;margin:10px auto 34px;transform:perspective(900px) rotateX(22deg);border:10px solid #5a3a14;border-radius:8px;box-shadow:0 16px 0 #2c1b07,0 30px 40px #000a;overflow:visible}
+#chsBoard .chs-sq{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;font-size:min(8.5vw,42px);line-height:1;cursor:pointer;touch-action:manipulation}
+#chsBoard .pw{color:#fffdf5;text-shadow:0 1px 0 #b9ab85,0 2px 0 #a89972,0 3px 0 #8d7f5c,0 6px 6px #000a}
+#chsBoard .pb{color:#1b1b22;text-shadow:0 1px 0 #555,0 2px 0 #444,0 3px 0 #000,0 6px 6px #000a}
+#mmGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:380px;margin:12px auto;perspective:800px}
+#mmGrid button{aspect-ratio:1;font-size:30px;border:2px solid var(--line2);border-radius:12px;background:linear-gradient(145deg,#2a3142,#12161f);color:#fff;box-shadow:0 5px 0 #0009;transition:transform .3s}#mmGrid button.up{transform:rotateY(180deg) scaleX(-1);background:#f8f3e0;color:#000}
 </style>
 </head>
 <body>
@@ -672,15 +679,18 @@ footer{text-align:center;padding:24px 8px 6px;color:#737984;font-size:10.5px}
     <button class="nav" data-v="speed"><i>⚡</i> Speed & Accuracy</button>
     <button class="nav" data-v="rev"><i>📅</i> Revision Planner</button>
 
-    <small>AI & Brain Games</small>
-    <button class="nav" data-v="studio"><i>✦</i> AI Studio</button>
-<button class="nav" data-v="ca"><i>📰</i> Current Affairs</button>
+    <button class="nav" data-v="ca"><i>📰</i> Current Affairs</button>
 <button class="nav" data-v="typing"><i>⌨️</i> Typing Test</button>
 <button class="nav" data-v="hub"><i>🏫</i> Coaching Hub</button>
 <button class="nav" data-v="themes"><i>🎨</i> 100 Designs</button>
-    <button class="nav" data-v="sudoku"><i>🔢</i> Brain Sudoku</button>
-    <button class="nav" data-v="chess"><i>♟</i> Pro Chess</button>
-
+<small>AI</small>
+    <button class="nav" data-v="studio"><i>✦</i> AI Studio</button>
+<small>Games</small>
+<button class="nav" data-v="goti"><i>🔴</i> 16 गोटी</button>
+<button class="nav" data-v="memory"><i>🧠</i> Memory Game</button>
+<button class="nav" data-v="sudoku"><i>🔢</i> Brain Sudoku</button>
+<button class="nav" data-v="chess"><i>♟</i> Pro Chess</button>
+        
     <div class="sidebox">
       <b id="sideLevel">🥉 Bronze Learner</b>
       <p><span id="sideXP">0</span> XP • 🔥 <span id="sideStreak">1</span> Day Streak</p>
@@ -790,7 +800,7 @@ footer{text-align:center;padding:24px 8px 6px;color:#737984;font-size:10.5px}
           <span><i class="pal-dot" style="background:var(--no)"></i>Target Exam</span>
         </div>
       </div>
-      <div class="card" id="aiHome"><h2>✦ AI Studio</h2><div class="aig" id="aiTiles"></div></div>
+      <div class="card" id="aiHome"><h2>✦ AI Studio</h2><button class="btn goldbtn" onclick="goView('studio')">AI Studio खोलें →</button><div class="aig" id="aiTiles" hidden></div></div>
       <div class="card emboss-3d">
         <div class="head"><div><div class="kicker">WEAK CHAPTERS ALERT</div><h2>कमज़ोर Chapters (Focus Here)</h2></div><button class="btn btn-sm" onclick="goView('weak')">View All →</button></div>
         <div id="dashWeakList"></div>
@@ -1147,6 +1157,8 @@ footer{text-align:center;padding:24px 8px 6px;color:#737984;font-size:10.5px}
 <div class="card"><h2>🏆 Online Quiz और Certificate</h2><input id="qName" placeholder="Certificate पर आपका नाम"><label>Date of Birth<input type="date" id="qDob"></label>
 <div class="actions"><select id="qMode"><option value="i">⚡ Instant Mode</option><option value="l">🔴 Live Mode (timer)</option></select><select id="qSty"></select></div><canvas id="qPrev" width="1600" height="1131" style="width:100%;max-width:420px;border-radius:8px;margin-top:8px"></canvas><div class="actions"><input id="qTopic" placeholder="Topic, जैसे Indian Polity"><select id="qLvl"><option value="Easy">Easy</option><option value="Moderate" selected>Moderate</option><option value="Hard">Hard</option><option value="Easy, Moderate और Hard मिले-जुले">Mixed</option></select><select id="qNum"><option>10</option><option>20</option><option>25</option></select><button class="btn goldbtn" id="qGo">Quiz बनाएँ</button></div><div id="qBox"></div></div></section>
 <section class="view" id="v-ca"><div class="card"><h2>🔄 PIB की ताज़ा खबरें</h2><div class="actions"><select id="caColor"><option value="#ffffff">⚪ White</option><option value="#fde047">🟡 Yellow</option><option value="#4ade80">🟢 Green</option><option value="#67e8f9">🔵 Sky Blue</option><option value="#f9a8d4">🩷 Pink</option><option value="#fdba74">🟠 Orange</option></select></div><div id="caAuto" style="white-space:pre-wrap;line-height:1.7">लोड हो रहा है…</div></div><div class="card"><h2>📰 Daily Current Affairs</h2><div id="caList"></div></div><div class="card"><h2>Upload (सिर्फ़ website owner)</h2><input id="caTitle" placeholder="Headline"><textarea id="caText" placeholder="विवरण"></textarea><button class="btn goldbtn" id="caAdd">जोड़ें और file download करें</button><p>Downloaded current-affairs.json को hosting के content folder में upload करें, तभी सबको दिखेगा।</p></div></section>
+<section class="view" id="v-memory"><div class="card"><h2>🧠 Memory Match</h2><p id="mmMsg"></p><div id="mmGrid"></div><button class="btn goldbtn" id="mmNew">नया Game</button></div></section>
+<section class="view" id="v-goti"><div class="card"><h2>🔴 16 गोटी</h2><div class="actions"><select id="gtMode"><option value="bot">Bot के साथ</option><option value="2">2 Player</option></select><button class="btn goldbtn" id="gtNew">नया Game</button></div><p id="gtMsg"></p><button class="btn darkbtn" id="gtEnd" hidden>चाल खत्म करें</button><svg id="gtSvg" viewBox="-0.6 -2.6 5.2 9.2" style="width:100%;max-width:400px;display:block;margin:auto;touch-action:manipulation"></svg><p>लाल गोटी आपकी है। लाइन पर पास के खाली बिंदु पर चलें। सामने वाली गोटी के ऊपर से कूदकर उसे मारें; लगातार मार सकते हैं।</p></div></section>
 <section class="view" id="v-typing"><div class="card"><h2>⌨️ Typing Test</h2><div class="actions" id="tDur"></div><div class="actions"><select id="tyMode"><option value="">Practice चुनें</option><option value="en,1">English Typing Master</option><option value="hi,1">Hindi Typing Master</option><option value="en,3">SSC Typing Practice (10 min)</option><option value="en,3">Railway Typing Practice (10 min)</option><option value="en,0">Accuracy Test</option></select><select id="tyBot"><option value="0">Competition: Off</option><option value="25">Bot 25 WPM</option><option value="35">Bot 35 WPM</option><option value="50">Bot 50 WPM</option></select></div><div class="actions"><select id="tLang"><option value="en">English</option><option value="hi">हिन्दी</option></select><select id="tPass"></select></div>
 <div class="stats" style="margin-top:14px"><div class="stat">⏱ <strong id="tTime"></strong></div><div class="stat">WPM <strong id="tWpm">0</strong></div><div class="stat">Accuracy <strong id="tAcc">100%</strong></div><div class="stat">Best <strong id="tBest">0</strong></div></div>
 <div class="tbox" id="tBox"></div><input id="tyIn" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><p id="tMsg">Box पर click करें और type करें, timer अपने आप शुरू होगा।</p><button class="btn goldbtn" onclick="tReset(true)">Restart (Esc)</button><p id="tyLive"></p></div><div class="card"><h2>📜 Typing History</h2><div id="tyHist"></div></div></section>
@@ -6255,6 +6267,54 @@ document.querySelector('.nav[data-v="ca"]').addEventListener('click',load);load(
 
 <script>
 (()=>{const p=document.getElementById('caColor'),set=c=>document.getElementById('caAuto').style.setProperty('--caLink',c);try{p.value=localStorage.getItem('caColor')||'#ffffff'}catch{}set(p.value);p.onchange=()=>{set(p.value);try{localStorage.setItem('caColor',p.value)}catch{}}})();
+</script>
+<script>
+(()=>{let ac;const beep=(f,d=.09,at=0,type='triangle')=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch{}};
+let moved=new Set,ep=null,gen=0;const other=a=>a=='w'?'b':'w';
+const attacked=(b,r,c,by)=>b.some((row,i)=>row.some((p,j)=>{if(pieceSide(p)!==by)return false;if(p=='♙'||p=='♟')return i+(by=='w'?-1:1)==r&&Math.abs(j-c)==1;return getPseudoMoves(b,i,j).some(([x,y])=>x==r&&y==c)}));
+const inCheck=(b,side)=>{const k=side=='w'?'♔':'♚';for(let r=0;r<8;r++)for(let c=0;c<8;c++)if(b[r][c]==k)return attacked(b,r,c,other(side));return false};
+const legal=(r,c)=>{const b=chsBoard,p=b[r][c],side=pieceSide(p),m=getPseudoMoves(b,r,c);
+if((p=='♙'||p=='♟')&&ep&&ep.side!=side&&r==ep.r&&Math.abs(c-ep.c)==1)m.push([r+(side=='w'?-1:1),ep.c]);
+if((p=='♔'||p=='♚')&&!moved.has(r+','+c)&&c==4&&r==(side=='w'?7:0)&&!inCheck(b,side))for(const[rc,path,to,mid]of[[7,[5,6],6,5],[0,[1,2,3],2,3]])if(b[r][rc]==(side=='w'?'♖':'♜')&&!moved.has(r+','+rc)&&path.every(x=>!b[r][x])&&!attacked(b,r,mid,other(side)))m.push([r,to]);
+return m.filter(([x,y])=>{const n=b.map(q=>[...q]);if((p=='♙'||p=='♟')&&y!=c&&!n[x][y])n[r][y]='';n[x][y]=p;n[r][c]='';return!inCheck(n,side)})};
+const all=side=>{const out=[];chsBoard.forEach((row,r)=>row.forEach((p,c)=>{if(pieceSide(p)===side)legal(r,c).forEach(([tr,tc])=>out.push({fr:r,fc:c,tr,tc}))}));return out};
+window.applyChessMove=(fr,fc,tr,tc)=>{const p=chsBoard[fr][fc],pawn=p=='♙'||p=='♟',side=pieceSide(p);let cap=chsBoard[tr][tc];if(pawn&&fc!=tc&&!cap){cap=chsBoard[fr][tc];chsBoard[fr][tc]=''}chsBoard[tr][tc]=p;chsBoard[fr][fc]='';if(pawn&&(tr==0||tr==7))chsBoard[tr][tc]=side=='w'?'♕':'♛';if((p=='♔'||p=='♚')&&Math.abs(tc-fc)==2){const a=tc==6?7:0,z=tc==6?5:3;chsBoard[tr][z]=chsBoard[tr][a];chsBoard[tr][a]=''}
+moved.add(fr+','+fc);moved.add(tr+','+tc);ep=pawn&&Math.abs(tr-fr)==2?{r:tr,c:tc,side}:null;chsMoves.unshift(`${p} ${'abcdefgh'[fc]}${8-fr}→${'abcdefgh'[tc]}${8-tr}${cap?' x'+cap:''}`);chsLastMove={fr,fc,tr,tc};chsSel=null;chsLegal=[];chsTurn=other(side);
+if(cap){beep(220,.15,0,'square');beep(150,.15,.08,'square')}else beep(side=='w'?520:380);
+const check=inCheck(chsBoard,chsTurn);if(!all(chsTurn).length){chsTurn=check?(side=='w'?'White Wins! (Checkmate)':'Black Wins! (Checkmate)'):'Draw (Stalemate)';[523,659,784,1046].forEach((f,i)=>beep(f,.2,.2+i*.14));if(check){addXP(20);save()}}else if(check){beep(880,.12,.15);beep(880,.12,.32)}};
+window.botChessMove=()=>{if($('#chsModeSel').value!='bot'||chsTurn!='b')return;let best,top=-1e9;for(const m of all('b')){const t=chsBoard[m.tr][m.tc],me=chsBoard[m.fr][m.fc],n=chsBoard.map(q=>[...q]);n[m.tr][m.tc]=me;n[m.fr][m.fc]='';let v=(t?PIECE_VAL[t]*10:0)+Math.random()*2+(m.tr>2&&m.tr<5?1:0);if(attacked(n,m.tr,m.tc,'w'))v-=PIECE_VAL[me]*9;if(inCheck(n,'w'))v+=3;if(v>top){top=v;best=m}}if(best)applyChessMove(best.fr,best.fc,best.tr,best.tc)};
+window.onChessSquareClick=(r,c)=>{if(chsTurn!='w'&&chsTurn!='b')return;const bot=$('#chsModeSel').value=='bot';if(bot&&chsTurn=='b')return;if(chsSel&&chsLegal.some(([x,y])=>x==r&&y==c)){applyChessMove(chsSel[0],chsSel[1],r,c);renderChess();const g=gen;if(bot&&chsTurn=='b')setTimeout(()=>{if(g==gen){botChessMove();renderChess()}},600);return}if(pieceSide(chsBoard[r][c])===chsTurn){chsSel=[r,c];chsLegal=legal(r,c);beep(700,.04)}else{chsSel=null;chsLegal=[]}renderChess()};
+const base=renderChess;window.renderChess=()=>{base();document.querySelectorAll('#chsBoard .chs-sq').forEach(e=>{const p=e.textContent;if(!p)return;const w=isWhite(p),g={'♔':'♚','♕':'♛','♖':'♜','♗':'♝','♘':'♞','♙':'♟'}[p]||p;e.innerHTML=`<span class="${w?'pw':'pb'}">${g}\uFE0E</span>`});if((chsTurn=='w'||chsTurn=='b')&&inCheck(chsBoard,chsTurn))$('#chsTurnBar').textContent+=' — Check!'};
+const reset=resetChessGame;window.resetChessGame=()=>{moved=new Set;ep=null;gen++;reset()};resetChessGame();
+const G=i=>document.getElementById(i);let open=[],done,moves,round=0;
+const start=()=>{const set=['🍎','🚀','📚','⚽','🌙','🎵','🔑','🌳'],d=[...set,...set];for(let i=15;i;i--){const j=Math.random()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]]}open=[];done=moves=0;round++;G('mmMsg').textContent='एक जैसी जोड़ियाँ मिलाएँ।';G('mmGrid').innerHTML='';d.forEach(v=>{const b=document.createElement('button');b.textContent='?';b.onclick=()=>{if(open.length>1||b.classList.contains('up'))return;b.classList.add('up');b.textContent=v;beep(600,.05);open.push(b);if(open.length<2)return;moves++;const[x,y]=open,r=round;if(x.textContent==y.textContent){open=[];done++;beep(900,.12,.1);G('mmMsg').textContent=done==8?`🎉 जीत गए! ${moves} moves`:`Moves: ${moves}`}else setTimeout(()=>{if(r!=round)return;open.forEach(z=>{z.classList.remove('up');z.textContent='?'});open=[];beep(200,.1);G('mmMsg').textContent=`Moves: ${moves}`},800)};G('mmGrid').append(b)})};
+G('mmNew').onclick=start;start();})();
+</script>
+<script>
+(()=>{const G=i=>document.getElementById(i),lines=[];
+for(let i=0;i<5;i++){if(i!=2)lines.push([0,1,2,3,4].map(y=>[i,y]));lines.push([0,1,2,3,4].map(x=>[x,i]))}
+lines.push([-2,-1,0,1,2,3,4,5,6].map(y=>[2,y]),[[0,0],[1,1],[2,2],[3,3],[4,4]],[[4,0],[3,1],[2,2],[1,3],[0,4]],[[0,-2],[1,-1],[2,0],[3,1],[4,2]],[[4,-2],[3,-1],[2,0],[1,1],[0,2]],[[0,6],[1,5],[2,4],[3,3],[4,2]],[[4,6],[3,5],[2,4],[1,3],[0,2]],[[1,-1],[2,-1],[3,-1]],[[0,-2],[2,-2],[4,-2]],[[1,5],[2,5],[3,5]],[[0,6],[2,6],[4,6]]);
+const id=p=>p.join(),pts=new Map,adj={},jumps={};for(const l of lines)l.forEach((p,i)=>{const k=id(p);pts.set(k,p);adj[k]=adj[k]||[];jumps[k]=jumps[k]||[];[-1,1].forEach(d=>{const a=l[i+d],b=l[i+2*d];if(a)adj[k].push(id(a));if(b)jumps[k].push([id(a),id(b)])})});
+let B,turn,sel,chain,over,gen=0,ac;const foe=a=>a=='r'?'b':'r';
+const beep=(f,d=.1)=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.25,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch{}};
+const caps=(b,k)=>jumps[k].filter(([m,t])=>b[m]==foe(b[k])&&!b[t]);
+const steps=(b,k)=>adj[k].filter(t=>!b[t]);
+const count=s=>Object.values(B).filter(v=>v==s).length;
+const bot=()=>G('gtMode').value=='bot';
+function draw(){let h='<defs><radialGradient id="gr" cx=".35" cy=".3"><stop offset="0" stop-color="#ff9a9a"/><stop offset="1" stop-color="#a30d18"/></radialGradient><radialGradient id="gb" cx=".35" cy=".3"><stop offset="0" stop-color="#9be7ff"/><stop offset="1" stop-color="#0b4f8a"/></radialGradient></defs><rect x="-.6" y="-2.6" width="5.2" height="9.2" rx=".25" fill="#8a5a24"/>';
+lines.forEach(l=>{const a=l[0],z=l[l.length-1];h+=`<line x1="${a[0]}" y1="${a[1]}" x2="${z[0]}" y2="${z[1]}" stroke="#ffe9b0" stroke-width=".05"/>`});
+const hint=sel?[...(chain?[]:steps(B,sel)),...caps(B,sel).map(c=>c[1])]:[];
+pts.forEach(([x,y],k)=>{const v=B[k];h+=`<g data-k="${k}"><circle cx="${x}" cy="${y}" r=".42" fill="transparent"/>`;h+=v?`<circle cx="${x}" cy="${y+.07}" r=".3" fill="#0008"/><circle cx="${x}" cy="${y}" r=".3" fill="url(#g${v})" stroke="${k==sel?'#fff':'none'}" stroke-width=".09"/>`:`<circle cx="${x}" cy="${y}" r="${hint.includes(k)?.2:.08}" fill="${hint.includes(k)?'#4ade80':'#ffe9b0'}"/>`;h+='</g>'});
+G('gtSvg').innerHTML=h;G('gtEnd').hidden=!chain||(bot()&&turn=='b');G('gtMsg').textContent=(over||`${turn=='r'?'🔴 लाल':'🔵 नीले'} की बारी`)+`  •  लाल ${count('r')}  •  नीली ${count('b')}`}
+const next=()=>{sel=null;chain=false;turn=foe(turn);const mine=[...pts.keys()].filter(k=>B[k]==turn);if(!mine.some(k=>steps(B,k).length||caps(B,k).length)){over=`🏆 ${turn=='r'?'नीला':'लाल'} जीत गया!`;[523,659,784].forEach((f,i)=>setTimeout(()=>beep(f,.2),i*150))}draw();if(!over&&bot()&&turn=='b'){const g=gen;setTimeout(()=>g==gen&&botMove(),600)}};
+const move=(from,to)=>{const j=caps(B,from).find(c=>c[1]==to);if(!j&&(chain||!steps(B,from).includes(to)))return false;B[to]=B[from];delete B[from];if(j){delete B[j[0]];beep(180,.18)}else beep(turn=='r'?520:380);return j?'cap':'step'};
+function botMove(){if(!bot()||turn!='b'||over)return;const mine=[...pts.keys()].filter(k=>B[k]=='b'&&(!chain||k==sel));
+const danger=(b,k)=>[...pts.keys()].some(a=>b[a]=='r'&&caps(b,a).some(c=>c[0]==k));let best,top=-1e9;
+for(const k of mine){const list=caps(B,k).map(c=>[c[1],c[0]]).concat(chain?[]:steps(B,k).map(t=>[t]));for(const[t,m]of list){const n={...B};n[t]='b';delete n[k];if(m)delete n[m];const v=(m?20:0)-(danger(n,t)?12:0)+pts.get(t)[1]*.3+Math.random()*2;if(v>top){top=v;best=[k,t]}}}
+if(!best)return next();const r=move(...best);if(r=='cap'&&caps(B,best[1]).length){sel=best[1];chain=true;draw();const g=gen;setTimeout(()=>g==gen&&botMove(),500)}else next()}
+G('gtSvg').onclick=e=>{const g=e.target.closest('g');if(!g||over||(bot()&&turn=='b'))return;const k=g.dataset.k;if(sel&&!B[k]){const r=move(sel,k);if(r){if(r=='cap'&&caps(B,k).length&&count(foe(turn))){sel=k;chain=true;draw()}else next();return}}if(!chain&&B[k]==turn){sel=k;beep(700,.04)}draw()};
+G('gtEnd').onclick=next;const start=()=>{gen++;B={};pts.forEach(([x,y],k)=>{if(y<2)B[k]='b';if(y>2)B[k]='r'});turn='r';sel=null;chain=false;over='';draw()};G('gtNew').onclick=G('gtMode').onchange=start;start();
+window.gotiTest=()=>({n:pts.size,r:count('r'),b:count('b')})})();
 </script>
 </body>
 </html>

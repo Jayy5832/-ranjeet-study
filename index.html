@@ -6233,8 +6233,9 @@ G('dgUndo').onclick=()=>{pts.pop();show()};
 const load=(tag,a)=>new Promise((ok,no)=>{const e=Object.assign(document.createElement(tag),a);e.onload=ok;e.onerror=no;document.head.append(e)});
 const wrap=(x,t,w)=>{const out=[];let l='';for(const word of t.split(/\s+/)){const n=l?l+' '+word:word;if(x.measureText(n).width>w&&l){out.push(l);l=word}else l=n}out.push(l);return out};
 G('dgPdf').onclick=async()=>{const M=G('dgMsg'),title=G('dgTitle').value.trim();if(!img||!pts.length||!title){M.textContent='Title लिखें, photo डालें और कम से कम एक part पर tap करें।';return}G('dgPdf').disabled=true;M.textContent='AI हर part के बारे में लिख रहा है…';
-try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:`विषय: ${title}। इन parts के बारे में हिंदी में 2 छोटी पंक्तियाँ लिखो। सिर्फ़ JSON array of strings दो, इसी क्रम में: ${JSON.stringify(pts.map(p=>p.n))}`})});const d=await r.json();if(!r.ok)throw Error(d.error);const info=JSON.parse(d.answer.slice(d.answer.indexOf('['),d.answer.lastIndexOf(']')+1));
-if(!window.jspdf)await load('script',{src:'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'});
+let info=[],warn='';
+try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:`विषय: ${title}। इन parts के बारे में हिंदी में 2 छोटी पंक्तियाँ लिखो। सिर्फ़ JSON array of strings दो, इसी क्रम में: ${JSON.stringify(pts.map(p=>p.n))}`})});const d=await r.json();if(!r.ok)throw Error(d.error||r.status);info=JSON.parse(d.answer.slice(d.answer.indexOf('['),d.answer.lastIndexOf(']')+1));}catch(e){warn=' (AI का text नहीं आया: '+e.message+')'}
+try{if(!window.jspdf)await load('script',{src:'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'});
 try{await load('link',{rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Kalam&display=swap'});await document.fonts.load('30px Kalam','aअ')}catch{}
 const c=document.createElement('canvas');c.width=1240;c.height=1754;const x=c.getContext('2d'),F=n=>`${n}px Kalam, cursive`,doc=new jspdf.jsPDF({unit:'mm',format:'a4'});
 const paper=()=>{x.fillStyle='#fffdf4';x.fillRect(0,0,1240,1754)},save=()=>doc.addImage(c.toDataURL('image/jpeg',.9),'JPEG',0,0,210,297);
@@ -6242,7 +6243,7 @@ paper();x.textAlign='center';x.fillStyle=C[1];x.font=F(58);x.fillText(title,620,
 const k=Math.min(620/img.width,1100/img.height),w=img.width*k,h=img.height*k,ox=620-w/2,oy=200;x.drawImage(img,ox,oy,w,h);
 [0,1].forEach(side=>{const list=pts.map((p,i)=>({...p,i})).filter(p=>(p.x>=.5)==!!side).sort((a,b)=>a.y-b.y);let last=oy;list.forEach(p=>{const ly=Math.max(oy+p.y*h,last+40);last=ly+50;const tx=side?965:275,px=ox+p.x*w,py=oy+p.y*h,col=C[p.i%6];x.strokeStyle=x.fillStyle=col;x.lineWidth=4;const sx=side?tx-10:tx+10,a=Math.atan2(py-ly,px-sx);x.beginPath();x.moveTo(sx,ly);x.quadraticCurveTo((sx+px)/2,ly-30,px,py);x.moveTo(px-18*Math.cos(a-.5),py-18*Math.sin(a-.5));x.lineTo(px,py);x.lineTo(px-18*Math.cos(a+.5),py-18*Math.sin(a+.5));x.stroke();x.textAlign=side?'left':'right';x.font=F(32);x.fillText(p.n,tx,ly+10,260)})});
 x.textAlign='left';let y=Math.max(oy+h+80,1000);pts.forEach((p,i)=>{x.font=F(30);const lines=wrap(x,String(info[i]||''),1100);if(y+50+lines.length*44>1710){save();doc.addPage();paper();y=100}x.fillStyle=C[i%6];x.font=F(38);x.fillText(`${i+1}. ${p.n}`,60,y);y+=48;x.fillStyle=C[(i+3)%6];x.font=F(30);lines.forEach(l=>{x.fillText(l,90,y);y+=44});y+=22});
-save();doc.save('diagram-notes.pdf');M.textContent='PDF download हो गया।'}catch{M.textContent='PDF नहीं बन पाया, दोबारा कोशिश करें।'}G('dgPdf').disabled=false};
+save();doc.save('diagram-notes.pdf');M.textContent='PDF download हो गया।'+warn}catch(e){M.textContent='PDF नहीं बन पाया: '+(e.message||'library load नहीं हुई, internet जाँचें')}G('dgPdf').disabled=false};
 })();
 </script>
 </body>

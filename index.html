@@ -1141,7 +1141,8 @@ footer{text-align:center;padding:24px 8px 6px;color:#737984;font-size:10.5px}
 <section class="view" id="v-sudoku"><div class="card"><h2>🔢 Brain Sudoku</h2><div class="actions"><button class="btn darkbtn" onclick="prevSudokuGame()">← पिछला</button><button class="btn goldbtn" onclick="initSudoku()">अगला →</button></div><p id="sdkStatus"></p><div class="sdk-board" id="sdkBoard"></div><div class="sdk-numpad" id="sdkNumpad"></div></div></section>
 <section class="view" id="v-chess"><div class="card"><h2>♟ Pro Chess</h2><select id="chsModeSel" onchange="resetChessGame()"><option value="bot">Bot के साथ</option><option value="2p">2 Player</option></select><p id="chsTurnBar"></p><div class="chs-layout"><div class="chs-board" id="chsBoard"></div><div><button class="btn goldbtn" onclick="resetChessGame()">नया Game</button><div class="chs-log" id="chsLog"></div></div></div></div></section>
 <section class="view" id="v-studio"><div class="card"><h2>✦ AI Studio</h2><div class="aig" id="aiTools"></div></div>
-<div class="card"><h2 id="aiName"></h2><textarea id="aiIn"></textarea><input type="file" id="aiImg" accept="image/*" hidden><div class="actions"><button class="btn goldbtn" id="aiGo">बनाएँ</button></div><div id="aiOut"></div></div>
+<div class="card"><h2 id="aiName"></h2><textarea id="aiIn"></textarea><input type="file" id="aiImg" accept="image/*" hidden><div class="actions"><button class="btn goldbtn" id="aiGo">बनाएँ</button></div><div id="aiOut"></div><button class="btn darkbtn" id="hwBtn">✍️ Handwritten PDF</button><p id="hwMsg"></p></div>
+<div class="card"><h2>🎨 Diagram Notes (रंगीन Handwritten PDF)</h2><input id="dgTitle" placeholder="Title, जैसे Human Digestive System"><input type="file" id="dgFile" accept="image/*"><p>बिना नाम वाली figure डालें, फिर हर part पर tap करके उसका नाम लिखें।</p><canvas id="dgCv" style="width:100%;max-width:420px"></canvas><div class="actions"><button class="btn darkbtn" id="dgUndo">↶ Undo</button><button class="btn goldbtn" id="dgPdf">PDF बनाएँ</button></div><p id="dgMsg"></p></div>
 <div class="card"><h2>🏆 Online Quiz और Certificate</h2><input id="qName" placeholder="Certificate पर आपका नाम"><label>Date of Birth<input type="date" id="qDob"></label>
 <div class="actions"><select id="qMode"><option value="i">⚡ Instant Mode</option><option value="l">🔴 Live Mode (timer)</option></select><select id="qSty"></select></div><canvas id="qPrev" width="1600" height="1131" style="width:100%;max-width:420px;border-radius:8px;margin-top:8px"></canvas><div class="actions"><input id="qTopic" placeholder="Topic, जैसे Indian Polity"><select id="qLvl"><option value="Easy">Easy</option><option value="Moderate" selected>Moderate</option><option value="Hard">Hard</option><option value="Easy, Moderate और Hard मिले-जुले">Mixed</option></select><select id="qNum"><option>10</option><option>20</option><option>25</option></select><button class="btn goldbtn" id="qGo">Quiz बनाएँ</button></div><div id="qBox"></div></div></section>
 <section class="view" id="v-ca"><div class="card"><h2>📰 Daily Current Affairs</h2><div id="caList"></div></div><div class="card"><h2>Upload (सिर्फ़ website owner)</h2><input id="caTitle" placeholder="Headline"><textarea id="caText" placeholder="विवरण"></textarea><button class="btn goldbtn" id="caAdd">जोड़ें और file download करें</button><p>Downloaded current-affairs.json को hosting के content folder में upload करें, तभी सबको दिखेगा।</p></div></section>
@@ -6209,6 +6210,39 @@ G('qAi').onclick=async()=>{try{G('qAdv').textContent='तैयार हो र
 G('qSub').onclick=finish;
 if(live){const end=Date.now()+Q.length*45000,tick=()=>{const r=Math.max(0,Math.ceil((end-Date.now())/1000));G('qClock').textContent=`🔴 LIVE ⏱ ${Math.floor(r/60)}:${String(r%60).padStart(2,'0')}`;if(!r)finish()};tick();timer=setInterval(tick,500)}
 }catch(e){B.textContent='Quiz नहीं बन पाया, दोबारा कोशिश करें।'}G('qGo').disabled=false};
+})();
+</script>
+<script>
+(()=>{const G=i=>document.getElementById(i),load=(tag,a)=>new Promise((ok,no)=>{const e=Object.assign(document.createElement(tag),a);e.onload=ok;e.onerror=()=>{e.remove();no()};document.head.append(e)});
+G('hwBtn').onclick=async()=>{const text=G('aiOut').textContent.replace(/[*#`]+/g,'').trim();if(!text){G('hwMsg').textContent='पहले Notes Maker से notes बनाएँ।';return}G('hwBtn').disabled=true;G('hwMsg').textContent='PDF बन रहा है…';
+try{if(!window.jspdf)await load('script',{src:'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'});
+try{if(!G('hwFont'))await load('link',{id:'hwFont',rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Kalam&display=swap'});await document.fonts.load('34px Kalam','aअ')}catch{}
+const c=document.createElement('canvas');c.width=1240;c.height=1754;const x=c.getContext('2d'),font='34px Kalam, cursive';x.font=font;const lines=[];
+for(const para of text.split('\n')){let l='';for(let w of para.split(/\s+/)){while(x.measureText(w).width>1000){let k=w.length;while(x.measureText(w.slice(0,k)).width>1000)k--;if(l){lines.push(l);l=''}lines.push(w.slice(0,k));w=w.slice(k)}const t=l?l+' '+w:w;if(x.measureText(t).width>1000){lines.push(l);l=w}else l=t}lines.push(l)}
+const doc=new jspdf.jsPDF({unit:'mm',format:'a4'});
+for(let p=0;p*27<lines.length;p++){x.fillStyle='#fffdf4';x.fillRect(0,0,1240,1754);x.strokeStyle='#b9d3ee';x.lineWidth=2;for(let i=0;i<27;i++){x.beginPath();x.moveTo(0,160+i*58);x.lineTo(1240,160+i*58);x.stroke()}x.strokeStyle='#e58a8a';x.beginPath();x.moveTo(150,0);x.lineTo(150,1754);x.stroke();x.fillStyle='#14337a';x.font=font;lines.slice(p*27,p*27+27).forEach((l,i)=>x.fillText(l,170,152+i*58));if(p)doc.addPage();doc.addImage(c.toDataURL('image/jpeg',.9),'JPEG',0,0,210,297)}
+doc.save('handwritten-notes.pdf');G('hwMsg').textContent='PDF download हो गया।'}catch{G('hwMsg').textContent='PDF नहीं बन पाया, internet जाँचें।'}G('hwBtn').disabled=false};
+})();
+</script>
+<script>
+(()=>{const G=i=>document.getElementById(i),cv=G('dgCv'),cx=cv.getContext('2d'),C=['#1d4ed8','#b91c1c','#15803d','#7e22ce','#c2410c','#0f766e'];let img=null,pts=[];
+const show=()=>{if(!img)return;cv.width=img.width;cv.height=img.height;cx.drawImage(img,0,0);const r=Math.max(img.width/45,6);pts.forEach((p,i)=>{cx.fillStyle=C[i%6];cx.beginPath();cx.arc(p.x*img.width,p.y*img.height,r,0,7);cx.fill();cx.font=`bold ${r*2.4}px sans-serif`;cx.fillText(p.n,p.x*img.width+r*1.4,p.y*img.height+r)})};
+G('dgFile').onchange=async e=>{if(!e.target.files[0])return;try{img=await createImageBitmap(e.target.files[0]);pts=[];show()}catch{G('dgMsg').textContent='यह photo नहीं खुली।'}};
+cv.onclick=e=>{if(!img||pts.length>=12)return;const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height,n=(prompt('इस part का नाम:')||'').trim().slice(0,30);if(n){pts.push({x,y,n});show()}};
+G('dgUndo').onclick=()=>{pts.pop();show()};
+const load=(tag,a)=>new Promise((ok,no)=>{const e=Object.assign(document.createElement(tag),a);e.onload=ok;e.onerror=no;document.head.append(e)});
+const wrap=(x,t,w)=>{const out=[];let l='';for(const word of t.split(/\s+/)){const n=l?l+' '+word:word;if(x.measureText(n).width>w&&l){out.push(l);l=word}else l=n}out.push(l);return out};
+G('dgPdf').onclick=async()=>{const M=G('dgMsg'),title=G('dgTitle').value.trim();if(!img||!pts.length||!title){M.textContent='Title लिखें, photo डालें और कम से कम एक part पर tap करें।';return}G('dgPdf').disabled=true;M.textContent='AI हर part के बारे में लिख रहा है…';
+try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:`विषय: ${title}। इन parts के बारे में हिंदी में 2 छोटी पंक्तियाँ लिखो। सिर्फ़ JSON array of strings दो, इसी क्रम में: ${JSON.stringify(pts.map(p=>p.n))}`})});const d=await r.json();if(!r.ok)throw Error(d.error);const info=JSON.parse(d.answer.slice(d.answer.indexOf('['),d.answer.lastIndexOf(']')+1));
+if(!window.jspdf)await load('script',{src:'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'});
+try{await load('link',{rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Kalam&display=swap'});await document.fonts.load('30px Kalam','aअ')}catch{}
+const c=document.createElement('canvas');c.width=1240;c.height=1754;const x=c.getContext('2d'),F=n=>`${n}px Kalam, cursive`,doc=new jspdf.jsPDF({unit:'mm',format:'a4'});
+const paper=()=>{x.fillStyle='#fffdf4';x.fillRect(0,0,1240,1754)},save=()=>doc.addImage(c.toDataURL('image/jpeg',.9),'JPEG',0,0,210,297);
+paper();x.textAlign='center';x.fillStyle=C[1];x.font=F(58);x.fillText(title,620,110,1140);x.fillRect(320,130,600,4);
+const k=Math.min(620/img.width,1100/img.height),w=img.width*k,h=img.height*k,ox=620-w/2,oy=200;x.drawImage(img,ox,oy,w,h);
+[0,1].forEach(side=>{const list=pts.map((p,i)=>({...p,i})).filter(p=>(p.x>=.5)==!!side).sort((a,b)=>a.y-b.y);let last=oy;list.forEach(p=>{const ly=Math.max(oy+p.y*h,last+40);last=ly+50;const tx=side?965:275,px=ox+p.x*w,py=oy+p.y*h,col=C[p.i%6];x.strokeStyle=x.fillStyle=col;x.lineWidth=4;const sx=side?tx-10:tx+10,a=Math.atan2(py-ly,px-sx);x.beginPath();x.moveTo(sx,ly);x.quadraticCurveTo((sx+px)/2,ly-30,px,py);x.moveTo(px-18*Math.cos(a-.5),py-18*Math.sin(a-.5));x.lineTo(px,py);x.lineTo(px-18*Math.cos(a+.5),py-18*Math.sin(a+.5));x.stroke();x.textAlign=side?'left':'right';x.font=F(32);x.fillText(p.n,tx,ly+10,260)})});
+x.textAlign='left';let y=Math.max(oy+h+80,1000);pts.forEach((p,i)=>{x.font=F(30);const lines=wrap(x,String(info[i]||''),1100);if(y+50+lines.length*44>1710){save();doc.addPage();paper();y=100}x.fillStyle=C[i%6];x.font=F(38);x.fillText(`${i+1}. ${p.n}`,60,y);y+=48;x.fillStyle=C[(i+3)%6];x.font=F(30);lines.forEach(l=>{x.fillText(l,90,y);y+=44});y+=22});
+save();doc.save('diagram-notes.pdf');M.textContent='PDF download हो गया।'}catch{M.textContent='PDF नहीं बन पाया, दोबारा कोशिश करें।'}G('dgPdf').disabled=false};
 })();
 </script>
 </body>

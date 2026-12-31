@@ -653,6 +653,9 @@ html,body{overscroll-behavior-y:contain;max-width:100%;overflow-x:hidden;overflo
 @keyframes sl2{0%,100%{opacity:0}12%{opacity:1;clip-path:inset(72% 0 8% 0);transform:translateX(9px);filter:hue-rotate(-90deg)}20%{opacity:1;clip-path:inset(6% 0 82% 0);transform:translateX(-7px)}28%{opacity:0}66%{opacity:1;clip-path:inset(52% 0 30% 0);transform:translateX(8px)}74%{opacity:0}}
 @keyframes shake{0%,30%,100%{transform:none}8%{transform:translate(-3px,1px)}12%{transform:translate(3px,-2px)}16%{transform:translate(-2px,2px)}20%{transform:translate(2px,0)}62%{transform:translate(3px,1px)}66%{transform:translate(-3px,-1px)}}
 @keyframes rgb{0%,30%,100%{text-shadow:none}8%,62%{text-shadow:-3px 0 #ff2d55,3px 0 #22d3ee}16%,70%{text-shadow:3px 0 #ff2d55,-3px 0 #22d3ee}}
+#v-tools>:not(#allMenu){display:none!important}#allMenu .aig{grid-template-columns:repeat(2,minmax(0,1fr))}
+#miniCalc{padding:10px 14px;margin-bottom:10px;transform:none!important}#miniCalc[hidden]{display:none}#miniCalc summary{font-weight:800;cursor:pointer;padding:4px 0}
+#miniCalc #clIn,#miniCalc #clOut,#miniCalc #clPad{max-width:280px;margin-left:auto;margin-right:auto}#miniCalc #clIn{display:block;font-size:17px;margin-top:8px}#miniCalc #clOut{font-size:20px;min-height:28px}#miniCalc #clPad{gap:5px;margin-top:4px}#miniCalc #clPad button{height:36px;font-size:16px;padding:0}
 </style>
 </head>
 <body>
@@ -6435,7 +6438,7 @@ window.boardTest={run(n,game){speed=0;const s=$$(game=='l'?'ldN':'bzN');s.value=
 (()=>{const side=document.querySelector('.side'),tools=document.getElementById('v-tools'),bar=document.querySelector('nav.mobile');
 const box=document.createElement('div');box.className='card';box.id='allMenu';let grid,games;
 const all=[...side.querySelectorAll('.nav[data-v]')].filter(n=>['ludo','biz','chess','sudoku','goti','memory','arcade'].includes(n.dataset.v)),gv=document.getElementById('v-games').querySelector('.aig');all.forEach(n=>{const b=document.createElement('button');b.className='btn darkbtn';b.textContent=n.textContent.trim();b.onclick=()=>goView(n.dataset.v);gv.append(b)});
-[...side.querySelectorAll('small, .nav[data-v]')].filter(el=>!(el.tagName=='SMALL'&&el.textContent.trim()=='Games')).forEach(el=>{if(el.tagName=='SMALL'){const h=document.createElement('h2');h.textContent=el.textContent;grid=document.createElement('div');grid.className='aig';box.append(h,grid);}else if(grid&&!['memory','sudoku','chess','goti','arcade','ludo','biz'].includes(el.dataset.v)){const b=document.createElement('button');b.className='btn darkbtn';b.textContent=el.textContent.replace(/\s+/g,' ').replace(/ \d+$/,'').trim();b.onclick=()=>goView(el.dataset.v);grid.append(b)}});
+[...side.querySelectorAll('small, .nav[data-v]')].filter(el=>!(el.tagName=='SMALL'&&['Games','Main'].includes(el.textContent.trim()))&&!['dashboard','batches','tests'].includes(el.dataset.v)).forEach(el=>{if(el.tagName=='SMALL'){const h=document.createElement('h2');h.textContent=el.textContent;grid=document.createElement('div');grid.className='aig';box.append(h,grid);}else if(grid&&!['memory','sudoku','chess','goti','arcade','ludo','biz'].includes(el.dataset.v)){const b=document.createElement('button');b.className='btn darkbtn';b.textContent=el.textContent.replace(/\s+/g,' ').replace(/ \d+$/,'').trim();b.onclick=()=>goView(el.dataset.v);grid.append(b)}});
 tools.firstElementChild.after(box);
 const g=document.createElement('button');g.innerHTML='<b>🎮</b>Games';g.onclick=()=>{goView('games');scrollTo(0,0)};bar.insertBefore(g,bar.querySelector('[data-mv="tools"]'))})();
 </script>
@@ -6452,6 +6455,12 @@ window.goView=function(v,...a){const r=go.call(this,v,...a);if(!popping&&v!==cur
 const shown=()=>ov&&getComputedStyle(ov).display!=='none'&&getComputedStyle(ov).visibility!=='hidden';
 if(ov)new MutationObserver(()=>{const now=shown();if(now&&!open){open=true;history.pushState({v:cur,ov:1},'')}else if(!now&&open){open=false;if(history.state&&history.state.ov){popping=true;history.back()}}}).observe(ov,{attributes:true,attributeFilter:['class','style']});
 addEventListener('popstate',e=>{if(open){open=false;popping=false;closeOverlay();return}const v=(e.state&&e.state.v)||'dashboard';popping=true;if(v!==cur)goView(v);popping=false;scrollTo(0,0)})})();
+</script>
+<script>
+/* Calculator अब Tests section में, ऊपर छोटा */
+(()=>{const lib=document.getElementById('v-lib'),card=document.getElementById('clIn').closest('.card'),d=document.createElement('details');d.id='miniCalc';d.className='card';
+d.innerHTML='<summary>🧮 Calculator</summary>';card.querySelector('h2').remove();while(card.firstChild)d.append(card.firstChild);card.remove();lib.prepend(d);
+const sync=()=>{d.hidden=libTab!=='tests'};const go=window.goView;window.goView=function(...a){const r=go.apply(this,a);sync();return r};document.addEventListener('click',()=>setTimeout(sync,0));sync()})();
 </script>
 </body>
 </html>

@@ -639,9 +639,17 @@ footer{text-align:center;padding:24px 8px 6px;color:#737984;font-size:10.5px}
 .ldslots{display:flex;justify-content:space-between;max-width:536px;margin:0 auto}.ldslot{position:relative;width:120px;height:132px;border:2px solid transparent;border-radius:16px;text-align:center}.ldslot::after{content:attr(data-name);position:absolute;left:0;right:0;bottom:2px;font-size:12px;font-weight:800;color:var(--pc)}.ldslot.on{border-color:var(--pc);box-shadow:0 0 16px var(--pc)}.ldslot.out{visibility:hidden}.ldslot #ldDie{margin:2px auto}
 .ldwrap #ldSvg{margin-bottom:22px}
 #allMenu h2{scroll-margin-top:110px;margin:14px 0 8px}
+html,body{overscroll-behavior-y:contain;max-width:100%;overflow-x:hidden;overflow-x:clip}
+#clPad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}#clPad button{height:52px;font-size:20px}#clOut{font-size:30px;font-weight:900;text-align:right;min-height:42px}#clIn{text-align:right;font-size:22px;width:100%}
+.shell,.main,main,.view,.card{min-width:0}
+@media(max-width:700px){.top{padding-left:8px!important;padding-right:8px!important;gap:6px}.top .brand{min-width:0}.top .brand small,.clock-pill{display:none!important}.top-right{gap:4px!important}.top .pill{padding:5px 8px!important;white-space:nowrap}.shell{width:100%!important;margin-left:0!important;margin-right:0!important;padding-left:8px!important;padding-right:8px!important}}
+#splash{position:fixed;inset:0;z-index:99999;background:#090a0d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#f6dd95;font:800 22px sans-serif;transition:opacity .35s}#splash img{width:110px;height:110px;border-radius:24px}#splash i{width:34px;height:34px;border-radius:50%;border:4px solid #ffffff22;border-top-color:#d9ad4c;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+#splash img{width:150px!important;height:150px!important;border-radius:34px!important;box-shadow:0 0 45px #d9ad4c66;animation:pop .6s ease-out}#splash b{font-size:30px;margin-top:6px}#splash small{font:600 13px sans-serif;color:#b9bfcc;margin-top:-10px}#splash i{position:absolute;bottom:9vh}@keyframes pop{from{transform:scale(.6);opacity:0}}
 </style>
 </head>
 <body>
+<div id="splash"><img src="icon.png" alt="" onerror="this.remove()"><b>Ranjeet Study</b><small>Learn • Practice • Succeed</small><i></i></div>
+<script>(()=>{const hide=()=>{const s=document.getElementById('splash');if(s){s.style.opacity=0;setTimeout(()=>s.remove(),400)}};setTimeout(hide,3500)})();</script>
 
 <header class="top">
   <div class="brand" onclick="goView('dashboard')">
@@ -1105,7 +1113,8 @@ footer{text-align:center;padding:24px 8px 6px;color:#737984;font-size:10.5px}
     </section>
 
     <!-- 14. MOBILE ALL TOOLS HUB -->
-    <section class="view" id="v-tools">
+    <section class="view" id="v-games"><div class="card"><h2>🎮 Games</h2><div class="aig"></div></div></section>
+<section class="view" id="v-tools"><div class="card"><h2>🧮 Personal Calculator</h2><input id="clIn" readonly placeholder="0"><div id="clOut"></div><div id="clPad"></div></div>
       <div class="head"><div><div class="kicker">ALL-IN-ONE SUITE</div><h2>सभी Trackers & Study Tools</h2></div></div>
       <div class="grid">
         <article class="item"><div class="itemtop"><div class="itemicon">📝</div><span class="tag">NOTES</span></div><strong>Quick Notes</strong><div class="meta">शॉर्ट रिवीज़न नोट्स और फॉर्मूले</div><button class="open" onclick="goView('notes')">Open →</button></article>
@@ -1122,9 +1131,7 @@ footer{text-align:center;padding:24px 8px 6px;color:#737984;font-size:10.5px}
         <article class="item"><div class="itemtop"><div class="itemicon">🧮</div><span class="tag">MARKS</span></div><strong>Exam Calculator</strong><div class="meta">Marks और Negative Marking</div><button class="open" onclick="goView('calc')">Open →</button></article>
         <article class="item"><div class="itemtop"><div class="itemicon">⚡</div><span class="tag">SPEED</span></div><strong>Speed & Accuracy</strong><div class="meta">Question Performance</div><button class="open" onclick="goView('speed')">Open →</button></article>
         <article class="item"><div class="itemtop"><div class="itemicon">📅</div><span class="tag">PLANNER</span></div><strong>Revision Planner</strong><div class="meta">रिवीज़न शेड्यूल</div><button class="open" onclick="goView('rev')">Open →</button></article>
-        <article class="item" style="cursor:pointer" onclick="goView('typing')"><div class="itemicon">⌨️</div><strong>Typing Test</strong></article><article class="item" style="cursor:pointer" onclick="goView('hub')"><div class="itemicon">🏫</div><strong>Coaching Hub</strong></article><article class="item" style="cursor:pointer" onclick="goView('themes')"><div class="itemicon">🎨</div><strong>100 Designs</strong></article><article class="item"><div class="itemtop"><div class="itemicon">🔢</div><span class="tag">BRAIN</span></div><strong>Brain Sudoku</strong><div class="meta">दिमाग को active करने वाला Sudoku</div><button class="open" onclick="goView('sudoku')">Open →</button></article>
-        <article class="item"><div class="itemtop"><div class="itemicon">♟</div><span class="tag">STRATEGY</span></div><strong>Pro Chess</strong><div class="meta">2-Player / Smart Bot Chess</div><button class="open" onclick="goView('chess')">Open →</button></article>
-      </div>
+        <article class="item" style="cursor:pointer" onclick="goView('typing')"><div class="itemicon">⌨️</div><strong>Typing Test</strong></article><article class="item" style="cursor:pointer" onclick="goView('hub')"><div class="itemicon">🏫</div><strong>Coaching Hub</strong></article><article class="item" style="cursor:pointer" onclick="goView('themes')"><div class="itemicon">🎨</div><strong>100 Designs</strong></article></div>
     </section>
 
 
@@ -6419,9 +6426,15 @@ window.boardTest={run(n,game){speed=0;const s=$$(game=='l'?'ldN':'bzN');s.value=
 <script>
 (()=>{const side=document.querySelector('.side'),tools=document.getElementById('v-tools'),bar=document.querySelector('nav.mobile');
 const box=document.createElement('div');box.className='card';box.id='allMenu';let grid,games;
-[...side.querySelectorAll('small, .nav[data-v]')].forEach(el=>{if(el.tagName=='SMALL'){const h=document.createElement('h2');h.textContent=el.textContent;grid=document.createElement('div');grid.className='aig';box.append(h,grid);if(el.textContent.trim()=='Games')games=h}else if(grid){const b=document.createElement('button');b.className='btn darkbtn';b.textContent=el.textContent.replace(/\s+/g,' ').replace(/ \d+$/,'').trim();b.onclick=()=>goView(el.dataset.v);grid.append(b)}});
-tools.prepend(box);
-const g=document.createElement('button');g.innerHTML='<b>🎮</b>Games';g.onclick=()=>{goView('tools');setTimeout(()=>games.scrollIntoView({behavior:'smooth'}),100)};bar.insertBefore(g,bar.querySelector('[data-mv="tools"]'))})();
+const all=[...side.querySelectorAll('.nav[data-v]')].filter(n=>['ludo','biz','chess','sudoku','goti','memory','arcade'].includes(n.dataset.v)),gv=document.getElementById('v-games').querySelector('.aig');all.forEach(n=>{const b=document.createElement('button');b.className='btn darkbtn';b.textContent=n.textContent.trim();b.onclick=()=>goView(n.dataset.v);gv.append(b)});
+[...side.querySelectorAll('small, .nav[data-v]')].filter(el=>!(el.tagName=='SMALL'&&el.textContent.trim()=='Games')).forEach(el=>{if(el.tagName=='SMALL'){const h=document.createElement('h2');h.textContent=el.textContent;grid=document.createElement('div');grid.className='aig';box.append(h,grid);}else if(grid&&!['memory','sudoku','chess','goti','arcade','ludo','biz'].includes(el.dataset.v)){const b=document.createElement('button');b.className='btn darkbtn';b.textContent=el.textContent.replace(/\s+/g,' ').replace(/ \d+$/,'').trim();b.onclick=()=>goView(el.dataset.v);grid.append(b)}});
+tools.firstElementChild.after(box);
+const g=document.createElement('button');g.innerHTML='<b>🎮</b>Games';g.onclick=()=>{goView('games');scrollTo(0,0)};bar.insertBefore(g,bar.querySelector('[data-mv="tools"]'))})();
+</script>
+<script>
+(()=>{const G=i=>document.getElementById(i),inp=G('clIn'),out=G('clOut');let v='';
+const calc=()=>{const e=v.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/(\d+(?:\.\d+)?)%/g,'($1/100)');if(!/^[\d+\-*\/.() ]+$/.test(e))return null;try{const r=Function('"use strict";return ('+e+')')();return Number.isFinite(r)?+r.toPrecision(12):null}catch{return null}};
+['C','(',')','⌫','7','8','9','÷','4','5','6','×','1','2','3','−','0','.','%','+','='].forEach(k=>{const b=document.createElement('button');b.className='btn '+(k=='='?'goldbtn':'darkbtn');b.textContent=k;if(k=='=')b.style.gridColumn='1/-1';b.onclick=()=>{if(k=='C')v='';else if(k=='⌫')v=v.slice(0,-1);else if(k=='='){const r=calc();if(r===null){out.textContent='गलत हिसाब';return}v=String(r).replace(/-/g,'−')}else v+=k;inp.value=v;const r=calc();out.textContent=r===null?'':'= '+r};G('clPad').append(b)})})();
 </script>
 </body>
 </html>

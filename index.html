@@ -1534,7 +1534,7 @@ function stopMediaTimers() {
 function closeOverlay() {
   stopMediaTimers();
   $("#ovBody").innerHTML = ""; $("#ovNoteDrawer").classList.remove("show");
-  $("#ovFrame").removeAttribute("srcdoc"); $("#ovFrame").removeAttribute("src");
+  const oldF = $("#ovFrame"), newF = oldF.cloneNode(false); newF.removeAttribute("srcdoc"); newF.removeAttribute("src"); oldF.replaceWith(newF);
   $("#overlay").classList.remove("show");
   document.body.style.overflow = "";
 }
@@ -6443,6 +6443,15 @@ const g=document.createElement('button');g.innerHTML='<b>🎮</b>Games';g.onclic
 (()=>{const G=i=>document.getElementById(i),inp=G('clIn'),out=G('clOut');let v='';
 const calc=()=>{const e=v.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/(\d+(?:\.\d+)?)%/g,'($1/100)');if(!/^[\d+\-*\/.() ]+$/.test(e))return null;try{const r=Function('"use strict";return ('+e+')')();return Number.isFinite(r)?+r.toPrecision(12):null}catch{return null}};
 ['C','(',')','⌫','7','8','9','÷','4','5','6','×','1','2','3','−','0','.','%','+','='].forEach(k=>{const b=document.createElement('button');b.className='btn '+(k=='='?'goldbtn':'darkbtn');b.textContent=k;if(k=='=')b.style.gridColumn='1/-1';b.onclick=()=>{if(k=='C')v='';else if(k=='⌫')v=v.slice(0,-1);else if(k=='='){const r=calc();if(r===null){out.textContent='गलत हिसाब';return}v=String(r).replace(/-/g,'−')}else v+=k;inp.value=v;const r=calc();out.textContent=r===null?'':'= '+r};G('clPad').append(b)})})();
+</script>
+<script>
+/* Phone का Back: पिछले section पर जाए, app बंद न हो */
+(()=>{const go=window.goView,ov=document.getElementById('overlay');let cur='dashboard',popping=false,open=false;
+history.replaceState({v:cur},'');
+window.goView=function(v,...a){const r=go.call(this,v,...a);if(!popping&&v!==cur)history.pushState({v},'');cur=v;return r};
+const shown=()=>ov&&getComputedStyle(ov).display!=='none'&&getComputedStyle(ov).visibility!=='hidden';
+if(ov)new MutationObserver(()=>{const now=shown();if(now&&!open){open=true;history.pushState({v:cur,ov:1},'')}else if(!now&&open){open=false;if(history.state&&history.state.ov){popping=true;history.back()}}}).observe(ov,{attributes:true,attributeFilter:['class','style']});
+addEventListener('popstate',e=>{if(open){open=false;popping=false;closeOverlay();return}const v=(e.state&&e.state.v)||'dashboard';popping=true;if(v!==cur)goView(v);popping=false;scrollTo(0,0)})})();
 </script>
 </body>
 </html>

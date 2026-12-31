@@ -645,10 +645,18 @@ html,body{overscroll-behavior-y:contain;max-width:100%;overflow-x:hidden;overflo
 @media(max-width:700px){.top{padding-left:8px!important;padding-right:8px!important;gap:6px}.top .brand{min-width:0}.top .brand small,.clock-pill{display:none!important}.top-right{gap:4px!important}.top .pill{padding:5px 8px!important;white-space:nowrap}.shell{width:100%!important;margin-left:0!important;margin-right:0!important;padding-left:8px!important;padding-right:8px!important}}
 #splash{position:fixed;inset:0;z-index:99999;background:#090a0d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#f6dd95;font:800 22px sans-serif;transition:opacity .35s}#splash img{width:110px;height:110px;border-radius:24px}#splash i{width:34px;height:34px;border-radius:50%;border:4px solid #ffffff22;border-top-color:#d9ad4c;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 #splash img{width:150px!important;height:150px!important;border-radius:34px!important;box-shadow:0 0 45px #d9ad4c66;animation:pop .6s ease-out}#splash b{font-size:30px;margin-top:6px}#splash small{font:600 13px sans-serif;color:#b9bfcc;margin-top:-10px}#splash i{position:absolute;bottom:9vh}@keyframes pop{from{transform:scale(.6);opacity:0}}
+.gl{position:relative;width:150px;height:150px;display:block;animation:shake 1.1s steps(1) infinite}
+#splash .gl img{position:absolute;left:0;top:0;animation:none}#splash .gl img+img{box-shadow:none;opacity:0}
+#splash .gl img:nth-child(2){animation:sl1 1.1s steps(1) infinite}#splash .gl img:nth-child(3){animation:sl2 1.1s steps(1) infinite}
+#splash b{animation:rgb 1.1s steps(1) infinite}
+@keyframes sl1{0%,100%{opacity:0}8%{opacity:1;clip-path:inset(18% 0 62% 0);transform:translateX(-9px);filter:hue-rotate(90deg)}16%{opacity:1;clip-path:inset(60% 0 22% 0);transform:translateX(7px)}24%{opacity:0}62%{opacity:1;clip-path:inset(40% 0 45% 0);transform:translateX(-6px)}70%{opacity:0}}
+@keyframes sl2{0%,100%{opacity:0}12%{opacity:1;clip-path:inset(72% 0 8% 0);transform:translateX(9px);filter:hue-rotate(-90deg)}20%{opacity:1;clip-path:inset(6% 0 82% 0);transform:translateX(-7px)}28%{opacity:0}66%{opacity:1;clip-path:inset(52% 0 30% 0);transform:translateX(8px)}74%{opacity:0}}
+@keyframes shake{0%,30%,100%{transform:none}8%{transform:translate(-3px,1px)}12%{transform:translate(3px,-2px)}16%{transform:translate(-2px,2px)}20%{transform:translate(2px,0)}62%{transform:translate(3px,1px)}66%{transform:translate(-3px,-1px)}}
+@keyframes rgb{0%,30%,100%{text-shadow:none}8%,62%{text-shadow:-3px 0 #ff2d55,3px 0 #22d3ee}16%,70%{text-shadow:3px 0 #ff2d55,-3px 0 #22d3ee}}
 </style>
 </head>
 <body>
-<div id="splash"><img src="icon.png" alt="" onerror="this.remove()"><b>Ranjeet Study</b><small>Learn • Practice • Succeed</small><i></i></div>
+<div id="splash"><span class="gl"><img src="icon.png" alt=""><img src="icon.png" alt=""><img src="icon.png" alt=""></span><b>Ranjeet Study</b><small>Learn • Practice • Succeed</small><i></i></div>
 <script>(()=>{const hide=()=>{const s=document.getElementById('splash');if(s){s.style.opacity=0;setTimeout(()=>s.remove(),400)}};setTimeout(hide,3500)})();</script>
 
 <header class="top">

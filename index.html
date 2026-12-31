@@ -638,6 +638,7 @@ footer{text-align:center;padding:24px 8px 6px;color:#737984;font-size:10.5px}
 #bzBoard{transition:transform .5s}.bzc i{width:12px!important;height:16px!important;border-radius:50% 50% 30% 30%!important;box-shadow:inset 2px 2px 3px #fff9,0 3px 2px #0009}
 .ldslots{display:flex;justify-content:space-between;max-width:536px;margin:0 auto}.ldslot{position:relative;width:120px;height:132px;border:2px solid transparent;border-radius:16px;text-align:center}.ldslot::after{content:attr(data-name);position:absolute;left:0;right:0;bottom:2px;font-size:12px;font-weight:800;color:var(--pc)}.ldslot.on{border-color:var(--pc);box-shadow:0 0 16px var(--pc)}.ldslot.out{visibility:hidden}.ldslot #ldDie{margin:2px auto}
 .ldwrap #ldSvg{margin-bottom:22px}
+#allMenu h2{scroll-margin-top:110px;margin:14px 0 8px}
 </style>
 </head>
 <body>
@@ -6414,6 +6415,13 @@ function newB(humans){bg++;bspins=0;[0,1].forEach(j=>$$('bzCube'+j).style.transf
 let bang=0,bflat=0;const bview=()=>$$('bzBoard').style.transform=`rotateX(${bflat?0:22}deg) rotateZ(${bang}deg)`;$$('bzTurn').onclick=()=>{bang+=90;bview()};$$('bzTilt').onclick=()=>{bflat^=1;bview()};$$('bzSound').onclick=$$('ldSound').onclick;bview();
 $$('bzN').onchange=$$('bzMode').onchange=$$('bzNew').onclick=()=>newB();newL();newB();
 window.boardTest={run(n,game){speed=0;const s=$$(game=='l'?'ldN':'bzN');s.value=n;game=='l'?newL(0):newB(0);if(game=='l'&&L.humans==0)L.order[0]=L.order[0]},done:g=>g=='l'?L.win!=null:B.over,L:()=>L,B:()=>B,allbots(){speed=0}}})();
+</script>
+<script>
+(()=>{const side=document.querySelector('.side'),tools=document.getElementById('v-tools'),bar=document.querySelector('nav.mobile');
+const box=document.createElement('div');box.className='card';box.id='allMenu';let grid,games;
+[...side.querySelectorAll('small, .nav[data-v]')].forEach(el=>{if(el.tagName=='SMALL'){const h=document.createElement('h2');h.textContent=el.textContent;grid=document.createElement('div');grid.className='aig';box.append(h,grid);if(el.textContent.trim()=='Games')games=h}else if(grid){const b=document.createElement('button');b.className='btn darkbtn';b.textContent=el.textContent.replace(/\s+/g,' ').replace(/ \d+$/,'').trim();b.onclick=()=>goView(el.dataset.v);grid.append(b)}});
+tools.prepend(box);
+const g=document.createElement('button');g.innerHTML='<b>🎮</b>Games';g.onclick=()=>{goView('tools');setTimeout(()=>games.scrollIntoView({behavior:'smooth'}),100)};bar.insertBefore(g,bar.querySelector('[data-mv="tools"]'))})();
 </script>
 </body>
 </html>

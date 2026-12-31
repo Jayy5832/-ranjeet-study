@@ -3,10 +3,8 @@
     "relation": ["delegate_permission/common.handle_all_urls"],
     "target": {
       "namespace": "android_app",
-      "package_name": "com.example.package",
-      "sha256_cert_fingerprints": [
-        "AA:BB:CC:..."
-      ]
+      "package_name": "dev.pages.ranjeet_study.twa",
+      "sha256_cert_fingerprints": ["BA:FA:3E:98:38:AF:9D:59:C2:45:B5:B1:C7:B2:3A:FC:EC:88:F0:B5:BE:52:5C:6B:06:A0:69:62:37:38:11:BB"]
     }
   }
 ]
